@@ -1,0 +1,67 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+pubkey:
+- name: ssh-dss
+  ref: '[RFC 4253]'
+  source: iana-ssh-pubkey-csv
+- name: ssh-rsa
+  ref: '[RFC 4253]'
+  source: iana-ssh-pubkey-csv
+- name: rsa-sha2-256
+  ref: '[RFC 8332]'
+  source: iana-ssh-pubkey-csv
+- name: rsa-sha2-512
+  ref: '[RFC 8332]'
+  source: iana-ssh-pubkey-csv
+- name: spki-sign-rsa
+  ref: '[RFC 4253]'
+  source: iana-ssh-pubkey-csv
+- name: spki-sign-dss
+  ref: '[RFC 4253]'
+  source: iana-ssh-pubkey-csv
+- name: pgp-sign-rsa
+  ref: '[RFC 4253]'
+  source: iana-ssh-pubkey-csv
+- name: pgp-sign-dss
+  ref: '[RFC 4253]'
+  source: iana-ssh-pubkey-csv
+- name: 'null'
+  ref: '[RFC 4462]'
+  source: iana-ssh-pubkey-csv
+- name: ecdsa-sha2-*
+  ref: '[RFC 5656]'
+  source: iana-ssh-pubkey-csv
+- name: x509v3-ssh-dss
+  ref: '[RFC 6187]'
+  source: iana-ssh-pubkey-csv
+- name: x509v3-ssh-rsa
+  ref: '[RFC 6187]'
+  source: iana-ssh-pubkey-csv
+- name: x509v3-rsa2048-sha256
+  ref: '[RFC 6187]'
+  source: iana-ssh-pubkey-csv
+- name: x509v3-ecdsa-sha2-*
+  ref: '[RFC 6187]'
+  source: iana-ssh-pubkey-csv
+- name: ssh-ed25519
+  ref: '[RFC 8709]'
+  source: iana-ssh-pubkey-csv
+- name: ssh-ed448
+  ref: '[RFC 8709]'
+  source: iana-ssh-pubkey-csv
+- name: ssh-mldsa-44
+  ref: '[draft-sfluhrer-ssh-mldsa-08]'
+  source: iana-ssh-pubkey-csv
+- name: ssh-mldsa-65
+  ref: '[draft-sfluhrer-ssh-mldsa-08]'
+  source: iana-ssh-pubkey-csv
+- name: ssh-mldsa-87
+  ref: '[draft-sfluhrer-ssh-mldsa-08]'
+  source: iana-ssh-pubkey-csv
+- name: ssh-mldsa44-ed25519
+  ref: '[draft-ietf-sshm-composite-sigs-00]'
+  source: iana-ssh-pubkey-csv
+- name: ssh-mldsa87-p384
+  ref: '[draft-ietf-sshm-composite-sigs-00]'
+  source: iana-ssh-pubkey-csv

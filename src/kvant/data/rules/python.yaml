@@ -1,0 +1,65 @@
+# Python: calls are found with the ast module. `call` is matched against the
+# fully qualified name after import aliases are resolved (suffix match on
+# dotted parts). Arguments named in `args` are resolved through literals,
+# module constants (across files) and, for function parameters, the call sites
+# of the enclosing function.
+meta:
+  updated: 2026-12-21
+
+calls:
+  - {call: hashlib.md5, alg: MD5, role: hash, dimension: symmetric_hash, source: python-hashlib}
+  - {call: hashlib.sha1, alg: SHA-1, role: hash, dimension: symmetric_hash, source: python-hashlib}
+  - {call: hashlib.sha224, alg: SHA-224, role: hash, dimension: symmetric_hash, source: python-hashlib}
+  - {call: hashlib.sha256, alg: SHA-256, role: hash, dimension: symmetric_hash, source: python-hashlib}
+  - {call: hashlib.sha384, alg: SHA-384, role: hash, dimension: symmetric_hash, source: python-hashlib}
+  - {call: hashlib.sha512, alg: SHA-512, role: hash, dimension: symmetric_hash, source: python-hashlib}
+  - {call: hashlib.new, alg: "{name}", args: {name: {pos: 0, kw: name}}, role: hash, dimension: symmetric_hash, source: python-hashlib}
+  - {call: hashlib.pbkdf2_hmac, alg: "PBKDF2 HMAC-{hash_name}", args: {hash_name: {pos: 0, kw: hash_name}}, role: kdf, dimension: symmetric_hash, source: python-hashlib}
+  - {call: hmac.new, alg: "HMAC-{digestmod}", args: {digestmod: {pos: 2, kw: digestmod}}, role: mac, dimension: symmetric_hash, source: python-hashlib}
+  - {call: cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key, alg: "RSA-{key_size}", args: {key_size: {pos: 1, kw: key_size}}, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.ec.generate_private_key, alg: "ECDSA {curve}", args: {curve: {pos: 0, kw: curve}}, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.ec.ECDH, alg: ECDH, role: kex, dimension: key_exchange, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate, alg: Ed25519, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.generate, alg: Ed448, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.generate, alg: X25519, role: kex, dimension: key_exchange, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.generate, alg: X448, role: kex, dimension: key_exchange, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.dsa.generate_private_key, alg: DSA, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.dh.generate_parameters, alg: "DH-{key_size}", args: {key_size: {pos: 1, kw: key_size}}, role: kex, dimension: key_exchange, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.generate, alg: ML-KEM-768, role: kex, dimension: key_exchange, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.generate, alg: ML-KEM-1024, role: kex, dimension: key_exchange, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.generate, alg: ML-DSA-65, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.generate, alg: ML-DSA-87, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.generate, alg: ML-DSA-44, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.hashes.MD5, alg: MD5, role: hash, dimension: symmetric_hash, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.hashes.SHA1, alg: SHA-1, role: hash, dimension: symmetric_hash, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.ciphers.algorithms.TripleDES, alg: 3DES, role: cipher, dimension: symmetric_hash, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.ciphers.algorithms.ARC4, alg: RC4, role: cipher, dimension: symmetric_hash, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.ciphers.algorithms.Blowfish, alg: Blowfish, role: cipher, dimension: symmetric_hash, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.ciphers.modes.ECB, alg: AES-ECB, role: cipher, dimension: symmetric_hash, source: pyca-changelog}
+  - {call: cryptography.hazmat.primitives.ciphers.aead.AESGCM.generate_key, alg: "AES-{bit_length}-GCM", args: {bit_length: {pos: 0, kw: bit_length}}, role: cipher, dimension: symmetric_hash, source: pyca-changelog}
+  - {call: Crypto.PublicKey.RSA.generate, alg: "RSA-{bits}", args: {bits: {pos: 0, kw: bits}}, role: signature, dimension: authentication, source: pycryptodome}
+  - {call: Crypto.PublicKey.ECC.generate, alg: "ECDSA {curve}", args: {curve: {kw: curve}}, role: signature, dimension: authentication, source: pycryptodome}
+  - {call: Crypto.PublicKey.DSA.generate, alg: DSA, role: signature, dimension: authentication, source: pycryptodome}
+  - {call: Crypto.Cipher.DES.new, alg: DES, role: cipher, dimension: symmetric_hash, source: pycryptodome}
+  - {call: Crypto.Cipher.DES3.new, alg: 3DES, role: cipher, dimension: symmetric_hash, source: pycryptodome}
+  - {call: Crypto.Cipher.ARC4.new, alg: RC4, role: cipher, dimension: symmetric_hash, source: pycryptodome}
+  - {call: Crypto.Cipher.Blowfish.new, alg: Blowfish, role: cipher, dimension: symmetric_hash, source: pycryptodome}
+  - {call: Crypto.Cipher.AES.new, alg: "AES-{mode}", args: {mode: {pos: 1, kw: mode}}, role: cipher, dimension: symmetric_hash, source: pycryptodome}
+  - {call: Crypto.Hash.MD5.new, alg: MD5, role: hash, dimension: symmetric_hash, source: pycryptodome}
+  - {call: Crypto.Hash.SHA1.new, alg: SHA-1, role: hash, dimension: symmetric_hash, source: pycryptodome}
+  - {call: Crypto.Cipher.PKCS1_v1_5.new, alg: RSA, role: kex, dimension: key_exchange, source: pycryptodome}
+  - {call: Crypto.Cipher.PKCS1_OAEP.new, alg: RSA, role: kex, dimension: key_exchange, source: pycryptodome}
+  - {call: ssl.SSLContext, alg: "{protocol}", args: {protocol: {pos: 0, kw: protocol}}, role: protocol, dimension: protocol_hygiene, source: python-hashlib}
+  - {call: jwt.encode, alg: "{algorithm}", args: {algorithm: {kw: algorithm, pos: 2}}, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: paramiko.RSAKey.generate, alg: "RSA-{bits}", args: {bits: {pos: 0, kw: bits}}, role: signature, dimension: authentication, source: pyca-changelog}
+  - {call: paramiko.DSSKey.generate, alg: DSA, role: signature, dimension: authentication, source: pyca-changelog}
+
+# Attribute references that name an algorithm without a call
+attributes:
+  - {attr: ssl.PROTOCOL_TLSv1, alg: TLSv1, role: protocol, dimension: protocol_hygiene, source: rfc8996}
+  - {attr: ssl.PROTOCOL_TLSv1_1, alg: TLSv1.1, role: protocol, dimension: protocol_hygiene, source: rfc8996}
+  - {attr: ssl.PROTOCOL_SSLv3, alg: SSLv3, role: protocol, dimension: protocol_hygiene, source: rfc7568}
+  - {attr: ssl.PROTOCOL_SSLv23, alg: TLSv1, role: protocol, dimension: protocol_hygiene, source: rfc8996}
+  - {attr: ssl.TLSVersion.TLSv1, alg: TLSv1, role: protocol, dimension: protocol_hygiene, source: rfc8996}
+  - {attr: ssl.TLSVersion.TLSv1_1, alg: TLSv1.1, role: protocol, dimension: protocol_hygiene, source: rfc8996}
+  - {attr: Crypto.Cipher.AES.MODE_ECB, alg: AES-ECB, role: cipher, dimension: symmetric_hash, source: pycryptodome}

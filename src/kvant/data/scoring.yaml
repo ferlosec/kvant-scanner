@@ -1,0 +1,98 @@
+# Readiness scoring. A standard score is the weighted share of the standard's
+# requirements (data/standards/*.yaml) an asset meets, on the scale below. The
+# score of an asset is the mean of its standard scores: every standard counts
+# the same.
+# Every score in a report shows these values next to the result. Edit a local
+# copy (kvant data path) to change them.
+meta:
+  updated: 2026-12-22
+
+# 0: no applicable requirement met. `max`: every applicable requirement met.
+scale:
+  score: {max: 750, method: requirements-5, source: kvant-method}
+
+# The dimensions findings fall in. A subscore is the same sum as the score,
+# over the requirements and findings of one dimension. When a requirement
+# governs several dimensions, each counts by `weight` toward the share met.
+# Key exchange weighs most: traffic recorded today is exposed to later
+# decryption, while a signature has to be forged at the time it is checked.
+dimensions:
+  key_exchange: {weight: 3, name: Key exchange, help: "How session keys are agreed. Harvest-now-decrypt-later risk lives here.", source: kvant-method}
+  authentication: {weight: 2, name: Authentication, help: "Handshake signatures, host keys, token and assertion signing keys.", source: kvant-method}
+  certificate_chain: {weight: 1, name: Certificate chain, help: "Every certificate the server sends: keys, signatures, validity and validation.", source: kvant-method}
+  symmetric_hash: {weight: 1, name: Symmetric, help: "Ciphers, MACs and hashes.", source: kvant-method}
+  protocol_hygiene: {weight: 1, name: Protocol, help: "Protocol versions and transport settings.", source: kvant-method}
+  crypto_agility: {weight: 1, name: Agility, help: "Where the algorithm is set: configuration, a library version or code. Not scored.", source: kvant-method}
+
+# A finding is in the negotiated tier when current clients get it (the completed
+# browser-class handshake, the certificate served, code in use). It is in the
+# offered tier when only a legacy client can reach it (TLS 1.0 next to TLS 1.3,
+# a CBC suite nobody current picks, classical fallback next to a PQ group).
+# The weight is the share of a requirement that a finding in the tier loses.
+tiers:
+  negotiated: {weight: 1.0, help: "What current clients get. The requirement is not met.", source: kvant-method}
+  offered: {weight: 0.3, help: "Reachable by legacy clients only. The requirement is met in part.", source: kvant-method}
+
+# Weight of a requirement = action weight x date weight.
+# The action is the `action` field of the requirement in data/standards.
+action_weights:
+  disallowed: {weight: 1.0, help: "The standard forbids it.", source: kvant-method}
+  not-approved: {weight: 1.0, help: "Outside the approved set of the standard.", source: kvant-method}
+  required: {weight: 1.0, help: "The standard requires it.", source: kvant-method}
+  approved: {weight: 1.0, source: kvant-method}
+  deprecated: {weight: 0.75, help: "Still allowed, with an end date.", source: kvant-method}
+  migrate: {weight: 0.75, help: "The standard sets a migration milestone.", source: kvant-method}
+  review: {weight: 0.5, help: "The standard asks for an assessment, not for a change.", source: kvant-method}
+  other: {weight: 0.5, source: kvant-method}
+
+# The date is the `date` field of the requirement, read on the day of the scan.
+# Ahead of the date the weight falls in a straight line from 1 on the day to
+# `floor` at `horizon` years away.
+date_weights:
+  passed: {weight: 1.0, help: "The date has passed.", source: kvant-method}
+  horizon: {years: 10, help: "Years ahead at which a date weighs the floor.", source: kvant-method}
+  floor: {weight: 0.25, help: "Lowest weight of a dated requirement.", source: kvant-method}
+  none: {weight: 0.25, help: "The standard sets no date.", source: kvant-method}
+
+aggregation_weights:
+  internet: {weight: 3, help: "Internet-facing assets count three times.", source: kvant-method}
+  internal: {weight: 1, source: kvant-method}
+  unknown: {weight: 2, source: kvant-method}
+
+bands:
+  ready: {min: 675, label: Ready, colour: safe, source: kvant-method}
+  on_track: {min: 525, label: On track, colour: safe, source: kvant-method}
+  at_risk: {min: 300, label: At risk, colour: vulnerable, source: kvant-method}
+  not_ready: {min: 0, label: Not ready, colour: weak, source: kvant-method}
+
+# Letter grade shown next to the score.
+grades:
+  A: {min: 675, help: "675 to 750.", source: kvant-method}
+  B: {min: 525, help: "525 to 674.", source: kvant-method}
+  C: {min: 400, help: "400 to 524.", source: kvant-method}
+  D: {min: 300, help: "300 to 399.", source: kvant-method}
+  F: {min: 0, help: "0 to 299.", source: kvant-method}
+
+# How urgent a finding is, from its class and whether current clients get it (see tiers).
+# The first level whose `match` holds a [class, tier] pair wins. Findings that pass carry
+# no severity; informational ones are INFO. Labels and colours are in strings.yaml.
+severities:
+  high: {match: [[weak, negotiated]], help: "Broken or deprecated today, and current clients get it.", source: kvant-method}
+  medium: {match: [[weak, offered], [vulnerable, negotiated]], help: "Broken and reachable by old clients, or classical and what current clients get.", source: kvant-method}
+  low: {match: [[vulnerable, offered]], help: "Classical, reachable by old clients only.", source: kvant-method}
+
+# Pass levels for --require. An asset passes when its verdict is one of
+# `verdicts`. `no_fallback` also asks that a client offering only classical key
+# exchange is refused. An asset whose verdict is inconclusive, or that could not
+# be checked, makes the run inconclusive instead of failed.
+requirements:
+  no-high: {name: No HIGH finding, verdicts: [vulnerable, hybrid, safe], help: "No service gives current clients a broken algorithm or protocol.", source: kvant-method}
+  pq-negotiated: {name: PQ NEGOTIATED, verdicts: [hybrid, safe], help: "Every service negotiates post-quantum key exchange with current clients.", source: kvant-method}
+  pq-required: {name: PQ REQUIRED, verdicts: [hybrid, safe], no_fallback: true, help: "As pq-negotiated, and classical-only clients are refused.", source: kvant-method}
+  pq: {name: PQ, verdicts: [safe], help: "Key exchange, authentication and certificates are all post-quantum.", source: kvant-method}
+
+# Process exit codes for scan, ci and diff.
+exit_codes:
+  pass: {code: 0, source: kvant-method}
+  fail: {code: 2, source: kvant-method}
+  inconclusive: {code: 3, source: kvant-method}

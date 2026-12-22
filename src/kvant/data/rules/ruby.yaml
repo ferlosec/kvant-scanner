@@ -1,0 +1,11 @@
+# Ruby.
+meta:
+  updated: 2026-12-21
+
+rules:
+  - {id: rb-digest, match: 'Digest::(?P<alg>MD5|SHA1|SHA256|SHA384|SHA512)', alg: "{alg}", role: hash, dimension: symmetric_hash, source: ruby-openssl}
+  - {id: rb-ossl-digest, match: 'OpenSSL::Digest(?:::|\.new\(\s*[''"])(?P<alg>MD5|SHA1|SHA256|SHA384|SHA512)', alg: "{alg}", role: hash, dimension: symmetric_hash, source: ruby-openssl}
+  - {id: rb-rsa, match: 'OpenSSL::PKey::RSA\.(?:new|generate)\(\s*(?P<bits>[\w.]+)', alg: "RSA-{bits}", resolve: [bits], role: signature, dimension: authentication, source: ruby-openssl}
+  - {id: rb-ec, match: 'OpenSSL::PKey::EC\.generate\(\s*[''"](?P<curve>[\w-]+)[''"]', alg: "ECDSA {curve}", role: signature, dimension: authentication, source: ruby-openssl}
+  - {id: rb-cipher, match: 'OpenSSL::Cipher(?:\.new\(\s*[''"](?P<alg>[\w-]+)[''"]|::(?P<alg2>DES|RC4|BF|AES\d*)\b)', alg: "{alg}{alg2}", role: cipher, dimension: symmetric_hash, source: ruby-openssl}
+  - {id: rb-ssl-version, match: 'ssl_version\s*=\s*:(?P<alg>TLSv1(?:_1)?|SSLv3)', alg: "{alg}", role: protocol, dimension: protocol_hygiene, source: ruby-openssl}

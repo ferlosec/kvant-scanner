@@ -1,0 +1,804 @@
+# Every data entry cites one or more of these ids. `retrieved` is the date the
+# URL was last fetched and checked. `kvant data check` re-validates the links.
+meta:
+  updated: 2026-12-21
+  update_url: https://raw.githubusercontent.com/ferlosec/kvant-scanner/main/src/kvant/data/
+  source: kvant-method
+
+sources:
+  kvant-method:
+    title: KVANT method and default assumptions (editable)
+    url: https://github.com/ferlosec/kvant-scanner/blob/main/docs/scoring.md
+    retrieved: 2026-12-21
+    note: KVANT's own defaults. Change them in a local data file; every score shows which values were used.
+
+  # Registries
+  iana-tls:
+    title: IANA Transport Layer Security (TLS) Parameters
+    url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml
+    retrieved: 2026-12-21
+  iana-tls-ciphers-csv:
+    title: IANA TLS Cipher Suites (CSV)
+    url: https://www.iana.org/assignments/tls-parameters/tls-parameters-4.csv
+    retrieved: 2026-12-21
+  iana-tls-groups-csv:
+    title: IANA TLS Supported Groups (CSV)
+    url: https://www.iana.org/assignments/tls-parameters/tls-parameters-8.csv
+    retrieved: 2026-12-21
+  iana-tls-sigschemes-csv:
+    title: IANA TLS SignatureScheme (CSV)
+    url: https://www.iana.org/assignments/tls-parameters/tls-signaturescheme.csv
+    retrieved: 2026-12-21
+  iana-ssh:
+    title: IANA Secure Shell (SSH) Protocol Parameters
+    url: https://www.iana.org/assignments/ssh-parameters/ssh-parameters.xhtml
+    retrieved: 2026-12-21
+  iana-ssh-kex-csv:
+    title: IANA SSH Key Exchange Method Names (CSV)
+    url: https://www.iana.org/assignments/ssh-parameters/ssh-parameters-16.csv
+    retrieved: 2026-12-21
+  iana-ssh-enc-csv:
+    title: IANA SSH Encryption Algorithm Names (CSV)
+    url: https://www.iana.org/assignments/ssh-parameters/ssh-parameters-17.csv
+    retrieved: 2026-12-21
+  iana-ssh-mac-csv:
+    title: IANA SSH MAC Algorithm Names (CSV)
+    url: https://www.iana.org/assignments/ssh-parameters/ssh-parameters-18.csv
+    retrieved: 2026-12-21
+  iana-ssh-pubkey-csv:
+    title: IANA SSH Public Key Algorithm Names (CSV)
+    url: https://www.iana.org/assignments/ssh-parameters/ssh-parameters-19.csv
+    retrieved: 2026-12-21
+  iana-ikev2:
+    title: IANA Internet Key Exchange Version 2 (IKEv2) Parameters
+    url: https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters.xhtml
+    retrieved: 2026-12-21
+  iana-ikev2-encr-csv:
+    title: IANA IKEv2 Transform Type 1 - Encryption Algorithm Transform IDs (CSV)
+    url: https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters-5.csv
+    retrieved: 2026-12-21
+  iana-ikev2-prf-csv:
+    title: IANA IKEv2 Transform Type 2 - Pseudorandom Function Transform IDs (CSV)
+    url: https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters-6.csv
+    retrieved: 2026-12-21
+  iana-ikev2-integ-csv:
+    title: IANA IKEv2 Transform Type 3 - Integrity Algorithm Transform IDs (CSV)
+    url: https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters-7.csv
+    retrieved: 2026-12-21
+  iana-ikev2-ke-csv:
+    title: IANA IKEv2 Transform Type 4 - Key Exchange Method Transform IDs (CSV)
+    url: https://www.iana.org/assignments/ikev2-parameters/ikev2-parameters-8.csv
+    retrieved: 2026-12-21
+  iana-ports:
+    title: IANA Service Name and Transport Protocol Port Number Registry
+    url: https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+    retrieved: 2026-12-21
+
+  # Standards
+  nist-fips-203:
+    title: FIPS 203 Module-Lattice-Based Key-Encapsulation Mechanism Standard
+    url: https://csrc.nist.gov/pubs/fips/203/final
+    retrieved: 2026-12-21
+  nist-fips-204:
+    title: FIPS 204 Module-Lattice-Based Digital Signature Standard
+    url: https://csrc.nist.gov/pubs/fips/204/final
+    retrieved: 2026-12-21
+  nist-fips-205:
+    title: FIPS 205 Stateless Hash-Based Digital Signature Standard
+    url: https://csrc.nist.gov/pubs/fips/205/final
+    retrieved: 2026-12-21
+  nist-sp800-208:
+    title: NIST SP 800-208 Recommendation for Stateful Hash-Based Signature Schemes
+    url: https://csrc.nist.gov/pubs/sp/800/208/final
+    retrieved: 2026-12-21
+  nist-ir-8547:
+    title: NIST IR 8547 Transition to Post-Quantum Cryptography Standards (final, October 2026)
+    url: https://csrc.nist.gov/pubs/ir/8547/final
+    retrieved: 2026-12-21
+    version: final 2026-10-27
+  pci-dss-v401:
+    title: PCI DSS v4.0.1 (PCI Security Standards Council document library)
+    url: https://www.pcisecuritystandards.org/document_library/
+    retrieved: 2026-12-22
+    version: v4.0.1, June 2024
+  iso-27001-2022:
+    title: ISO/IEC 27001:2022 Information security management systems, Requirements
+    url: https://www.iso.org/standard/27001
+    retrieved: 2026-12-22
+    version: "2022"
+  aicpa-tsc-2022:
+    title: AICPA 2017 Trust Services Criteria with revised points of focus (2022)
+    url: https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022
+    retrieved: 2026-12-22
+    version: 2017 criteria, 2022 points of focus
+  nist-sp800-131a-r2:
+    title: NIST SP 800-131A Rev. 2 Transitioning the Use of Cryptographic Algorithms and Key Lengths
+    url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+    retrieved: 2026-12-21
+    version: Rev. 2
+  nist-sp800-57-p1-r5:
+    title: NIST SP 800-57 Part 1 Rev. 5 Recommendation for Key Management (security strength tables)
+    url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+    retrieved: 2026-12-21
+    version: Rev. 5
+  nist-fips-140-3:
+    title: FIPS 140-3 Security Requirements for Cryptographic Modules
+    url: https://csrc.nist.gov/pubs/fips/140-3/final
+    retrieved: 2026-12-21
+  nist-sp800-52-r2:
+    title: NIST SP 800-52 Rev. 2 Guidelines for TLS Implementations
+    url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+    retrieved: 2026-12-21
+  nsa-cnsa-2:
+    title: NSA Announcing the Commercial National Security Algorithm Suite 2.0
+    url: https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF
+    retrieved: 2026-12-21
+    version: CSA, May 2025 revision
+    note: The host refuses automated fetches; link confirmed through a search index on the retrieval date.
+  nsa-cnsa-2-faq:
+    title: NSA The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ
+    url: https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF
+    retrieved: 2026-12-21
+  asd-pqc-planning:
+    title: ASD Planning for post-quantum cryptography
+    url: https://www.cyber.gov.au/business-government/secure-design/planning-for-post-quantum-cryptography
+    retrieved: 2026-12-21
+    version: September 2025 guidance
+  asd-ism-crypto:
+    title: ASD Information Security Manual - Guidelines for cryptography (December 2026)
+    url: https://www.cyber.gov.au/sites/default/files/2026-11/23.%20ISM%20-%20Guidelines%20for%20cryptography%20%28December%202026%29.pdf
+    retrieved: 2026-12-21
+    version: December 2026
+  ncsc-pqc-timelines:
+    title: NCSC Timelines for migration to post-quantum cryptography
+    url: https://www.ncsc.gov.uk/guidance/pqc-migration-timelines
+    retrieved: 2026-12-21
+  eu-pqc-roadmap:
+    title: A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography (NIS Cooperation Group)
+    url: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography
+    retrieved: 2026-12-21
+    version: June 2025
+
+  # Protocol RFCs
+  rfc8446:
+    title: RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3
+    url: https://www.rfc-editor.org/rfc/rfc8446
+    retrieved: 2026-12-21
+  rfc8996:
+    title: RFC 8996 Deprecating TLS 1.0 and TLS 1.1
+    url: https://www.rfc-editor.org/rfc/rfc8996
+    retrieved: 2026-12-21
+  rfc7568:
+    title: RFC 7568 Deprecating Secure Sockets Layer Version 3.0
+    url: https://www.rfc-editor.org/rfc/rfc7568
+    retrieved: 2026-12-21
+  rfc6176:
+    title: RFC 6176 Prohibiting Secure Sockets Layer (SSL) Version 2.0
+    url: https://www.rfc-editor.org/rfc/rfc6176
+    retrieved: 2026-12-21
+  rfc7465:
+    title: RFC 7465 Prohibiting RC4 Cipher Suites
+    url: https://www.rfc-editor.org/rfc/rfc7465
+    retrieved: 2026-12-21
+  rfc9155:
+    title: RFC 9155 Deprecating MD5 and SHA-1 Signature Hashes in TLS 1.2 and DTLS 1.2
+    url: https://www.rfc-editor.org/rfc/rfc9155
+    retrieved: 2026-12-21
+  rfc6797:
+    title: RFC 6797 HTTP Strict Transport Security (HSTS)
+    url: https://www.rfc-editor.org/rfc/rfc6797
+    retrieved: 2026-12-21
+  rfc6066:
+    title: RFC 6066 TLS Extensions (status_request)
+    url: https://www.rfc-editor.org/rfc/rfc6066
+    retrieved: 2026-12-21
+  rfc9460:
+    title: RFC 9460 Service Binding and Parameter Specification via the DNS (SVCB and HTTPS RRs)
+    url: https://www.rfc-editor.org/rfc/rfc9460
+    retrieved: 2026-12-21
+  rfc7838:
+    title: RFC 7838 HTTP Alternative Services
+    url: https://www.rfc-editor.org/rfc/rfc7838
+    retrieved: 2026-12-21
+  rfc7518:
+    title: RFC 7518 JSON Web Algorithms (JWA)
+    url: https://www.rfc-editor.org/rfc/rfc7518
+    retrieved: 2026-12-21
+  rfc4253:
+    title: RFC 4253 The Secure Shell (SSH) Transport Layer Protocol
+    url: https://www.rfc-editor.org/rfc/rfc4253
+    retrieved: 2026-12-21
+  rfc9142:
+    title: RFC 9142 Key Exchange (KEX) Method Updates and Recommendations for SSH
+    url: https://www.rfc-editor.org/rfc/rfc9142
+    retrieved: 2026-12-21
+  rfc7296:
+    title: RFC 7296 Internet Key Exchange Protocol Version 2 (IKEv2)
+    url: https://www.rfc-editor.org/rfc/rfc7296
+    retrieved: 2026-12-21
+  rfc9370:
+    title: RFC 9370 Multiple Key Exchanges in IKEv2
+    url: https://www.rfc-editor.org/rfc/rfc9370
+    retrieved: 2026-12-21
+  rfc8247:
+    title: RFC 8247 Algorithm Implementation Requirements and Usage Guidance for IKEv2
+    url: https://www.rfc-editor.org/rfc/rfc8247
+    retrieved: 2026-12-21
+  rfc3207:
+    title: RFC 3207 SMTP Service Extension for Secure SMTP over TLS
+    url: https://www.rfc-editor.org/rfc/rfc3207
+    retrieved: 2026-12-21
+  rfc2595:
+    title: RFC 2595 Using TLS with IMAP, POP3 and ACAP
+    url: https://www.rfc-editor.org/rfc/rfc2595
+    retrieved: 2026-12-21
+  rfc4217:
+    title: RFC 4217 Securing FTP with TLS
+    url: https://www.rfc-editor.org/rfc/rfc4217
+    retrieved: 2026-12-21
+  rfc4511:
+    title: RFC 4511 LDAP The Protocol (StartTLS extended operation)
+    url: https://www.rfc-editor.org/rfc/rfc4511
+    retrieved: 2026-12-21
+  rfc6120:
+    title: RFC 6120 Extensible Messaging and Presence Protocol (XMPP) Core
+    url: https://www.rfc-editor.org/rfc/rfc6120
+    retrieved: 2026-12-21
+  postgres-protocol:
+    title: PostgreSQL Frontend/Backend Protocol - SSL Session Encryption
+    url: https://www.postgresql.org/docs/current/protocol-flow.html#PROTOCOL-FLOW-SSL
+    retrieved: 2026-12-21
+  mysql-protocol:
+    title: MySQL Client/Server Protocol - SSL Handshake
+    url: https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_connection_phase.html
+    retrieved: 2026-12-21
+  rfc6962:
+    title: RFC 6962 Certificate Transparency
+    url: https://www.rfc-editor.org/rfc/rfc6962
+    retrieved: 2026-12-21
+  crtsh:
+    title: crt.sh Certificate Transparency search
+    url: https://crt.sh/
+    retrieved: 2026-12-21
+  rfc9000:
+    title: RFC 9000 QUIC A UDP-Based Multiplexed and Secure Transport
+    url: https://www.rfc-editor.org/rfc/rfc9000
+    retrieved: 2026-12-21
+
+  # Software and library support
+  cloudflare-pqc-support:
+    title: Cloudflare Post-quantum cryptography support (software and library table)
+    url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/
+    retrieved: 2026-12-21
+  openssh-release-notes:
+    title: OpenSSH Release Notes
+    url: https://www.openssh.org/releasenotes.html
+    retrieved: 2026-12-21
+  openssh-sshd-config:
+    title: OpenBSD manual sshd_config(5)
+    url: https://man.openbsd.org/sshd_config
+    retrieved: 2026-12-21
+  openssl-ciphers:
+    title: OpenSSL openssl-ciphers manual (cipher string tokens)
+    url: https://docs.openssl.org/3.5/man1/openssl-ciphers/
+    retrieved: 2026-12-21
+  openssl-35-news:
+    title: OpenSSL 3.5 NEWS
+    url: https://github.com/openssl/openssl/blob/openssl-3.5/NEWS.md
+    retrieved: 2026-12-21
+  nginx-ssl-module:
+    title: nginx ngx_http_ssl_module
+    url: https://nginx.org/en/docs/http/ngx_http_ssl_module.html
+    retrieved: 2026-12-21
+  apache-mod-ssl:
+    title: Apache HTTP Server mod_ssl
+    url: https://httpd.apache.org/docs/2.4/mod/mod_ssl.html
+    retrieved: 2026-12-21
+  haproxy-config:
+    title: HAProxy configuration manual (bind options, curves)
+    url: https://docs.haproxy.org/3.2/configuration.html
+    retrieved: 2026-12-21
+  postfix-postconf:
+    title: Postfix postconf(5)
+    url: https://www.postfix.org/postconf.5.html
+    retrieved: 2026-12-21
+  postfix-311-mlkem:
+    title: postfix-users - Postfix 3.11 default tls_eecdh_auto_curves with OpenSSL 3.5
+    url: https://www.mail-archive.com/postfix-users@postfix.org/msg106667.html
+    retrieved: 2026-12-21
+  dovecot-ssl:
+    title: Dovecot 2.3 SSL settings (ssl_curve_list)
+    url: https://doc.dovecot.org/2.3/settings/core/
+    retrieved: 2026-12-21
+  jep-527:
+    title: JEP 527 Post-Quantum Hybrid Key Exchange for TLS 1.3
+    url: https://openjdk.org/jeps/527
+    retrieved: 2026-12-21
+  jep-496:
+    title: JEP 496 Quantum-Resistant Module-Lattice-Based Key Encapsulation Mechanism
+    url: https://openjdk.org/jeps/496
+    retrieved: 2026-12-21
+  jep-497:
+    title: JEP 497 Quantum-Resistant Module-Lattice-Based Digital Signature Algorithm
+    url: https://openjdk.org/jeps/497
+    retrieved: 2026-12-21
+  java-security-names:
+    title: Java Security Standard Algorithm Names
+    url: https://docs.oracle.com/en/java/javase/21/docs/specs/security/standard-names.html
+    retrieved: 2026-12-21
+  go-124:
+    title: Go 1.24 Release Notes
+    url: https://go.dev/doc/go1.24
+    retrieved: 2026-12-21
+  pyca-changelog:
+    title: pyca/cryptography changelog
+    url: https://cryptography.io/en/latest/changelog/
+    retrieved: 2026-12-21
+  nodejs-crypto:
+    title: Node.js crypto documentation
+    url: https://nodejs.org/api/crypto.html
+    retrieved: 2026-12-21
+  bouncycastle-releases:
+    title: Bouncy Castle Java release notes
+    url: https://www.bouncycastle.org/download/bouncy-castle-java/
+    retrieved: 2026-12-21
+  bouncycastle-179:
+    title: Bouncy Castle Java 1.79 - latest NIST PQC standards
+    url: https://bouncycastle.org/resources/latest-nist-pqc-standards-and-more-bouncy-castle-java-1-79/
+    retrieved: 2026-12-21
+  liboqs:
+    title: Open Quantum Safe liboqs
+    url: https://github.com/open-quantum-safe/liboqs
+    retrieved: 2026-12-21
+  dotnet-pqc:
+    title: .NET post-quantum cryptography APIs (System.Security.Cryptography.MLKem)
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.mlkem
+    retrieved: 2026-12-21
+  rustcrypto-mlkem:
+    title: RustCrypto ml-kem crate
+    url: https://docs.rs/ml-kem/latest/ml_kem/
+    retrieved: 2026-12-21
+  noble-pq:
+    title: noble-post-quantum (JavaScript)
+    url: https://github.com/paulmillr/noble-post-quantum
+    retrieved: 2026-12-21
+  php-openssl:
+    title: PHP OpenSSL functions
+    url: https://www.php.net/manual/en/book.openssl.php
+    retrieved: 2026-12-21
+  ruby-openssl:
+    title: Ruby OpenSSL library
+    url: https://github.com/ruby/openssl
+    retrieved: 2026-12-21
+  python-hashlib:
+    title: Python hashlib (usedforsecurity flag)
+    url: https://docs.python.org/3/library/hashlib.html
+    retrieved: 2026-12-21
+  go-crypto:
+    title: Go standard library crypto packages
+    url: https://pkg.go.dev/crypto
+    retrieved: 2026-12-21
+  dotnet-crypto:
+    title: .NET System.Security.Cryptography namespace
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography
+    retrieved: 2026-12-21
+  java-jca:
+    title: Java Cryptography Architecture Reference Guide
+    url: https://docs.oracle.com/en/java/javase/21/security/java-cryptography-architecture-jca-reference-guide.html
+    retrieved: 2026-12-21
+  openssl-evp:
+    title: OpenSSL EVP API manual pages
+    url: https://docs.openssl.org/3.5/man7/evp/
+    retrieved: 2026-12-21
+  rust-ring:
+    title: ring crate documentation
+    url: https://docs.rs/ring/latest/ring/
+    retrieved: 2026-12-21
+  pycryptodome:
+    title: PyCryptodome API documentation
+    url: https://pycryptodome.readthedocs.io/en/latest/src/api.html
+    retrieved: 2026-12-21
+
+  # Infrastructure and cloud
+  aws-elb-policies:
+    title: AWS Application Load Balancer security policies
+    url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+    retrieved: 2026-12-21
+  aws-kms-keyspec:
+    title: AWS KMS key spec reference
+    url: https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html
+    retrieved: 2026-12-21
+  aws-cloudfront-policies:
+    title: Amazon CloudFront supported protocols and ciphers between viewers and CloudFront
+    url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html
+    retrieved: 2026-12-21
+  aws-acm-keys:
+    title: AWS Certificate Manager key algorithms
+    url: https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html
+    retrieved: 2026-12-21
+  gcp-ssl-policies:
+    title: Google Cloud SSL policies overview
+    url: https://cloud.google.com/load-balancing/docs/ssl-policies-concepts
+    retrieved: 2026-12-21
+  terraform-aws:
+    title: Terraform AWS provider documentation
+    url: https://registry.terraform.io/providers/hashicorp/aws/latest/docs
+    retrieved: 2026-12-21
+  terraform-azurerm:
+    title: Terraform AzureRM provider documentation
+    url: https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs
+    retrieved: 2026-12-21
+  terraform-tls:
+    title: Terraform TLS provider tls_private_key
+    url: https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key
+    retrieved: 2026-12-21
+  k8s-ingress-nginx:
+    title: Ingress-NGINX ConfigMap and annotations (ssl-ciphers, ssl-protocols, ssl-ecdh-curve)
+    url: https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/
+    retrieved: 2026-12-21
+  istio-tls:
+    title: Istio MeshConfig and Gateway TLS settings
+    url: https://istio.io/latest/docs/reference/config/networking/gateway/
+    retrieved: 2026-12-21
+  envoy-tls:
+    title: Envoy TLS common parameters
+    url: https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/transport_sockets/tls/v3/common.proto
+    retrieved: 2026-12-21
+  strongswan-proposals:
+    title: strongSwan IKEv2 cipher suites
+    url: https://docs.strongswan.org/docs/latest/config/IKEv2CipherSuites.html
+    retrieved: 2026-12-21
+  wireguard-protocol:
+    title: WireGuard protocol and cryptography
+    url: https://www.wireguard.com/protocol/
+    retrieved: 2026-12-21
+  openvpn-manual:
+    title: OpenVPN reference manual
+    url: https://openvpn.net/community-resources/reference-manual-for-openvpn-2-6/
+    retrieved: 2026-12-21
+  postgres-ssl:
+    title: PostgreSQL SSL configuration parameters
+    url: https://www.postgresql.org/docs/current/runtime-config-connection.html
+    retrieved: 2026-12-21
+  mysql-tls:
+    title: MySQL encrypted connection TLS protocols and ciphers
+    url: https://dev.mysql.com/doc/refman/8.4/en/encrypted-connection-protocols-ciphers.html
+    retrieved: 2026-12-21
+  java-security-props:
+    title: JDK security properties (jdk.tls.disabledAlgorithms)
+    url: https://docs.oracle.com/en/java/javase/21/security/java-secure-socket-extension-jsse-reference-guide.html
+    retrieved: 2026-12-21
+  caddy-tls:
+    title: Caddy tls directive (curves)
+    url: https://caddyserver.com/docs/caddyfile/directives/tls
+    retrieved: 2026-12-21
+  traefik-tls:
+    title: Traefik TLS options (curvePreferences)
+    url: https://doc.traefik.io/traefik/https/tls/
+    retrieved: 2026-12-21
+
+  nist-csor:
+    title: NIST Computer Security Objects Register - algorithm OIDs (ML-KEM, ML-DSA, SLH-DSA)
+    url: https://csrc.nist.gov/projects/computer-security-objects-register/algorithm-registration
+    retrieved: 2026-12-21
+  rfc5280:
+    title: RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile
+    url: https://www.rfc-editor.org/rfc/rfc5280.html
+    retrieved: 2026-12-22
+  cloudflare-headers:
+    title: Cloudflare HTTP headers reference (CF-RAY)
+    url: https://developers.cloudflare.com/fundamentals/reference/http-headers/
+    retrieved: 2026-12-22
+  cloudfront-headers:
+    title: Amazon CloudFront request and response behavior (X-Amz-Cf-Id)
+    url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html
+    retrieved: 2026-12-22
+  fastly-x-served-by:
+    title: Fastly X-Served-By header reference
+    url: https://www.fastly.com/documentation/reference/http/http-headers/X-Served-By/
+    retrieved: 2026-12-22
+  iana-dnssec-alg:
+    title: IANA Domain Name System Security (DNSSEC) Algorithm Numbers
+    url: https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml
+    retrieved: 2026-12-22
+  oidc-discovery:
+    title: OpenID Connect Discovery 1.0
+    url: https://openid.net/specs/openid-connect-discovery-1_0.html
+    retrieved: 2026-12-22
+  rfc7517:
+    title: RFC 7517 JSON Web Key (JWK)
+    url: https://www.rfc-editor.org/rfc/rfc7517.html
+    retrieved: 2026-12-22
+  rfc7518:
+    title: RFC 7518 JSON Web Algorithms (JWA)
+    url: https://www.rfc-editor.org/rfc/rfc7518.html
+    retrieved: 2026-12-22
+  cose-dilithium:
+    title: IETF draft-ietf-cose-dilithium, ML-DSA for JOSE and COSE (kty AKP)
+    url: https://datatracker.ietf.org/doc/draft-ietf-cose-dilithium/
+    retrieved: 2026-12-22
+  saml-metadata:
+    title: OASIS Metadata for the OASIS Security Assertion Markup Language (SAML) V2.0
+    url: https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf
+    retrieved: 2026-12-22
+  gcp-kms-algorithms:
+    title: Google Cloud KMS key purposes and algorithms
+    url: https://cloud.google.com/kms/docs/algorithms
+    retrieved: 2026-12-22
+  gcp-kms-api:
+    title: Google Cloud KMS REST API, cryptoKeys.list
+    url: https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys/list
+    retrieved: 2026-12-22
+  azure-kv-keys:
+    title: Microsoft, About Azure Key Vault keys (key types and curves)
+    url: https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys
+    retrieved: 2026-12-22
+  azure-kv-api:
+    title: Microsoft, Key Vault REST API Get Keys
+    url: https://learn.microsoft.com/en-us/rest/api/keyvault/keys/get-keys/get-keys
+    retrieved: 2026-12-22
+  vault-transit:
+    title: HashiCorp Vault Transit secrets engine (key types)
+    url: https://developer.hashicorp.com/vault/docs/secrets/transit
+    retrieved: 2026-12-22
+  vault-transit-api:
+    title: HashiCorp Vault Transit secrets engine API
+    url: https://developer.hashicorp.com/vault/api-docs/secret/transit
+    retrieved: 2026-12-22
+  k8s-secrets:
+    title: Kubernetes Secrets (kubernetes.io/tls type)
+    url: https://kubernetes.io/docs/concepts/configuration/secret/
+    retrieved: 2026-12-22
+  cert-manager-api:
+    title: cert-manager API reference (Certificate privateKey algorithm and size)
+    url: https://cert-manager.io/docs/reference/api-docs/
+    retrieved: 2026-12-22
+  ms-tds-prelogin:
+    title: Microsoft [MS-TDS] PRELOGIN (ENCRYPTION option)
+    url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-tds/60f56408-0188-4cd5-8b90-25c6f2423868
+    retrieved: 2026-12-22
+  mongodb-hello:
+    title: MongoDB hello command
+    url: https://www.mongodb.com/docs/manual/reference/command/hello/
+    retrieved: 2026-12-22
+  redis-tls:
+    title: Redis TLS (encryption) documentation
+    url: https://redis.io/docs/latest/operate/oss_and_stack/management/security/encryption/
+    retrieved: 2026-12-22
+  kafka-security:
+    title: Apache Kafka documentation, encryption with SSL
+    url: https://kafka.apache.org/documentation/#security_ssl
+    retrieved: 2026-12-22
+  rabbitmq-tls:
+    title: RabbitMQ TLS support
+    url: https://www.rabbitmq.com/docs/ssl
+    retrieved: 2026-12-22
+  nist-sp800-38b:
+    title: NIST SP 800-38B Recommendation for Block Cipher Modes of Operation, the CMAC Mode for Authentication
+    url: https://csrc.nist.gov/pubs/sp/800/38/b/upd1/final
+    retrieved: 2026-12-22
+  rfc9001:
+    title: RFC 9001 Using TLS to Secure QUIC (Initial secrets and packet protection)
+    url: https://www.rfc-editor.org/rfc/rfc9001.html
+    retrieved: 2026-12-22
+  rfc9849:
+    title: RFC 9849 TLS Encrypted Client Hello
+    url: https://www.rfc-editor.org/rfc/rfc9849.html
+    retrieved: 2026-12-22
+  iana-hpke:
+    title: IANA Hybrid Public Key Encryption (HPKE) KEM identifiers
+    url: https://www.iana.org/assignments/hpke/hpke.xhtml
+    retrieved: 2026-12-22
+  iana-pkix-alg:
+    title: IANA SMI Security for PKIX Algorithms (1.3.6.1.5.5.7.6), composite ML-DSA (RFC 10073)
+    url: https://www.iana.org/assignments/smi-numbers/smi-numbers.xhtml
+    retrieved: 2026-12-22
+  chrome-mlkem:
+    title: Google Security Blog, A new path for Kyber on the web (Chrome 131 moves to X25519MLKEM768)
+    url: https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html
+    retrieved: 2026-12-22
+  firefox-mlkem:
+    title: Mozilla Bug 1919097, mlkem768x25519 enabled by default on desktop (Firefox 132)
+    url: https://bugzilla.mozilla.org/show_bug.cgi?id=1919097
+    retrieved: 2026-12-22
+  mozilla-pq-transition:
+    title: Mozilla blog, Accelerating our post-quantum transition (key shares Firefox sends)
+    url: https://blog.mozilla.org/en/mozilla/post-quantum-transition/
+    retrieved: 2026-12-22
+  apple-pq-tls:
+    title: Apple Support, Prepare your network for quantum-secure encryption in TLS (iOS 26, macOS Tahoe 26)
+    url: https://support.apple.com/en-us/122756
+    retrieved: 2026-12-22
+  ms-browsers-pqc:
+    title: Microsoft Post-Quantum Crypto Tech Blog, Browsers and post-quantum cryptography (Edge)
+    url: https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/browsers-and-post-quantum-cryptography/4579454
+    retrieved: 2026-12-22
+  windows-tls-pqc:
+    title: Microsoft, Windows TLS 1.3 and post-quantum crypto FAQ (ML-KEM groups not on by default)
+    url: https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389
+    retrieved: 2026-12-22
+  go-126:
+    title: Go 1.26 Release Notes (SecP256r1MLKEM768 and SecP384r1MLKEM1024 on by default)
+    url: https://go.dev/doc/go1.26
+    retrieved: 2026-12-22
+  mozilla-ca-bundle:
+    title: curl CA certificates extracted from Mozilla (certifi follows the same store)
+    url: https://curl.se/docs/caextract.html
+    retrieved: 2026-12-22
+  nmap-xml:
+    title: Nmap XML output format (DTD)
+    url: https://nmap.org/book/nmap-dtd.html
+    retrieved: 2026-12-22
+  rfc10024:
+    title: "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3"
+    url: https://www.rfc-editor.org/rfc/rfc10024.html
+    retrieved: 2026-12-21
+  rfc10042:
+    title: "RFC 10042: Post-Quantum/Traditional Hybrid Key Exchange with ML-KEM for Use in SSH"
+    url: https://www.rfc-editor.org/rfc/rfc10042.html
+    retrieved: 2026-12-21
+  rfc8332:
+    title: "RFC 8332: Use of RSA Keys with SHA-256 and SHA-512 in the Secure Shell (SSH) Protocol"
+    url: https://www.rfc-editor.org/rfc/rfc8332.html
+    retrieved: 2026-12-21
+  rfc8017:
+    title: RFC 8017 PKCS #1 RSA Cryptography Specifications (OIDs)
+    url: https://www.rfc-editor.org/rfc/rfc8017
+    retrieved: 2026-12-21
+  rfc5480:
+    title: RFC 5480 Elliptic Curve Cryptography Subject Public Key Information
+    url: https://www.rfc-editor.org/rfc/rfc5480
+    retrieved: 2026-12-21
+  rfc5758:
+    title: RFC 5758 Additional Algorithms for ECDSA and DSA signatures (OIDs)
+    url: https://www.rfc-editor.org/rfc/rfc5758
+    retrieved: 2026-12-21
+  rfc8410:
+    title: RFC 8410 Algorithm Identifiers for Ed25519, Ed448, X25519 and X448
+    url: https://www.rfc-editor.org/rfc/rfc8410
+    retrieved: 2026-12-21
+  rfc3279:
+    title: RFC 3279 Algorithms and Identifiers for the Internet X.509 PKI
+    url: https://www.rfc-editor.org/rfc/rfc3279
+    retrieved: 2026-12-21
+  cabf-br:
+    title: CA/Browser Forum Baseline Requirements (certificate validity limits)
+    url: https://cabforum.org/working-groups/server/baseline-requirements/documents/
+    retrieved: 2026-12-21
+
+  # Formats
+  cyclonedx-16:
+    title: CycloneDX v1.6 specification (cryptographic assets)
+    url: https://cyclonedx.org/docs/1.6/json/
+    retrieved: 2026-12-21
+  sarif-210:
+    title: SARIF Version 2.1.0 (OASIS)
+    url: https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html
+    retrieved: 2026-12-21
+  elf-spec:
+    title: System V ABI ELF dynamic section (DT_NEEDED)
+    url: https://refspecs.linuxfoundation.org/elf/gabi4+/ch5.dynamic.html
+    retrieved: 2026-12-21
+  pe-format:
+    title: Microsoft PE format (import directory)
+    url: https://learn.microsoft.com/en-us/windows/win32/debug/pe-format
+    retrieved: 2026-12-21
+  go-buildinfo:
+    title: Go runtime/debug BuildInfo
+    url: https://pkg.go.dev/runtime/debug#BuildInfo
+    retrieved: 2026-12-21
+  oci-image-spec:
+    title: OCI Image Format Specification
+    url: https://github.com/opencontainers/image-spec/blob/main/spec.md
+    retrieved: 2026-12-21
+  oci-distribution-spec:
+    title: OCI Distribution Specification
+    url: https://github.com/opencontainers/distribution-spec/blob/main/spec.md
+    retrieved: 2026-12-21
+  registry-api:
+    title: CNCF Distribution HTTP API V2
+    url: https://distribution.github.io/distribution/spec/api/
+    retrieved: 2026-12-21
+  registry-token-auth:
+    title: CNCF Distribution token authentication
+    url: https://distribution.github.io/distribution/spec/auth/token/
+    retrieved: 2026-12-21
+  docker-hub-repos:
+    title: Docker Hub repositories (default registry and library namespace)
+    url: https://docs.docker.com/docker-hub/repos/
+    retrieved: 2026-12-21
+  dpkg-status:
+    title: dpkg status database format (deb-control fields)
+    url: https://manpages.debian.org/bookworm/dpkg-dev/deb-control.5.en.html
+    retrieved: 2026-12-21
+  apk-installed:
+    title: Alpine apk installed database format
+    url: https://wiki.alpinelinux.org/wiki/Apk_spec
+    retrieved: 2026-12-21
+    note: The host answered automated fetches with HTTP 403 on the retrieval date.
+  haproxy-pqc:
+    title: HAProxy - What is post-quantum cryptography (ssl-default-bind-curves example; PQ curves need HAProxy-built packages)
+    url: https://www.haproxy.com/glossary/what-is-post-quantum-cryptography-pqc
+    retrieved: 2026-12-21
+  traefik-tls-algorithms:
+    title: Traefik TLS algorithms (post-quantum curvePreferences)
+    url: https://doc.traefik.io/traefik/security/tls-algorithms/
+    retrieved: 2026-12-21
+  strongswan-600:
+    title: strongSwan 6.0.0 released (ML-KEM additional key exchanges, ke1_ syntax)
+    url: https://strongswan.org/blog/2024/12/03/strongswan-6.0.0-released.html
+    retrieved: 2026-12-21
+  python-ssl:
+    title: Python ssl module
+    url: https://docs.python.org/3/library/ssl.html
+    retrieved: 2026-12-21
+  alpine-packages:
+    title: Alpine Linux package index (openssl 3.5.10-r0, openssh-server 10.6_p2-r0, python3 3.14.11-r0 in v3.25 main)
+    url: https://pkgs.alpinelinux.org/packages
+    retrieved: 2026-12-22
+  fips-197:
+    title: FIPS 197 Advanced Encryption Standard (S-box)
+    url: https://csrc.nist.gov/pubs/fips/197/final
+    retrieved: 2026-12-21
+  fips-46-3:
+    title: FIPS 46-3 Data Encryption Standard (withdrawn; S-boxes)
+    url: https://csrc.nist.gov/pubs/fips/46-3/final
+    retrieved: 2026-12-21
+  fips-180-4:
+    title: FIPS 180-4 Secure Hash Standard (round constants)
+    url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+    retrieved: 2026-12-21
+  rfc1321:
+    title: RFC 1321 The MD5 Message-Digest Algorithm (sine table)
+    url: https://www.rfc-editor.org/rfc/rfc1321
+    retrieved: 2026-12-21
+  github-codeowners:
+    title: GitHub CODEOWNERS syntax
+    url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+    retrieved: 2026-12-21
+
+  # Risk modelling
+  mosca-2015:
+    title: Mosca, Cybersecurity in an era with quantum computers - will we be ready? (IACR ePrint 2015/1075)
+    url: https://eprint.iacr.org/2015/1075
+    retrieved: 2026-12-21
+  gri-qtt-2024:
+    title: Global Risk Institute Quantum Threat Timeline Report 2024
+    url: https://globalriskinstitute.org/publication/2024-quantum-threat-timeline-report/
+    retrieved: 2026-12-21
+
+  # Third-party providers
+  can-i-take-over-xyz:
+    title: can-i-take-over-xyz (service CNAME fingerprints)
+    url: https://github.com/EdOverflow/can-i-take-over-xyz
+    retrieved: 2026-12-21
+  google-workspace-mx:
+    title: Google Workspace MX record values
+    url: https://support.google.com/a/answer/174125
+    retrieved: 2026-12-21
+  m365-dns:
+    title: Microsoft 365 external DNS records
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/external-domain-name-system-records
+    retrieved: 2026-12-21
+  cloudflare-cdn-cname:
+    title: Cloudflare partial (CNAME) setup
+    url: https://developers.cloudflare.com/dns/zone-setups/partial-setup/
+    retrieved: 2026-12-21
+  aws-cloudfront-domains:
+    title: Amazon CloudFront distribution domain names
+    url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html
+    retrieved: 2026-12-21
+
+  # Lab images
+  docker-hub-nginx:
+    title: Docker Official Image nginx
+    url: https://hub.docker.com/_/nginx
+    retrieved: 2026-12-21
+  docker-hub-alpine:
+    title: Docker Official Image alpine
+    url: https://hub.docker.com/_/alpine
+    retrieved: 2026-12-21
+  docker-hub-debian:
+    title: Docker Official Image debian
+    url: https://hub.docker.com/_/debian
+    retrieved: 2026-12-21

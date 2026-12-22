@@ -1,0 +1,55 @@
+# Cryptographic libraries recognised in lock files, SBOMs and OS package
+# databases. pq_since: first version with ML-KEM or hybrid post-quantum key
+# exchange (a list gives the first fixed version per release line). kind:
+#   pq-library   post-quantum algorithms are the library's purpose
+#   crypto       general cryptography library
+#   tls          TLS or SSH implementation
+#   runtime      language runtime with a crypto module
+meta:
+  updated: 2026-12-21
+
+libraries:
+  - {ecosystem: pypi, name: cryptography, kind: crypto, pq_since: "49.0.0", note: "ML-KEM/ML-DSA with OpenSSL 3.5+ backends from 49.0.0 (47.0.0 with AWS-LC or BoringSSL only).", source: pyca-changelog}
+  - {ecosystem: pypi, name: liboqs-python, kind: pq-library, source: liboqs}
+  - {ecosystem: pypi, name: oqs, kind: pq-library, source: liboqs}
+  - {ecosystem: pypi, name: pycryptodome, kind: crypto, source: pycryptodome}
+  - {ecosystem: pypi, name: pycryptodomex, kind: crypto, source: pycryptodome}
+  - {ecosystem: pypi, name: pyopenssl, kind: tls, note: "Uses the cryptography package's OpenSSL.", source: pyca-changelog}
+  - {ecosystem: pypi, name: paramiko, kind: tls, note: "SSH key exchange comes from paramiko itself; no ML-KEM listed in its docs at retrieval.", source: pyca-changelog}
+  - {ecosystem: npm, name: "@noble/post-quantum", kind: pq-library, source: noble-pq}
+  - {ecosystem: npm, name: node-forge, kind: crypto, source: nodejs-crypto}
+  - {ecosystem: npm, name: crypto-js, kind: crypto, source: nodejs-crypto}
+  - {ecosystem: npm, name: jsrsasign, kind: crypto, source: nodejs-crypto}
+  - {ecosystem: npm, name: md5, kind: crypto, source: nodejs-crypto}
+  - {ecosystem: maven, name: "org.bouncycastle:bcprov-jdk18on", kind: crypto, pq_since: "1.79", source: bouncycastle-179}
+  - {ecosystem: maven, name: "org.bouncycastle:bcprov-jdk15on", kind: crypto, note: "jdk15on artifacts ended before 1.79; post-quantum support is in the jdk18on line.", source: bouncycastle-179}
+  - {ecosystem: maven, name: "org.bouncycastle:bctls-jdk18on", kind: tls, pq_since: "1.79", source: bouncycastle-179}
+  - {ecosystem: go, name: go, kind: runtime, pq_since: "1.24", note: "crypto/mlkem and X25519MLKEM768 on by default in crypto/tls.", source: [go-124, cloudflare-pqc-support]}
+  - {ecosystem: go, name: github.com/cloudflare/circl, kind: pq-library, source: cloudflare-pqc-support}
+  - {ecosystem: go, name: github.com/open-quantum-safe/liboqs-go, kind: pq-library, source: liboqs}
+  - {ecosystem: cargo, name: rustls, kind: tls, pq_since: "0.23.27", note: "X25519MLKEM768 enabled by default from 0.23.27.", source: cloudflare-pqc-support}
+  - {ecosystem: cargo, name: ml-kem, kind: pq-library, source: rustcrypto-mlkem}
+  - {ecosystem: cargo, name: ml-dsa, kind: pq-library, source: cloudflare-pqc-support}
+  - {ecosystem: cargo, name: aws-lc-rs, kind: crypto, note: "ML-KEM available; ML-DSA behind the unstable feature.", source: cloudflare-pqc-support}
+  - {ecosystem: cargo, name: rustls-post-quantum, kind: pq-library, source: cloudflare-pqc-support}
+  - {ecosystem: cargo, name: ring, kind: crypto, source: rust-ring}
+  - {ecosystem: cargo, name: openssl, kind: tls, note: "Uses the system OpenSSL; PQ support follows the linked OpenSSL version.", source: openssl-35-news}
+  - {ecosystem: cargo, name: pqcrypto, kind: pq-library, source: liboqs}
+  - {ecosystem: nuget, name: BouncyCastle.Cryptography, kind: crypto, source: bouncycastle-releases}
+  - {ecosystem: composer, name: phpseclib/phpseclib, kind: crypto, source: php-openssl}
+  - {ecosystem: rubygems, name: openssl, kind: tls, note: "Uses the system OpenSSL.", source: ruby-openssl}
+  # Operating system packages (containers and SBOMs)
+  - {ecosystem: os, name: openssl, kind: tls, pq_since: "3.5.0", source: [openssl-35-news, cloudflare-pqc-support]}
+  - {ecosystem: os, name: libssl3, kind: tls, pq_since: "3.5.0", source: [openssl-35-news, cloudflare-pqc-support]}
+  - {ecosystem: os, name: libssl3t64, kind: tls, pq_since: "3.5.0", source: [openssl-35-news, cloudflare-pqc-support]}
+  - {ecosystem: os, name: openssl-libs, kind: tls, pq_since: "3.5.0", source: [openssl-35-news, cloudflare-pqc-support]}
+  - {ecosystem: os, name: libcrypto3, kind: tls, pq_since: "3.5.0", source: [openssl-35-news, cloudflare-pqc-support]}
+  - {ecosystem: os, name: libssl1.1, kind: tls, note: "OpenSSL 1.1.1 is end of life and has no ML-KEM.", source: openssl-35-news}
+  - {ecosystem: os, name: libgnutls30, kind: tls, pq_since: "3.8.8", source: cloudflare-pqc-support}
+  - {ecosystem: os, name: gnutls, kind: tls, pq_since: "3.8.8", source: cloudflare-pqc-support}
+  - {ecosystem: os, name: openssh-server, kind: tls, pq_since: "9.9", note: "mlkem768x25519-sha256 from 9.9, default from 10.0; sntrup761x25519 default from 9.0.", source: openssh-release-notes}
+  - {ecosystem: os, name: openssh-client, kind: tls, pq_since: "9.9", source: openssh-release-notes}
+  - {ecosystem: os, name: openssh, kind: tls, pq_since: "9.9", source: openssh-release-notes}
+  - {ecosystem: os, name: nodejs, kind: runtime, pq_since: ["24.5.0", "22.20.0"], source: cloudflare-pqc-support}
+  - {ecosystem: os, name: openjdk, kind: runtime, pq_since: "27", note: "PQ TLS key exchange (JEP 527) from JDK 27; ML-KEM API (JEP 496) from JDK 24.", source: [jep-527, jep-496]}
+  - {ecosystem: os, name: liboqs, kind: pq-library, source: liboqs}

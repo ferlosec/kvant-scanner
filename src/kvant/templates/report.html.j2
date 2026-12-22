@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+{% import "report_parts.html.j2" as p with context %}
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t('report.title') }} · {{ t('brand') }}</title>
+<style>{{ css | safe }}
+body { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.rhead { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.rhead img { max-height: 32px; }
+.rhead .brandname { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; }
+.rhead .rmeta { margin-left: auto; }
+.svcblock { border-top: 1px solid var(--border); }
+@media print { .card { break-inside: avoid; } body { padding: 0; } }
+</style></head>
+<body>
+<header class="rhead">{% if logo %}<img src="{{ logo }}" alt="">{% else %}{{ mark | safe }}{% endif %}<span class="brandname">{{ t('brand') }}</span>{% if org_name %}<span class="strong">{{ org_name }}</span>{% endif %}
+<span class="rmeta muted mono">{{ m.scan | join('   ') }} · {{ generated }}</span></header>
+<section class="card lead"><h2>{{ t('sections.summary') }}</h2><p>{{ m.summary | join(' ') }}</p></section>
+<div class="grid">
+<section class="card s4 stat"><h2>{{ t('sections.readiness') }}</h2><div class="statrow">{{ ring | safe }}<div><p class="big">{{ m.readiness.text }}</p><p class="muted">{{ t('readiness.grade', grade=m.readiness.grade) }} · {{ t('readiness.requirements', n=m.readiness.met, m=m.readiness.total, p=m.readiness.part) }}</p></div></div></section>
+<section class="card s4 stat"><h2>{{ t('sections.kx_chart') }}</h2><div class="statrow">{{ donut | safe }}<ul class="counts">{% for x in m.kx %}<li><span class="mono">{{ x.n }}</span> {{ p.mark(x) }}</li>{% endfor %}</ul></div></section>
+<section class="card s4 stat"><h2>{{ t('sections.findings') }}</h2>{{ sevbar | safe }}<ul class="counts row">{% for x in m.severity %}<li><span class="mono">{{ x.n }}</span> {{ p.mark(x) }}</li>{% endfor %}</ul></section>
+</div>
+<section class="card flush"><h2>{{ t('sections.services') }}</h2>{{ p.services_table(m.services, link=false) }}
+{% if level == 'full' %}{% for s in m.services %}{% if s.evidence %}<div class="svcblock"><h2 class="pad"><span class="mono">{{ s.name }}</span></h2>{{ p.evidence(s.evidence) }}</div>{% endif %}{% endfor %}{% endif %}</section>
+{% if m.domain %}<section class="card flush"><h2>{{ t('sections.domain') }}</h2><table class="tbl">{% for d in m.domain %}{% for row in d.rows %}<tr><td class="mono strong">{{ d.name if loop.first }}</td><td class="muted">{{ row.label }}</td><td>{{ row.value }} {% if row.severity %}{{ p.mark(row.severity) }}{% endif %}</td></tr>{% endfor %}{% endfor %}</table></section>{% endif %}
+{% if m.code %}<section class="card flush"><h2>{{ t('sections.code') }}</h2><table class="tbl">{{ p.th(['severity', 'file', 'finding']) }}<tbody>{% for x in m.code %}<tr><td>{{ p.mark(x.severity) }}</td><td class="mono strong">{{ x.where }}</td><td>{{ x.title }}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+{% if m.not_probed %}<section class="card"><h2>{{ t('sections.not_probed') }}</h2>{% for x in m.not_probed %}<p>{{ x }}</p>{% endfor %}</section>{% endif %}
+{% if m.clients.rows %}<section class="card flush"><h2>{{ t('sections.clients') }}</h2>{{ p.clients(m.clients) }}</section>{% endif %}
+<section class="card"><h2>{{ t('sections.subscores') }}</h2>{{ p.subscores(m.readiness, 2) }}</section>
+{% if m.readiness.standards %}<section class="card"><h2>{{ t('sections.standards_met') }}</h2>{{ p.subscores({'subscores': m.readiness.standards}, 2) }}</section>{% endif %}
+<section class="card flush"><h2>{{ t('sections.deadlines') }}</h2>{{ p.deadlines(m.deadlines) }}</section>
+<section class="card"><h2>{{ t('sections.findings') }}</h2>{{ p.findings(m.findings, link=false) }}</section>
+<section class="card flush"><h2>{{ t('sections.standards') }}</h2><table class="tbl">{% for s in sources %}<tr><td class="mono strong">{{ s.id }}</td><td>{{ s.title }}</td><td class="mono muted">{{ s.url }}</td></tr>{% endfor %}</table></section>
+<p class="muted mono">{{ t('brand') }} {{ version }}</p>
+</body></html>

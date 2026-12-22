@@ -1,0 +1,81 @@
+{% extends "base.html.j2" %}{% block title %}Overview{% endblock %}{% block body %}
+{% set LEVELS = ('none', 'low', 'medium', 'high', 'critical') %}
+{% set LTONE = {'none': 'safe', 'low': 'vulnerable', 'medium': 'vulnerable', 'high': 'weak', 'critical': 'weak'} %}
+<div class="grid hero-row">
+<section class="card s4 m6"><div class="cardhead"><h2>Readiness</h2>{% if delta %}<span class="delta {{ 'up' if delta > 0 else 'down' if delta < 0 }}" title="against the scan of the same targets before this one">{{ '+' if delta > 0 }}{{ delta }}</span>{% endif %}</div>
+<div class="hero"><div class="hero-top t-{{ band }}"><div class="grade {{ 'none' if o.score is none }}" aria-label="Grade {{ checks.grade }}"><span>{{ checks.grade if o.score is not none else '-' }}</span></div>{{ gauge | safe }}</div>
+<p class="band t-{{ band }}">{{ o.band or 'Not scored' }}</p>
+{% if o.total %}<p><a class="link" href="/deadlines{{ qs }}">{{ o.met }} of {{ o.total }} requirements met</a>{% if o.part %}<span class="muted">, {{ o.part }} in part</span>{% endif %}</p>{% endif %}
+<p class="muted">{{ o.scored or 0 }} of {{ o.assets or 0 }} assets scored</p>
+{% if checks.total %}<p><a class="link" href="/risks{{ qs }}">{{ checks.failed | length }} of {{ checks.total }} checks failing</a></p>{% endif %}</div>
+</section>
+<section class="card s5 m6"><div class="cardhead"><h2>Subscores</h2><span class="aside">requirements met, of {{ top() }}</span></div>
+<table class="bars">
+{% for d in dims %}<tr title="{{ d.met }} of {{ d.total }} requirements met"><th>{{ d.name }}</th><td class="meter">{{ bar(d.score, d.band) }}</td><td class="n strong">{{ d.score | num }}</td><td class="n muted nw">{{ d.met }}/{{ d.total }}</td></tr>
+{% endfor %}</table>
+{% if radar %}<div class="chart">{{ radar | safe }}</div>{% endif %}
+<p class="muted small">{{ o.calculation }}</p>
+</section>
+<section class="card s3"><div class="cardhead"><h2>Exposure</h2><span class="aside">harvest now, decrypt later</span></div>
+<p class="big lvl lvl-{{ hndl.level }}">{{ hndl.level | capitalize }}</p>
+<div class="steps5 t-{{ LTONE[hndl.level] }}" role="img" aria-label="Level {{ hndl.level }}">{% for l in LEVELS %}<span class="{{ 'on' if loop.index0 <= LEVELS.index(hndl.level) }}"></span>{% endfor %}</div>
+<div class="scale"><span>none</span><span>critical</span></div>
+<p class="counts">{% for k in ('critical', 'high', 'medium', 'low', 'none') %}{% if hndl.counts[k] %}<span><b class="lvl-{{ k }}">{{ hndl.counts[k] }}</b>{{ k }}</span>{% endif %}{% endfor %}</p>
+<h3>Assets by verdict</h3>
+<p class="chips">{% for v in verdict_order %}{% if asset_verdicts[v] %}<a href="/assets?verdict={{ v }}{{ qa }}" class="chip v-{{ v }}">{{ chip[v] }} <b>{{ asset_verdicts[v] }}</b></a>{% endif %}{% endfor %}{% if not asset_verdicts.values() | sum %}<span class="muted">none scored</span>{% endif %}</p>
+</section>
+
+<div class="kpis s12">
+<div class="kpi"><p class="k">Assets</p><p class="v">{{ r.assets | length }}</p><p class="s">{{ o.scored or 0 }} scored{% if skipped %}, <a class="link" href="/assets{{ qs }}#not-checked">{{ skipped | length }} not checked</a>{% endif %}</p></div>
+<div class="kpi {{ 'alert' if r.summary.critical }}"><p class="k">High</p><p class="v">{{ r.summary.critical or 0 }}</p><p class="s">broken, given to current clients</p></div>
+<div class="kpi"><p class="k">Findings</p><p class="v">{{ counted }}</p><p class="s">counted, {{ info }} informational</p></div>
+<div class="kpi"><p class="k">Handshakes</p><p class="v">{{ handshakes or 0 }}</p><p class="s">{% if elapsed %}in {{ elapsed }}{% else %}connections opened{% endif %}</p></div>
+<div class="kpi {{ 'alert' if passed_deadlines }}"><p class="k">Dates passed</p><p class="v">{{ passed_deadlines }}</p><p class="s">requirements with findings</p></div>
+<div class="kpi"><p class="k">Next date</p>{% if next_deadline %}<p class="v">{{ next_deadline.days_left }}<span class="muted small"> days</span></p><p class="s">{{ next_deadline.name }}, {{ next_deadline.date }}</p>{% else %}<p class="v">-</p><p class="s">no upcoming date with findings</p>{% endif %}</div>
+</div>
+
+
+{% if checks.total %}<section class="card s12"><div class="cardhead"><h2>Checks by category</h2><a class="aside link" href="/risks{{ qs }}">{{ checks.total - (checks.failed | length) }} of {{ checks.total }} passed</a></div>
+<div class="catrows">{% for k in checks.categories %}{% set n = k.passed + k.failed %}<a class="catrow {{ 'bad' if k.failed }}" href="/risks{{ qs }}#cat-{{ k.id }}" title="{{ k.help }}"><b>{{ k.name }}</b><span class="px">Passed {{ k.passed }}/{{ n }}</span><span class="track t-safe"><span class="fill w{{ (100 * k.passed / n) | round | int if n else 0 }}"></span></span></a>{% endfor %}</div>
+</section>{% endif %}
+
+<section class="card s7"><div class="cardhead"><h2>Standards</h2><span class="aside">requirements met by standard</span></div>
+{% if standards %}<table class="bars">
+{% for d in standards %}<tr><th>{{ d.name }}</th><td class="meter">{{ bar(d.score, d.band) }}</td><td class="n strong">{{ d.score | num }}</td><td class="n muted nw">{{ d.met }}/{{ d.total }}</td></tr>
+{% endfor %}</table>{% else %}<p class="empty">No loaded requirement applies to this scan.</p>{% endif %}
+</section>
+<section class="card s5"><div class="cardhead"><h2>Requirements not met</h2><a class="aside link" href="/deadlines{{ qs }}">all {{ o.total or 0 }}</a></div>
+{% if unmet %}<table class="tbl"><tbody>{% for x in unmet %}<tr title="{{ x.text }}"><td><b>{{ x.name }}</b>{% if x.control %}<span class="sub">{{ x.control }}</span>{% endif %}</td><td class="mono nw">{{ x.date or 'no date' }}</td><td class="n nw">{{ x.failing }} of {{ x.assets }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">{{ o.met or 0 }} of {{ o.total or 0 }} met.</p>{% endif %}
+</section>
+
+<section class="card s7"><div class="cardhead"><h2>Key exchange posture</h2><span class="aside">{{ posture | sum(attribute='n') }} endpoint(s)</span></div>
+{% if posture %}<div class="stack" role="img" aria-label="Endpoints by key exchange status">{% for p in posture %}<span class="seg t-{{ p.tone }} w{{ p.pct }}" title="{{ p.label }}: {{ p.n }}"></span>{% endfor %}</div>
+<ul class="legend two">{% for p in posture %}<li class="t-{{ p.tone }}"><span class="dot"></span><span><b>{{ p.label }}</b><small>{{ p.text }}</small></span><span class="num">{{ p.n }}</span></li>{% endfor %}</ul>
+{% else %}<p class="empty">No network endpoint in this scan.</p>{% endif %}
+</section>
+<section class="card s5"><div class="cardhead"><h2>Algorithms in use</h2><span class="aside">by assets using them</span></div>
+{% if inventory %}<div class="inv">{% for e in inventory %}<span class="name">{{ e.name }}</span><span class="track t-{{ e.verdict }}"><span class="fill w{{ e.pct }}"></span></span><span class="num">{{ e.assets }}</span>{% endfor %}</div>
+{% else %}<p class="empty">No algorithm was identified in a counted finding.</p>{% endif %}
+</section>
+<section class="card s12"><div class="cardhead"><h2>Lowest scoring assets</h2><a class="aside link" href="/assets{{ qs }}">all {{ nav_counts.assets }} assets</a></div>
+{% if worst %}<div class="wrap"><table class="tbl stackable"><thead><tr><th>Verdict</th><th class="n">Score</th><th>Asset</th><th>Key exchange</th><th>Exposure</th></tr></thead><tbody>
+{% for x in worst %}<tr data-href="/asset?id={{ x.a.id | urlencode }}{{ qa }}"><td>{{ chiptag(x.a.verdict) }}</td><td class="n"><span class="score t-{{ x.band }}">{{ x.score | num }}</span></td>
+<td><a class="name" href="/asset?id={{ x.a.id | urlencode }}{{ qa }}">{{ x.a.name }}</a></td>
+<td>{% if x.status %}<span class="pill t-{{ x.status_tone }}" title="{{ x.status_text }}">{{ x.status_label }}</span>{% else %}<span class="mono">{{ x.kx or '-' }}</span>{% endif %}</td>
+<td><span class="lvl lvl-{{ x.hndl }}">{{ x.hndl | capitalize }}</span></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">No asset was scored.</p>{% endif %}
+</section>
+
+{% if deadlines %}<section class="card s12"><div class="cardhead"><h2>Deadlines</h2><a class="aside link" href="/deadlines{{ qs }}">timeline and every requirement</a></div>
+<div class="wrap"><table class="tbl stackable"><thead><tr><th>Date</th><th>Left</th><th>Standard</th><th class="n">Assets</th><th>Requirement</th></tr></thead><tbody>
+{% for d in deadlines %}<tr><td class="mono nw">{{ d.date or '-' }}</td><td class="nw">{% if d.status == 'passed' %}<span class="pill t-weak">passed</span>{% elif d.status == 'upcoming' %}<span class="mono">{{ d.days_left }} days</span>{% else %}<span class="muted">no date</span>{% endif %}</td><td><b>{{ d.name }}</b>{% if d.control %}<span class="sub">{{ d.control }}</span>{% endif %}</td><td class="n">{{ d.all_assets }}</td><td>{{ d.text }}{% if d.more %} <a class="link muted" href="/deadlines{{ qs }}">+{{ d.more }} more</a>{% endif %}</td></tr>
+{% endfor %}</tbody></table></div></section>{% endif %}
+
+{% if trend_chart %}<section class="card {{ 's7' if domains else 's12' }}"><div class="cardhead"><h2>Readiness over time</h2><a class="aside link" href="/history{{ qs }}">{{ trend_n }} scans of these targets, compare two</a></div>{{ trend_chart | safe }}</section>{% endif %}
+{% if domains %}<section class="card {{ 's5' if trend_chart else 's12' }}"><div class="cardhead"><h2>By domain</h2></div>
+<table class="tbl"><thead><tr><th>Domain</th><th class="n">Score</th><th>Band</th><th class="n">Assets</th></tr></thead><tbody>
+{% for g in domains %}<tr><td><a class="name" href="/assets?q={{ g.name if g.name != 'addresses' else '' }}{{ qa }}">{{ g.name }}</a></td><td class="n"><span class="score t-{{ g.cls }}">{{ g.score | num }}</span></td><td>{{ g.band }}</td><td class="n">{{ g.assets }}</td></tr>
+{% endfor %}</tbody></table></section>{% endif %}
+</div>
+{% endblock %}

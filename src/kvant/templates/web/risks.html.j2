@@ -1,0 +1,53 @@
+{% extends "base.html.j2" %}{% block title %}Risks{% endblock %}{% block body %}
+{% set tone = {'high': 'weak', 'medium': 'vulnerable', 'low': 'unknown', 'pass': 'safe', 'info': 'unknown'} %}
+<section class="card report t-{{ band }}">
+<div class="grade" aria-label="Grade {{ c.grade }}"><span>{{ c.grade }}</span></div>
+<div class="reporthead">
+<p class="big">{% if c.score is not none %}{{ c.score | num }}<span class="of"> / {{ top() }}</span>{% else %}Not scored{% endif %} <span class="pill t-{{ band }}">{{ band_label }}</span></p>
+<p class="lead"><b>{{ c.failed | length }}</b> of {{ c.total }} checks failing across {{ nav_counts.assets }} {{ 'asset' if nav_counts.assets == 1 else 'assets' }}.{% if o.total %} <b>{{ o.met }}</b> of {{ o.total }} standards requirements met, {{ o.part or 0 }} in part.{% endif %}</p>
+<p class="muted">Grade {{ c.grade }}: {{ grade_help }}</p>
+</div>
+<div class="sevs">{% for s in c.by_severity %}<a class="sev t-{{ tone[s.id] }} {{ 'zero' if not s.count }}" href="#failed" title="{{ s.help }}"><b>{{ s.count }}</b><span>{{ sev_label(s.id) }}</span></a>{% endfor %}</div>
+</section>
+
+<section class="card flow"><div class="cardhead"><h2>Standards</h2><a class="aside link" href="/deadlines{{ qs }}">requirements and dates</a></div>
+{% if standards %}<table class="bars">{% for d in standards %}<tr><th>{{ d.name }}</th><td class="meter">{{ bar(d.score, d.band) }}</td><td class="n strong">{{ d.score | num }}</td><td class="n muted nw">{{ d.met }}/{{ d.total }}</td></tr>{% endfor %}</table>{% else %}<p class="empty">No loaded requirement applies to this scan.</p>{% endif %}
+</section>
+
+<div class="grid flow">
+<section class="card s4"><h2>No failing check</h2>{% if c.strong %}<p class="tags">{% for n in c.strong %}<span class="pill t-safe">{{ n }}</span> {% endfor %}</p>{% else %}<p class="muted">0 of {{ c.categories | length }} categories.</p>{% endif %}</section>
+<section class="card s4"><h2>Open risk</h2>{% if c.failed %}<ul class="plain">{% for x in c.failed[:4] %}<li><a class="link" href="#{{ x.id }}">{{ x.title }}</a> <span class="muted">· {{ sev_label(x.sev) }}</span></li>{% endfor %}</ul>{% else %}<p class="muted">0 failing.</p>{% endif %}</section>
+<section class="card s4"><h2>Next date</h2>{% if next_deadline %}<p class="big">{{ next_deadline.days_left }}<span class="of"> days</span></p><p class="muted">{{ next_deadline.name }}, {{ next_deadline.date }}. <a class="link" href="/deadlines{{ qs }}">All dates</a></p>{% else %}<p class="muted">No upcoming dated requirement has findings in this scan.</p>{% endif %}</section>
+</div>
+
+<section class="card flow"><div class="cardhead"><h2>Categories</h2><span class="aside">checks passed and failed</span></div>
+<div class="cats">{% for k in c.categories %}<a class="cat {{ 'bad' if k.failed else 'good' }}" href="#cat-{{ k.id }}" title="{{ k.help }}"><b>{{ k.name }}</b>
+<span class="tally"><span class="ok">Passed {{ k.passed }}/{{ k.passed + k.failed }}</span></span>
+<span class="track"><span class="fill t-safe w{{ (100 * k.passed / (k.passed + k.failed)) | round | int }}"></span></span></a>{% endfor %}</div>
+</section>
+
+<div class="subnav flow" id="failed"><a class="{{ 'on' if show == 'all' }}" href="/risks?show=all{{ qa }}">All checks <span class="badge">{{ c.total }}</span></a><a class="{{ 'on' if show == 'failed' }}" href="/risks?show=failed{{ qa }}">Failed <span class="badge">{{ c.failed | length }}</span></a><a class="{{ 'on' if show == 'passed' }}" href="/risks?show=passed{{ qa }}">Passed <span class="badge">{{ c.passed | length }}</span></a>{% if c.notes %}<a class="{{ 'on' if show == 'notes' }}" href="/risks?show=notes{{ qa }}">Info <span class="badge">{{ c.notes | length }}</span></a>{% endif %}</div>
+
+{% macro check(x, state) %}
+<details class="finding risk t-{{ tone[x.sev] }}" id="{{ x.id }}" {{ 'open' if state == 'failed' and x.sev == 'high' }}>
+<summary><span class="mk mk-{{ state }}" aria-hidden="true"></span><span class="ct"><b>{{ x.title }}</b><span class="rid">{{ x.id }}</span></span>
+{% if state == 'failed' %}<span class="pill t-{{ tone[x.sev] }}">{{ sev_label(x.sev) }}</span>{% elif state == 'passed' %}<span class="pill t-safe">Passed</span>{% else %}<span class="pill t-unknown">{{ sev_label('info') }}</span>{% endif %}
+<span class="ms">{{ x.assets | length }} {{ 'asset' if x.assets | length == 1 else 'assets' }}</span></summary>
+<dl><dt>What was found</dt><dd>{{ x.means }}</dd><dt>Why it matters</dt><dd>{{ x.why }}</dd>
+<dt>{{ 'Affected' if state == 'failed' else 'Seen on' }}</dt><dd class="tags">{% for a in x.assets[:24] %}<a class="tag" href="/asset?id={{ a.asset_id | urlencode }}{{ qa }}" title="{{ a.what }}">{{ a.asset }}</a> {% endfor %}{% if x.assets | length > 24 %}<span class="muted">and {{ x.assets | length - 24 }} more</span>{% endif %}</dd>
+<dt>Standards</dt><dd><a class="link" href="/explain?id={{ x.id }}{{ qa }}">Requirements that apply</a></dd></dl>
+</details>{% endmacro %}
+
+{% for k in c.categories %}
+{% set bad = c.failed | selectattr('category', 'equalto', k.id) | list %}
+{% set good = c.passed | selectattr('category', 'equalto', k.id) | list %}
+{% if (show in ('all', 'failed') and bad) or (show in ('all', 'passed') and good) %}
+<section class="card flow" id="cat-{{ k.id }}"><div class="cardhead"><h2>{{ k.name }}</h2><span class="aside">Passed {{ k.passed }}/{{ k.passed + k.failed }}</span></div>
+<p class="muted">{{ k.help }}</p>
+{% if show in ('all', 'failed') %}{% for x in bad %}{{ check(x, 'failed') }}{% endfor %}{% endif %}
+{% if show in ('all', 'passed') %}{% for x in good %}{{ check(x, 'passed') }}{% endfor %}{% endif %}
+</section>{% endif %}{% endfor %}
+{% if show in ('all', 'notes') and c.notes %}<section class="card flow" id="notes"><div class="cardhead"><h2>Info</h2><span class="aside">not counted</span></div>
+{% for x in c.notes %}{{ check(x, 'notes') }}{% endfor %}</section>{% endif %}
+<p class="muted small flow">Severity: the class of the algorithm and whether current clients get it. Data: <span class="mono">scoring.yaml</span>, <span class="mono">findings.yaml</span>.</p>
+{% endblock %}

@@ -1,0 +1,54 @@
+# NSA CNSA 2.0. Applies to National Security Systems; widely used as a
+# reference timeline. Categories map asset types to the CNSA 2.0 timetable.
+meta:
+  updated: 2026-12-21
+
+standards:
+  cnsa-2.0: {name: CNSA 2.0, version: "CSA May 2025, FAQ", jurisdiction: US NSS, source: [nsa-cnsa-2, nsa-cnsa-2-faq]}
+
+requirements:
+  - id: cnsa2-web-kex
+    standard: cnsa-2.0
+    text: Web browsers, servers and cloud services use ML-KEM-1024 exclusively by 2033 (support and prefer by 2025).
+    action: required
+    date: 2033-12-31
+    asset_types: [tls-endpoint, cloud-resource, domain]
+    dimensions: [key_exchange]
+    components_none: 'ML-KEM-1024'
+    source: [nsa-cnsa-2, nsa-cnsa-2-faq]
+  - id: cnsa2-web-auth
+    standard: cnsa-2.0
+    text: Web browsers, servers and cloud services use ML-DSA-87 (or LMS/XMSS for firmware) exclusively by 2033.
+    action: required
+    date: 2033-12-31
+    asset_types: [tls-endpoint, cloud-resource, domain]
+    dimensions: [authentication, certificate_chain]
+    components_none: 'ML-DSA-87|LMS|XMSS'
+    source: [nsa-cnsa-2, nsa-cnsa-2-faq]
+  - id: cnsa2-network-kex
+    standard: cnsa-2.0
+    text: Traditional networking equipment (VPNs, routers) uses CNSA 2.0 algorithms exclusively by 2030.
+    action: required
+    date: 2030-12-31
+    asset_types: [ssh-endpoint, ike-endpoint]
+    dimensions: [key_exchange, authentication, certificate_chain]
+    components_none: 'ML-KEM-1024|ML-DSA-87'
+    source: [nsa-cnsa-2, nsa-cnsa-2-faq]
+  - id: cnsa2-software
+    standard: cnsa-2.0
+    text: Operating systems and custom or legacy applications use CNSA 2.0 algorithms exclusively by 2033.
+    action: required
+    date: 2033-12-31
+    asset_types: [repository, file, image, dependency]
+    dimensions: [key_exchange, authentication, certificate_chain]
+    components_none: 'ML-KEM-1024|ML-DSA-87|LMS|XMSS'
+    verdicts: [weak, vulnerable, hybrid, safe]
+    source: [nsa-cnsa-2, nsa-cnsa-2-faq]
+  - id: cnsa2-symmetric
+    standard: cnsa-2.0
+    text: CNSA 2.0 requires AES-256 and SHA-384 or SHA-512.
+    action: required
+    date: 2033-12-31
+    dimensions: [symmetric_hash]
+    components_any: 'AES-128|AES-192|SHA-224|SHA-256|ChaCha20|SHA-1|MD5|3DES|DES|RC4'
+    source: nsa-cnsa-2

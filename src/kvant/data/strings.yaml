@@ -1,0 +1,410 @@
+# Every word the terminal, the web console and the HTML report print.
+# One vocabulary: the verdict, authentication and severity labels below are the
+# only ones used. Colours name a status token in theme.yaml; "none" is plain text.
+meta:
+  updated: 2026-12-22
+  source: kvant-method
+
+# Key exchange verdicts, worst first by rank. `status` maps what the prober
+# records to the verdict shown.
+key_exchange:
+  verdicts:
+    classical-only: {label: CLASSICAL ONLY, colour: red, rank: 0, pq: false, help: "Current clients get classical key exchange; no PQ group was accepted."}
+    pq-unused: {label: "PQ SUPPORTED, NOT USED", colour: yellow, rank: 1, pq: false, help: "A PQ group is accepted on request; current clients get classical."}
+    not-determined: {label: NOT DETERMINED, colour: grey, rank: 2, pq: false, help: "No handshake completed."}
+    pq-negotiated: {label: PQ NEGOTIATED, colour: green, rank: 3, pq: true, help: "Current clients get a PQ group."}
+    pq-required: {label: PQ REQUIRED, colour: green, rank: 4, pq: true, help: "Current clients get a PQ group; a classical-only client is refused."}
+  status:
+    pq-enforced: pq-required
+    pq-required: pq-required
+    pq-with-fallback: pq-negotiated
+    pq-negotiated: pq-negotiated
+    pq-available-not-negotiated: pq-unused
+    pq-not-preferred: pq-unused
+    pq-supported: pq-unused
+    classical-only: classical-only
+    classical-negotiated: classical-only
+    inconclusive: not-determined
+    mixed: not-determined
+
+authentication:
+  verdicts:
+    pq: {label: PQ, colour: none}
+    mixed: {label: MIXED, colour: yellow}
+    classical: {label: CLASSICAL, colour: yellow}
+    not-determined: {label: NOT DETERMINED, colour: grey}
+  status:
+    pq-enforced: pq
+    pq-available: mixed
+    classical-only: classical
+    inconclusive: not-determined
+
+severity:
+  high: {label: HIGH, colour: red}
+  medium: {label: MEDIUM, colour: yellow}
+  low: {label: LOW, colour: grey}
+  info: {label: INFO, colour: grey}
+
+# Words that never appear in output. A test reads every rendered surface for them.
+banned: [Hybrid, Vulnerable, quantum-vulnerable, PQ with fallback, safe, weak]
+
+brand: KVANT
+
+export:
+  html: Report HTML
+  json: Result JSON
+  cbom: CBOM CycloneDX
+  sarif: Findings SARIF
+  csv: Findings CSV
+  badge: Badge SVG
+
+run:
+  running: Scanning
+  done: Finished
+  failed: Failed
+
+sections:
+  scan: Scan
+  services: Services
+  domain: Domain
+  code: Code
+  not_probed: Not probed
+  clients: Clients
+  readiness: Readiness
+  deadlines: Deadlines
+  findings: Findings
+  summary: Summary
+  addresses: Addresses
+  certificates: Certificates
+  trend: Trend
+  probes: Probes
+  evidence: Evidence
+  subscores: Subscores
+  standards_met: Standards
+  hndl: Harvest now, decrypt later
+  kx_chart: Key exchange
+  severity_chart: Severity
+  history: History
+  compare: Compare
+  new_scan: New scan
+  standards: Standards data
+  settings: Settings
+  overview: Overview
+  explain: Explain
+
+columns:
+  verdict: VERDICT
+  score: SCORE
+  service: SERVICE
+  negotiated: NEGOTIATED
+  preferred: PREFERRED
+  fallback: FALLBACK
+  auth: AUTH
+  addresses: ADDRESSES
+  severity: SEVERITY
+  id: ID
+  title: TITLE
+  standard: STANDARD
+  date: DATE
+  left: LEFT
+  services: SERVICES
+  client: CLIENT
+  address: ADDRESS
+  file: FILE
+  finding: FINDING
+  record: RECORD
+  value: VALUE
+  subject: SUBJECT
+  key: KEY
+  signature: SIGNATURE
+  issuer: ISSUER
+  expires: EXPIRES
+  probe: PROBE
+  question: QUESTION
+  result: RESULT
+  time: MS
+  scan: SCAN
+  when: WHEN
+  targets: TARGETS
+  change: CHANGE
+  before: BEFORE
+  after: AFTER
+  file_name: FILE
+  updated: UPDATED
+  entries: ENTRIES
+  sources: SOURCES
+  setting: SETTING
+  seen: SEEN
+  why: WHY
+  actions: ""
+
+scan:
+  line: "{target}"
+  more: "{first} +{n}"
+  services: "{n} services"
+  service: "1 service"
+  addresses: "{n} addresses"
+  address: "1 address"
+  probes: "{n} probes"
+  time: "{t}"
+
+evidence:
+  key_exchange: Key exchange
+  authentication: Authentication
+  addresses: Addresses
+  negotiated: negotiated
+  preferred: preferred
+  pq_groups: PQ groups
+  hrr: HRR
+  tls12: TLS 1.2
+  tls_old: TLS 1.0/1.1
+  static_rsa: static RSA
+  fallback: fallback
+  certificate: certificate
+  mldsa: ML-DSA
+  host_key: host key
+  kex: PQ methods
+  offer: browser-like offer
+  offer_ssh: default offer
+  expires: "leaf expires in {days} days"
+  expired: leaf expired
+  public_ca: public CA
+  private_ca: private CA
+  self_signed: self-signed
+  chain_invalid: chain not valid
+  fallback_connects: classical-only client connects
+  fallback_refused: classical-only client refused
+  mldsa_no: not offered when requested
+  mldsa_yes: offered when requested
+  pq_first: PQ group chosen over a classical first choice
+  classical_first: classical chosen with a PQ group on offer
+  hrr_needed: needed
+  hrr_not_needed: not needed
+  hrr_upgrade: used to reach a PQ group
+  none: none
+  no_block: No handshake recorded.
+
+# What a probe answered, in one word or two.
+result:
+  accepted: accepted
+  rejected: refused
+  refused: refused
+  retry: retry
+  inconclusive: not determined
+  "not tested": not tested
+  "": not determined
+  connects: connects
+  fails: fails
+strength:
+  completed-handshake: completed handshake
+  server-share: server key share
+  server-hello: server hello
+  alert: alert
+  hello-retry: retry request
+  "": ""
+
+fallback:
+  connects: "yes"
+  refused: "no"
+  unknown: "?"
+
+addresses:
+  count: "{n} of {m} PQ"
+
+domain:
+  dnssec: DNSSEC
+  caa: CAA
+  mta_sts: MTA-STS
+  mx: MX
+  unsigned: not signed
+  no_record: no record
+  not_looked_up: not looked up
+  mode: "mode {mode}"
+  algorithm: "{name}, {role} {tag}"
+
+not_probed:
+  third_party: "{name} not probed. Enable with --third-party."
+  full: "Every group, cipher suite and TLS 1.0 alone not probed. Enable with --full."
+  discover: "Names from certificate transparency not probed. Enable with --discover."
+  ports: "Other service ports not probed. Enable with --all-ports."
+  unreachable: "{name}: {reason}."
+  out_of_scope: "{name} outside the scope."
+  address_fallback: "Fallback on other addresses not probed. Enable with --full."
+  none: None.
+
+clients:
+  split: "{group} on some addresses"
+  none: No client offers on record for this scan.
+  fails: fails
+
+readiness:
+  plain: "{score} of {max}"
+  none: not scored
+  requirements: "{n} of {m} requirements met, {p} in part"
+  grade: "grade {grade}"
+  scored: "{n} of {m} scored"
+
+deadlines:
+  passed: passed
+  days: "{n} days"
+  no_date: no date
+  none: No dated requirement applies to these results.
+
+findings:
+  none: No findings.
+  services: "{n} services"
+  service: "1 service"
+  more: "{n} more with -v"
+
+hndl:
+  level: "{level}"
+  none: No service exposes recorded traffic.
+  levels: {none: none, low: low, medium: medium, high: high, critical: high}
+
+summary:
+  words: 90
+  overall: "{verdict} overall, {score}."
+  score: "readiness {score} of {max}, {n} of {m} requirements met and {p} in part"
+  no_score: "readiness not scored"
+  classical: "{n} of {m} services give current clients classical key exchange, so traffic recorded now can be decrypted later: {names}"
+  classical_one: "{names} gives current clients classical key exchange, so traffic recorded now can be decrypted later"
+  classical_none: "{n} of {m} services give current clients PQ key exchange"
+  classical_none_one: "The service gives current clients PQ key exchange"
+  open: "Key exchange NOT DETERMINED on {n} of {m} services"
+  open_one: "Key exchange NOT DETERMINED: no handshake completed"
+  split: "{service} differs by address: {parts}"
+  auth: "Authentication is {verdict} on {n} of {m} services."
+  auth_one: "Authentication is {verdict}."
+  auth_mixed: "Authentication by service: {parts}."
+  deadline_passed: "{name} passed on {date} and applies to {n} services."
+  deadline_next: "{name} falls on {date}, {days} days away, and applies to {n} services."
+  deadline_passed_one: "{name} passed on {date} and applies to the service."
+  deadline_next_one: "{name} falls on {date}, {days} days away, and applies to the service."
+  deadline_none: "No dated requirement applies to these results."
+  and_more: "and {n} more"
+  no_services: "No service answered."
+  code_only: "Readiness {score} of {max}, {n} of {m} requirements met and {p} in part, {high} HIGH findings."
+  prompt: "Write at most four sentences and at most {words} words about the scan result below. Plain text, no bullets, no adjectives, no advice. Sentence one: the overall verdict, the readiness score with its scale and the requirements met. Sentence two: the services that give current clients classical key exchange and why that matters; where a service differs by address, name each address with its verdict. Sentence three: the authentication position. Sentence four: the nearest deadline the results touch. Use only numbers and names found in the result, and only the verdict and severity labels of the strings file that follows it."
+
+footer:
+  saved: SAVED
+  file: FILE
+  open: OPEN
+  saved_text: "scan {id}"
+  web: kvant web
+  explain: "kvant explain <ID>"
+
+progress:
+  done: done
+  not_checked: Not checked
+  count: "{n} checked"
+  more: "{n} in progress"
+
+notice: "Authorised use only. Scan what you own or may test. Standard handshakes, rate limits on, targets outside the scope refused."
+
+diff:
+  title: Compare
+  improved: IMPROVED
+  regressed: REGRESSED
+  new: NEW
+  removed: REMOVED
+  same: No change.
+
+gate:
+  title: Result
+  pass: PASS
+  fail: FAIL
+  inconclusive: NOT DETERMINED
+  require: "require {level}"
+  floor: "readiness at least {n}"
+  findings: "{n} {severity} findings"
+  findings_new: "{n} new {severity} findings"
+  below: "readiness {score} below {floor}"
+  no_score: "no readiness score"
+  not_checked: "{name}: not checked"
+  open: "{name}: NOT DETERMINED"
+  short: "{name}: {level} not met"
+  fallback: "{name}: classical-only clients connect"
+  fallback_open: "{name}: fallback NOT DETERMINED"
+  no_services: "no services found"
+  bad_severity: "unknown severity {given}; choose from {known}"
+  bad_level: "unknown level {given}; choose from {known}"
+  ci: "readiness {score}, {n} findings, SARIF {path}"
+  scale: "readiness score, 0 to {max}"
+
+refused:
+  host: Loopback only.
+  origin: Cross-origin request refused.
+  csrf: Form token missing or wrong.
+  service: No such service.
+  finding: No such finding.
+  scan: No such scan.
+  export: No such export.
+  scans: Scans start from the local console only.
+  port: No free port.
+  no_target: Name one target or more.
+  too_many: "At most {n} targets. Use -l FILE on the command line."
+  busy: One scan at a time.
+
+serve:
+  token: "Token: {token}"
+  exposed: Reachable from other hosts. Put TLS in front.
+  address: "Console: {url}"
+
+console:
+  search: Search
+  export: Export
+  new_scan: New scan
+  explain: Explain
+  rescan: Rescan
+  all: All
+  filter_severity: Severity
+  filter_verdict: Verdict
+  filter_service: Service
+  scan_on_screen: Scan
+  theme_light: Light
+  theme_dark: Dark
+  empty: No scan yet.
+  empty_action: Run a scan
+  targets: Targets
+  targets_hint: "One per line: domain, host:port, URL or CIDR."
+  mode_check: Check
+  mode_map: Map
+  full: Full enumeration
+  start: Start
+  running: Running
+  recent: Recent
+  open: Open
+  latest: Latest
+  earlier: Earlier
+  score: Score
+  services: Services
+  findings: Findings
+  login: Sign in
+  token: Token
+  no_match: No match.
+  raw: Raw
+  version: Version
+  data_ok: Data files
+  limits: Limits
+  rate: Rate
+  concurrency: Concurrency
+  timeout: Timeout
+  per_host: per host
+  model: Model
+  model_none: none
+  history_dir: History
+  scans_allowed: Scans from console
+  say_yes: "yes"
+  say_no: "no"
+  unchanged: unchanged
+  pick_scans: Pick two scans.
+  wrong_token: Wrong token.
+  search_key: Ctrl K
+  all_rows: "all {n}"
+
+report:
+  title: Readiness report
+  generated: "{date}"
+  scope: Scope
+  bad_logo: Logo is not PNG or JPEG.

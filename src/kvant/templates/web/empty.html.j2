@@ -1,0 +1,9 @@
+{% extends "base.html.j2" %}{% block title %}No scans{% endblock %}{% block heading %}No scans yet{% endblock %}{% block body %}
+<section class="card"><div class="cardhead"><h2>Start here</h2></div>
+<p>No scans recorded on this machine.</p>
+{% if can_scan %}<p><a class="btn primary" href="/scan">New scan</a></p>{% endif %}
+<h3>Or from a terminal</h3>
+<pre class="cmd">kvant example.com
+kvant map example.com
+kvant ./repo</pre></section>
+{% endblock %}

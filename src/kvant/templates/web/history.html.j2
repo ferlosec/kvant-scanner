@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}{% block title %}History{% endblock %}{% block body %}
+{% if trend_chart %}<section class="card"><div class="cardhead"><h2>Readiness over time</h2><span class="aside">scans of the same targets as the selected scan</span></div>{{ trend_chart | safe }}</section>{% endif %}
+<section class="card flow"><div class="cardhead"><h2>Compare two scans</h2></div>
+{% if from_file %}<p class="muted">This console was opened on a result file. Comparison uses the recorded history.</p>{% endif %}
+{% if scans | length > 1 %}<form method="get" class="toolbar">
+<label>Earlier <select name="a">{% for s in scans %}<option value="{{ s.id }}" {{ 'selected' if a_id == s.id | string or (not a_id and loop.index == 2) }}>{{ s.id }} · {{ s.started | when }} · {{ s.targets[0] if s.targets }}{% if s.targets | length > 1 %} and {{ s.targets | length - 1 }} more{% endif %}</option>{% endfor %}</select></label>
+<label>Later <select name="b">{% for s in scans %}<option value="{{ s.id }}" {{ 'selected' if b_id == s.id | string }}>{{ s.id }} · {{ s.started | when }} · {{ s.targets[0] if s.targets }}{% if s.targets | length > 1 %} and {{ s.targets | length - 1 }} more{% endif %}</option>{% endfor %}</select></label>
+<button type="submit" class="primary">Compare</button></form>{% else %}<p class="empty">Comparison needs two recorded scans.</p>{% endif %}
+{% if error %}<p class="note">{{ error }}</p>{% endif %}
+{% if diff %}
+<div class="kpis">
+<div class="kpi"><p class="k">Score</p><p class="v">{{ diff.score_old | num }} <span class="muted">to</span> {{ diff.score_new | num }}</p><p class="s">{% if diff.score_change is not none %}{{ '+' if diff.score_change > 0 }}{{ diff.score_change }}{% endif %}</p></div>
+{% for k in ('regressed', 'new', 'improved', 'removed') %}<div class="kpi {{ 'alert' if k in ('regressed', 'new') and diff[k] }}"><p class="k">{{ k }}</p><p class="v">{{ diff[k] | length }}</p><p class="s">finding(s)</p></div>{% endfor %}
+</div>
+{% for k in ('regressed', 'new', 'improved', 'removed') %}{% if diff[k] %}<h3>{{ k }}</h3>
+<table class="tbl"><tbody>{% for x in diff[k] %}<tr><td class="nw">{{ chiptag(x.verdict) }}</td><td>{{ x.title }}{% if x.was %} <span class="muted">was {{ chip[x.was] }}</span>{% endif %}</td><td class="mono muted">{{ x.asset_id }}</td></tr>{% endfor %}</tbody></table>{% endif %}{% endfor %}
+{% endif %}
+</section>
+<section class="card flow"><div class="cardhead"><h2>Recorded scans</h2><span class="aside">{{ scans | length }}</span></div>
+{% if scans %}<div class="wrap"><table class="tbl stackable"><thead><tr><th class="n">Scan</th><th>Started</th><th>Targets</th><th class="n">Score</th><th>Findings</th><th>Label</th></tr></thead><tbody>
+{% for s in scans %}<tr data-href="/?scan={{ s.id }}"><td class="n"><a class="name" href="/?scan={{ s.id }}">{{ s.id }}</a></td><td class="mono nw">{{ s.started | when }}</td><td class="mono">{{ s.targets | join(' ') }}</td><td class="n"><span class="score t-{{ band_class(s.score) }}">{{ s.score | num }}</span></td><td><p class="chips">{% for v in verdict_order %}{% if s.counts[v] %}<span class="chip v-{{ v }}">{{ chip[v] }} <b>{{ s.counts[v] }}</b></span>{% endif %}{% endfor %}</p></td><td>{{ s.label }}</td></tr>
+{% endfor %}</tbody></table></div>{% else %}<p class="empty">No recorded scans yet.</p>{% endif %}
+</section>
+{% endblock %}

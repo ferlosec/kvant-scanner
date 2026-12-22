@@ -1,0 +1,38 @@
+# Mapping to CycloneDX 1.6 cryptographic asset fields.
+meta:
+  updated: 2026-12-21
+
+# KVANT primitive -> CycloneDX algorithmProperties.primitive
+primitives:
+  kem: {cdx: kem, source: cyclonedx-16}
+  kex: {cdx: key-agree, source: cyclonedx-16}
+  signature: {cdx: signature, source: cyclonedx-16}
+  pke: {cdx: pke, source: cyclonedx-16}
+  cipher: {cdx: block-cipher, source: cyclonedx-16}
+  hash: {cdx: hash, source: cyclonedx-16}
+  mac: {cdx: mac, source: cyclonedx-16}
+  kdf: {cdx: kdf, source: cyclonedx-16}
+  protocol: {cdx: other, source: cyclonedx-16}
+
+# Stream ciphers and AEADs that are not block ciphers.
+primitive_overrides:
+  CHACHA20: {cdx: stream-cipher, source: cyclonedx-16}
+  RC4: {cdx: stream-cipher, source: cyclonedx-16}
+
+# NIST post-quantum security categories (nistQuantumSecurityLevel).
+# Algorithms broken by Shor's algorithm get 0.
+security_categories:
+  - {alg: ML-KEM, size: 512, level: 1, source: nist-fips-203}
+  - {alg: ML-KEM, size: 768, level: 3, source: nist-fips-203}
+  - {alg: ML-KEM, size: 1024, level: 5, source: nist-fips-203}
+  - {alg: ML-DSA, size: 44, level: 2, source: nist-fips-204}
+  - {alg: ML-DSA, size: 65, level: 3, source: nist-fips-204}
+  - {alg: ML-DSA, size: 87, level: 5, source: nist-fips-204}
+  - {alg: AES, bits: 128, level: 1, source: nist-ir-8547}
+  - {alg: AES, bits: 192, level: 3, source: nist-ir-8547}
+  - {alg: AES, bits: 256, level: 5, source: nist-ir-8547}
+
+protocols:
+  tls-endpoint: {type: tls, source: cyclonedx-16}
+  ssh-endpoint: {type: ssh, source: cyclonedx-16}
+  ike-endpoint: {type: ike, source: cyclonedx-16}

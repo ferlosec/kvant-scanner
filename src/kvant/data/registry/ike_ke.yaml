@@ -1,0 +1,144 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+ke:
+- code: 0
+  name: NONE
+  status: unspecified
+  ref: '[RFC 7296]'
+  source: iana-ikev2-ke-csv
+- code: 1
+  name: 768-bit MODP Group
+  status: deprecated
+  ref: '[RFC 7296]'
+  source: iana-ikev2-ke-csv
+- code: 2
+  name: 1024-bit MODP Group
+  status: unspecified
+  ref: '[RFC 7296]'
+  source: iana-ikev2-ke-csv
+- code: 5
+  name: 1536-bit MODP Group
+  status: unspecified
+  ref: '[RFC 3526]'
+  source: iana-ikev2-ke-csv
+- code: 14
+  name: 2048-bit MODP Group
+  status: unspecified
+  ref: '[RFC 3526]'
+  source: iana-ikev2-ke-csv
+- code: 15
+  name: 3072-bit MODP Group
+  status: unspecified
+  ref: '[RFC 3526]'
+  source: iana-ikev2-ke-csv
+- code: 16
+  name: 4096-bit MODP Group
+  status: unspecified
+  ref: '[RFC 3526]'
+  source: iana-ikev2-ke-csv
+- code: 17
+  name: 6144-bit MODP Group
+  status: unspecified
+  ref: '[RFC 3526]'
+  source: iana-ikev2-ke-csv
+- code: 18
+  name: 8192-bit MODP Group
+  status: unspecified
+  ref: '[RFC 3526]'
+  source: iana-ikev2-ke-csv
+- code: 19
+  name: 256-bit random ECP group
+  status: unspecified
+  ref: '[RFC 5903]'
+  source: iana-ikev2-ke-csv
+- code: 20
+  name: 384-bit random ECP group
+  status: unspecified
+  ref: '[RFC 5903]'
+  source: iana-ikev2-ke-csv
+- code: 21
+  name: 521-bit random ECP group
+  status: unspecified
+  ref: '[RFC 5903]'
+  source: iana-ikev2-ke-csv
+- code: 22
+  name: 1024-bit MODP Group with 160-bit Prime Order Subgroup
+  status: deprecated
+  ref: '[RFC 5114]'
+  source: iana-ikev2-ke-csv
+- code: 23
+  name: 2048-bit MODP Group with 224-bit Prime Order Subgroup
+  status: unspecified
+  ref: '[RFC 5114]'
+  source: iana-ikev2-ke-csv
+- code: 24
+  name: 2048-bit MODP Group with 256-bit Prime Order Subgroup
+  status: unspecified
+  ref: '[RFC 5114]'
+  source: iana-ikev2-ke-csv
+- code: 25
+  name: 192-bit Random ECP Group
+  status: unspecified
+  ref: '[RFC 5114]'
+  source: iana-ikev2-ke-csv
+- code: 26
+  name: 224-bit Random ECP Group
+  status: unspecified
+  ref: '[RFC 5114]'
+  source: iana-ikev2-ke-csv
+- code: 27
+  name: brainpoolP224r1
+  status: unspecified
+  ref: '[RFC 6954]'
+  source: iana-ikev2-ke-csv
+- code: 28
+  name: brainpoolP256r1
+  status: unspecified
+  ref: '[RFC 6954]'
+  source: iana-ikev2-ke-csv
+- code: 29
+  name: brainpoolP384r1
+  status: unspecified
+  ref: '[RFC 6954]'
+  source: iana-ikev2-ke-csv
+- code: 30
+  name: brainpoolP512r1
+  status: unspecified
+  ref: '[RFC 6954]'
+  source: iana-ikev2-ke-csv
+- code: 31
+  name: Curve25519
+  status: unspecified
+  ref: '[RFC 8031]'
+  source: iana-ikev2-ke-csv
+- code: 32
+  name: Curve448
+  status: unspecified
+  ref: '[RFC 8031]'
+  source: iana-ikev2-ke-csv
+- code: 33
+  name: GOST3410_2012_256
+  status: unspecified
+  ref: '[RFC 9385]'
+  source: iana-ikev2-ke-csv
+- code: 34
+  name: GOST3410_2012_512
+  status: unspecified
+  ref: '[RFC 9385]'
+  source: iana-ikev2-ke-csv
+- code: 35
+  name: ml-kem-512
+  status: unspecified
+  ref: '[RFC-ietf-ipsecme-ikev2-mlkem-09]'
+  source: iana-ikev2-ke-csv
+- code: 36
+  name: ml-kem-768
+  status: unspecified
+  ref: '[RFC-ietf-ipsecme-ikev2-mlkem-09]'
+  source: iana-ikev2-ke-csv
+- code: 37
+  name: ml-kem-1024
+  status: unspecified
+  ref: '[RFC-ietf-ipsecme-ikev2-mlkem-09]'
+  source: iana-ikev2-ke-csv

@@ -1,0 +1,49 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+prf:
+- code: 1
+  name: PRF_HMAC_MD5
+  status: deprecated
+  ref: '[RFC 2104]'
+  source: iana-ikev2-prf-csv
+- code: 2
+  name: PRF_HMAC_SHA1
+  status: unspecified
+  ref: '[RFC 2104]'
+  source: iana-ikev2-prf-csv
+- code: 3
+  name: PRF_HMAC_TIGER
+  status: deprecated
+  ref: '[UNSPECIFIED]'
+  source: iana-ikev2-prf-csv
+- code: 4
+  name: PRF_AES128_XCBC
+  status: unspecified
+  ref: '[RFC 4434]'
+  source: iana-ikev2-prf-csv
+- code: 5
+  name: PRF_HMAC_SHA2_256
+  status: unspecified
+  ref: '[RFC 4868]'
+  source: iana-ikev2-prf-csv
+- code: 6
+  name: PRF_HMAC_SHA2_384
+  status: unspecified
+  ref: '[RFC 4868]'
+  source: iana-ikev2-prf-csv
+- code: 7
+  name: PRF_HMAC_SHA2_512
+  status: unspecified
+  ref: '[RFC 4868]'
+  source: iana-ikev2-prf-csv
+- code: 8
+  name: PRF_AES128_CMAC
+  status: unspecified
+  ref: '[RFC 4615]'
+  source: iana-ikev2-prf-csv
+- code: 9
+  name: PRF_HMAC_STREEBOG_512
+  status: unspecified
+  ref: '[RFC 9385]'
+  source: iana-ikev2-prf-csv

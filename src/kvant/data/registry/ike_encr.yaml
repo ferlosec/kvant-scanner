@@ -1,0 +1,164 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+encr:
+- code: 1
+  name: ENCR_DES_IV64
+  status: deprecated
+  ref: '-'
+  source: iana-ikev2-encr-csv
+- code: 2
+  name: ENCR_DES
+  status: deprecated
+  ref: '[RFC 7296]'
+  source: iana-ikev2-encr-csv
+- code: 3
+  name: ENCR_3DES
+  status: unspecified
+  ref: '[RFC 7296]'
+  source: iana-ikev2-encr-csv
+- code: 4
+  name: ENCR_RC5
+  status: deprecated
+  ref: '[RFC 7296]'
+  source: iana-ikev2-encr-csv
+- code: 5
+  name: ENCR_IDEA
+  status: deprecated
+  ref: '[RFC 7296]'
+  source: iana-ikev2-encr-csv
+- code: 6
+  name: ENCR_CAST
+  status: deprecated
+  ref: '[RFC 7296]'
+  source: iana-ikev2-encr-csv
+- code: 7
+  name: ENCR_BLOWFISH
+  status: deprecated
+  ref: '[RFC 7296]'
+  source: iana-ikev2-encr-csv
+- code: 8
+  name: ENCR_3IDEA
+  status: deprecated
+  ref: '[RFC 7296]'
+  source: iana-ikev2-encr-csv
+- code: 9
+  name: ENCR_DES_IV32
+  status: deprecated
+  ref: '-'
+  source: iana-ikev2-encr-csv
+- code: 11
+  name: ENCR_NULL
+  status: unspecified
+  ref: Not allowed
+  source: iana-ikev2-encr-csv
+- code: 12
+  name: ENCR_AES_CBC
+  status: unspecified
+  ref: '[RFC 7296]'
+  source: iana-ikev2-encr-csv
+- code: 13
+  name: ENCR_AES_CTR
+  status: unspecified
+  ref: '[RFC 5930]'
+  source: iana-ikev2-encr-csv
+- code: 14
+  name: ENCR_AES_CCM_8
+  status: unspecified
+  ref: '[RFC 5282]'
+  source: iana-ikev2-encr-csv
+- code: 15
+  name: ENCR_AES_CCM_12
+  status: unspecified
+  ref: '[RFC 5282]'
+  source: iana-ikev2-encr-csv
+- code: 16
+  name: ENCR_AES_CCM_16
+  status: unspecified
+  ref: '[RFC 5282]'
+  source: iana-ikev2-encr-csv
+- code: 18
+  name: ENCR_AES_GCM_8
+  status: unspecified
+  ref: '[RFC 5282]; [RFC 8247]'
+  source: iana-ikev2-encr-csv
+- code: 19
+  name: ENCR_AES_GCM_12
+  status: unspecified
+  ref: '[RFC 5282]; [RFC 8247]'
+  source: iana-ikev2-encr-csv
+- code: 20
+  name: ENCR_AES_GCM_16
+  status: unspecified
+  ref: '[RFC 5282]; [RFC 8247]'
+  source: iana-ikev2-encr-csv
+- code: 21
+  name: ENCR_NULL_AUTH_AES_GMAC
+  status: unspecified
+  ref: Not allowed
+  source: iana-ikev2-encr-csv
+- code: 23
+  name: ENCR_CAMELLIA_CBC
+  status: unspecified
+  ref: '[RFC 7296]'
+  source: iana-ikev2-encr-csv
+- code: 24
+  name: ENCR_CAMELLIA_CTR
+  status: unspecified
+  ref: '-'
+  source: iana-ikev2-encr-csv
+- code: 25
+  name: ENCR_CAMELLIA_CCM_8
+  status: unspecified
+  ref: '-'
+  source: iana-ikev2-encr-csv
+- code: 26
+  name: ENCR_CAMELLIA_CCM_12
+  status: unspecified
+  ref: '-'
+  source: iana-ikev2-encr-csv
+- code: 27
+  name: ENCR_CAMELLIA_CCM_16
+  status: unspecified
+  ref: '-'
+  source: iana-ikev2-encr-csv
+- code: 28
+  name: ENCR_CHACHA20_POLY1305
+  status: unspecified
+  ref: '[RFC 7634]'
+  source: iana-ikev2-encr-csv
+- code: 29
+  name: ENCR_AES_CCM_8_IIV
+  status: unspecified
+  ref: Not allowed
+  source: iana-ikev2-encr-csv
+- code: 30
+  name: ENCR_AES_GCM_16_IIV
+  status: unspecified
+  ref: Not allowed
+  source: iana-ikev2-encr-csv
+- code: 31
+  name: ENCR_CHACHA20_POLY1305_IIV
+  status: unspecified
+  ref: Not allowed
+  source: iana-ikev2-encr-csv
+- code: 32
+  name: ENCR_KUZNYECHIK_MGM_KTREE
+  status: unspecified
+  ref: '[RFC 9227]'
+  source: iana-ikev2-encr-csv
+- code: 33
+  name: ENCR_MAGMA_MGM_KTREE
+  status: unspecified
+  ref: '[RFC 9227]'
+  source: iana-ikev2-encr-csv
+- code: 34
+  name: ENCR_KUZNYECHIK_MGM_MAC_KTREE
+  status: unspecified
+  ref: Not allowed
+  source: iana-ikev2-encr-csv
+- code: 35
+  name: ENCR_MAGMA_MGM_MAC_KTREE
+  status: unspecified
+  ref: Not allowed
+  source: iana-ikev2-encr-csv

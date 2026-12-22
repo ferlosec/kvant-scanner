@@ -1,0 +1,23 @@
+{% extends "base.html.j2" %}{% block title %}Deadlines{% endblock %}{% block body %}
+<div class="kpis flow">
+<div class="kpi {{ 'alert' if passed }}"><p class="k">Dates passed</p><p class="v">{{ passed }}</p><p class="s">requirements with findings</p></div>
+<div class="kpi"><p class="k">Upcoming</p><p class="v">{{ upcoming }}</p><p class="s">requirements with findings</p></div>
+<div class="kpi"><p class="k">Standards loaded</p><p class="v">{{ (r.settings.standards_versions or {}) | length }}</p><p class="s">from the data files</p></div>
+</div>
+<section class="card flow"><div class="cardhead"><h2>Timeline</h2><span class="aside">dot size follows the assets affected</span></div>
+{% if timeline %}<div class="chart scroll">{{ timeline | safe }}</div>{% else %}<p class="empty">No dated requirement has findings in this scan.</p>{% endif %}</section>
+<section class="card flow"><div class="cardhead"><h2>Requirements</h2><span class="aside">{{ requirements | selectattr('met', 'ge', 1) | list | length }} of {{ requirements | length }} met</span></div>
+{% if standards %}<table class="bars">{% for d in standards %}<tr><th>{{ d.name }}</th><td class="meter">{{ bar(d.score, d.band) }}</td><td class="n strong">{{ d.score | num }}</td><td class="n muted nw">{{ d.met }}/{{ d.total }}</td></tr>{% endfor %}</table>{% endif %}
+{% if requirements %}<div class="wrap"><table class="tbl stackable"><thead><tr><th>Met</th><th>Standard</th><th>Date</th><th>Requirement</th><th class="n">Weight</th><th class="n">Assets failing</th></tr></thead><tbody>
+{% for x in requirements %}<tr title="{{ x.weight_calculation }}"><td class="nw">{% if x.met >= 1 %}<span class="pill t-safe">met</span>{% elif x.met > 0 %}<span class="pill t-vulnerable">{{ (x.met * 100) | round | int }}%</span>{% else %}<span class="pill t-weak">not met</span>{% endif %}</td><td><b>{{ x.name }}</b>{% if x.control %}<span class="sub">{{ x.control }}</span>{% endif %}</td><td class="mono nw">{{ x.date or 'no date' }}</td><td>{{ x.text }}</td><td class="n mono">{{ x.weight }}</td><td class="n">{{ x.failing }} of {{ x.assets }}</td></tr>
+{% endfor %}</tbody></table></div>{% else %}<p class="empty">No loaded requirement applies to this scan.</p>{% endif %}
+<p class="muted small">Standard score = {{ top() }} x weighted share of its requirements met. Score = mean of the standard scores. Weight = action x date; weights in <span class="mono">scoring.yaml</span>.</p>
+</section>
+<section class="card flow"><div class="cardhead"><h2>Requirements with findings</h2><span class="aside">{{ rows | length }}</span></div>
+<div class="wrap"><table class="tbl stackable"><thead><tr><th>Date</th><th>Left</th><th>Standard</th><th>Requirement</th><th class="n">Assets</th><th class="n">Findings</th></tr></thead><tbody>
+{% for d in rows %}<tr><td class="mono nw">{{ d.date or '-' }}</td><td class="nw">{% if d.status == 'upcoming' %}<span class="mono">{{ d.days_left }} days</span>{% elif d.status == 'passed' %}<span class="pill t-weak">passed</span>{% else %}<span class="muted">{{ d.status }}</span>{% endif %}</td><td><b>{{ d.name }}</b>{% if d.control %}<span class="sub">{{ d.control }}</span>{% endif %}</td><td>{{ d.text }}</td><td class="n">{{ d.asset_count }}</td><td class="n">{{ d.findings }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% if not rows %}<p class="empty">No finding in this scan falls under a loaded requirement.</p>{% endif %}
+<p class="muted small">Standards and versions used: {% for s, v in (r.settings.standards_versions or {}).items() %}{{ v.name }} ({{ v.version }}){{ ', ' if not loop.last }}{% endfor %}.</p>
+</section>
+{% endblock %}

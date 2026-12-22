@@ -1,0 +1,8 @@
+- id: kvant
+  name: KVANT post-quantum cryptography check
+  description: Fails when staged files add weak or broken cryptography.
+  entry: kvant ci
+  args: [--fail-on, weak, --sarif, .kvant.sarif]
+  language: python
+  pass_filenames: false
+  always_run: true

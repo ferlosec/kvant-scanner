@@ -1,0 +1,396 @@
+# Finding catalogue. Every finding carries one of these stable IDs.
+# `kvant explain <ID>` prints the title, what it means, why it matters and the
+# standards requirements that apply (from data/standards/*.yaml).
+#
+# `example` is a typical finding with this ID. `kvant explain` matches it against
+# the requirements to list the standards for the ID.
+meta:
+  updated: 2026-12-22
+
+findings:
+  # ---------------------------------------------------------------- TLS key exchange
+  KVANT-TLS-KX-CLASSICAL:
+    title: Classical key exchange only
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "X25519 ECDH"}
+    means: Every key exchange the endpoint completed was classical (ECDHE, DHE or RSA). No post-quantum group was accepted.
+    why: Sessions recorded today can be decrypted once a cryptographically relevant quantum computer exists (harvest now, decrypt later). Shor's algorithm breaks ECDH, DH and RSA.
+    source: [nist-ir-8547, rfc8446]
+  KVANT-TLS-KX-PQ-NOT-NEGOTIATED:
+    title: Post-quantum key exchange available but not negotiated
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "X25519 ECDH"}
+    means: The endpoint accepts a post-quantum group when it is offered on its own, but a modern client offering X25519MLKEM768 with classical groups gets classical key exchange or is refused.
+    why: Browsers and libraries that offer PQ groups still receive classical key exchange, so their sessions remain exposed to harvest now, decrypt later.
+    source: [nist-ir-8547, rfc8446]
+  KVANT-TLS-KX-CLASSICAL-FALLBACK:
+    title: Classical fallback accepted
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "X25519 ECDH"}
+    means: Modern clients negotiate post-quantum key exchange, and clients offering only classical groups still connect.
+    why: Clients without post-quantum support keep classical key exchange and stay exposed to harvest now, decrypt later.
+    source: [nist-ir-8547]
+  KVANT-TLS-KX-PQ-COMBINED:
+    title: Combined PQ key exchange negotiated
+    example: {dimension: key_exchange, verdict: hybrid, algorithm: "X25519MLKEM768 ML-KEM-768 X25519"}
+    means: A modern client negotiates a PQ group that combines ML-KEM with a classical curve.
+    why: The session key stays secret while either part holds, so recorded traffic is protected against a future quantum computer.
+    source: [nist-fips-203, rfc8446]
+  KVANT-TLS-KX-PQ:
+    title: Post-quantum key exchange negotiated
+    example: {dimension: key_exchange, verdict: safe, algorithm: "ML-KEM-768"}
+    means: A modern client negotiates pure ML-KEM key exchange.
+    why: The key exchange resists a quantum computer. Some standards prefer ML-KEM-1024 to ML-KEM-768.
+    source: [nist-fips-203, nsa-cnsa-2]
+  KVANT-TLS-KX-PQ-ENFORCED:
+    title: Post-quantum key exchange enforced
+    example: {dimension: key_exchange, verdict: hybrid, algorithm: "X25519MLKEM768 ML-KEM-768 X25519"}
+    means: Classical-only TLS 1.3 offers and TLS 1.2 were both refused with an explicit alert.
+    why: No client can reach this endpoint with key exchange a quantum computer breaks. Clients without post-quantum support cannot connect.
+    source: [nist-ir-8547]
+  KVANT-TLS-KX-HRR:
+    title: Post-quantum key exchange needs a HelloRetryRequest
+    example: {dimension: key_exchange, verdict: hybrid, algorithm: "X25519MLKEM768 ML-KEM-768 X25519"}
+    means: A client that lists a post-quantum group but sends only a classical key share is asked to retry with the post-quantum share.
+    why: Such clients end up with post-quantum key exchange at the cost of one extra round trip. A client that does not retry fails to connect.
+    source: [rfc8446]
+  KVANT-TLS-KX-UNKNOWN:
+    title: Key exchange inconclusive
+    means: The probes did not produce enough evidence to say which key exchange the endpoint accepts. Timeouts, resets and silent closes are reported as inconclusive, never as unsupported.
+    why: An inconclusive result is not evidence of safety. Scan again from another location or with a longer timeout.
+    source: [kvant-method]
+  KVANT-TLS-RSA-KEX:
+    title: Static RSA key transport accepted
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "RSA"}
+    means: The endpoint completes TLS 1.2 handshakes with RSA key transport cipher suites.
+    why: RSA key transport has no forward secrecy. Anyone holding the server key, now or after a quantum computer factors it, decrypts every recorded session.
+    source: [rfc8446, nist-sp800-52-r2]
+  KVANT-TLS-TLS13:
+    title: TLS 1.3 negotiated
+    means: A current client negotiates TLS 1.3 with the endpoint.
+    why: PQ post-quantum key exchange is defined for TLS 1.3, so the endpoint can carry it.
+    source: [rfc8446]
+  KVANT-TLS-TLS12:
+    title: TLS 1.2 accepted
+    example: {dimension: protocol_hygiene, verdict: vulnerable, algorithm: "TLS 1.2"}
+    means: The endpoint accepts TLS 1.2.
+    why: TLS 1.2 has no standardised post-quantum key exchange, so every TLS 1.2 session uses classical key exchange. A client limited to TLS 1.2 is exposed to harvest now, decrypt later.
+    source: [rfc8446, nist-sp800-52-r2]
+  KVANT-TLS-NO-TLS13:
+    title: TLS 1.3 not accepted
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "tls13-missing"}
+    means: The endpoint did not accept TLS 1.3.
+    why: Post-quantum key exchange is defined for TLS 1.3 only. Without TLS 1.3 the endpoint cannot offer it.
+    source: [rfc8446]
+  KVANT-TLS-LEGACY:
+    title: Legacy protocol accepted
+    example: {dimension: protocol_hygiene, verdict: weak, algorithm: "TLS 1.0"}
+    means: The endpoint accepts TLS 1.1, TLS 1.0 or SSL.
+    why: These versions are deprecated (RFC 8996) and use constructions with known attacks. They are broken today, not only by a future quantum computer.
+    source: [rfc8996, rfc7568, rfc6176]
+  KVANT-TLS-LARGE-HELLO:
+    title: PQ ClientHello fails on this path
+    means: A ClientHello carrying an ML-KEM key share failed while a small classical ClientHello succeeded on the same endpoint.
+    why: PQ key shares make the ClientHello larger than one packet. Middleboxes that mishandle a split ClientHello break PQ handshakes for real clients, which then fall back or fail.
+    source: [rfc8446, cloudflare-pqc-support]
+  KVANT-TLS-BACKENDS-INCONSISTENT:
+    title: Backends disagree
+    means: Addresses behind the same name gave different key exchange results.
+    why: Clients reach a random backend. Some sessions get post-quantum key exchange and others do not, and results change between scans.
+    source: [kvant-method]
+  KVANT-TLS-CIPHER-BROKEN:
+    title: Broken cipher suite accepted
+    example: {dimension: symmetric_hash, verdict: weak, algorithm: "3DES"}
+    means: The endpoint accepts a cipher suite with a broken cipher, hash or MAC.
+    why: These suites are broken today, independent of quantum computing.
+    source: [rfc7465, nist-sp800-52-r2]
+  KVANT-TLS-CIPHER:
+    title: Symmetric cipher with a 256-bit key
+    example: {dimension: symmetric_hash, verdict: safe, algorithm: "AES-256-GCM"}
+    means: The cipher uses a 256-bit key, such as AES-256-GCM or ChaCha20-Poly1305.
+    why: Grover's algorithm leaves a 256-bit key with ample margin, so the cipher is not part of the quantum transition.
+    source: [nsa-cnsa-2, nist-ir-8547]
+  KVANT-TLS-SYMMETRIC-128:
+    title: 128-bit symmetric cipher negotiated
+    example: {dimension: symmetric_hash, verdict: safe, algorithm: "AES-128-GCM"}
+    means: The negotiated cipher uses a 128-bit key.
+    why: Grover's algorithm halves symmetric security in theory. AES-128 remains acceptable to NIST; CNSA 2.0 and the Australian ISM require AES-256 for higher classifications.
+    source: [nsa-cnsa-2, asd-ism-crypto]
+  # ---------------------------------------------------------------- TLS authentication
+  KVANT-TLS-AUTH-CLASSICAL:
+    title: Classical handshake signature
+    example: {dimension: authentication, verdict: vulnerable, algorithm: "RSA-2048"}
+    means: The server proved its identity in the handshake with an RSA, ECDSA or EdDSA signature.
+    why: A quantum computer can forge this signature and impersonate the server. This matters from the day such a computer exists, not for traffic recorded before it.
+    source: [nist-ir-8547, rfc8446]
+  KVANT-TLS-AUTH-PQ:
+    title: Post-quantum handshake signature
+    example: {dimension: authentication, verdict: safe, algorithm: "ML-DSA-65"}
+    means: The server proved its identity in the handshake with ML-DSA or SLH-DSA.
+    why: The handshake signature cannot be forged with Shor's algorithm.
+    source: [nist-fips-204, nist-fips-205]
+  KVANT-TLS-AUTH-BROKEN:
+    title: Broken handshake signature
+    example: {dimension: authentication, verdict: weak, algorithm: "RSA-1024"}
+    means: The server proved its identity with a key or hash that is already breakable, such as RSA under 2048 bits or SHA-1.
+    why: The server can be impersonated today, without a quantum computer.
+    source: [nist-sp800-131a-r2]
+  KVANT-TLS-CERT-CLASSICAL:
+    title: Classical certificate key
+    example: {dimension: certificate_chain, verdict: vulnerable, algorithm: "RSA-2048"}
+    means: The certificate key is RSA, ECDSA or EdDSA.
+    why: A quantum computer can forge signatures with this key. This matters for authentication from the day such a computer exists, not for recorded traffic.
+    source: [nist-ir-8547]
+  KVANT-TLS-CERT-BROKEN:
+    title: Broken certificate key or signature
+    example: {dimension: certificate_chain, verdict: weak, algorithm: "RSA-1024"}
+    means: The certificate key is too short or its signature uses a broken hash such as SHA-1 or MD5.
+    why: These are breakable today, independent of quantum computing.
+    source: [nist-sp800-131a-r2, cabf-br]
+  KVANT-TLS-CERT-PQ:
+    title: Post-quantum certificate
+    example: {dimension: certificate_chain, verdict: safe, algorithm: "ML-DSA-65"}
+    means: The certificate uses ML-DSA, SLH-DSA or a composite signature.
+    why: Signatures with this key resist a quantum computer.
+    source: [nist-fips-204, nist-fips-205]
+  KVANT-TLS-CHAIN-CLASSICAL:
+    title: Classical signatures in the chain
+    example: {dimension: certificate_chain, verdict: vulnerable, algorithm: "ECDSA P-384"}
+    means: One or more certificates in the chain is signed with RSA or ECDSA.
+    why: Every signature in the chain must resist a quantum computer for the chain to resist forgery.
+    source: [nist-ir-8547]
+  KVANT-TLS-CHAIN-INVALID:
+    title: Chain does not validate
+    example: {dimension: certificate_chain, verdict: weak, algorithm: "chain-invalid"}
+    means: The chain did not validate against the trust store used. The chain was kept and audited.
+    why: Clients that validate will refuse the connection, or users are trained to click through warnings.
+    source: [cabf-br]
+  KVANT-TLS-CERT-PRIVATE:
+    title: Private PKI
+    means: The chain ends in a root that is not in the public trust store used.
+    why: Migration to post-quantum certificates is under your own control and timeline rather than the public CAs'.
+    source: [kvant-method]
+  KVANT-TLS-MLDSA-AVAILABLE:
+    title: ML-DSA authentication available
+    example: {dimension: authentication, verdict: safe, algorithm: "ML-DSA-65"}
+    means: The endpoint authenticated with ML-DSA when the client offered only ML-DSA signature schemes.
+    why: Clients that require post-quantum authentication can connect.
+    source: [nist-fips-204]
+  # ---------------------------------------------------------------- other TLS facts
+  KVANT-TLS-ECH:
+    title: Encrypted Client Hello advertised
+    means: DNS HTTPS records advertise an ECH configuration. The HPKE KEM comes from the ECHConfig in the record.
+    why: ECH hides the server name. Its own key exchange is classical unless its HPKE KEM is post-quantum.
+    source: [rfc9460]
+  KVANT-QUIC-KX:
+    title: HTTP/3 key exchange
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "X25519 ECDH"}
+    means: The endpoint answered a QUIC Initial packet. The key exchange group is read from the ServerHello inside it.
+    why: Clients that use HTTP/3 negotiate key exchange through QUIC, which may terminate on different software than TCP.
+    source: [rfc9000, rfc7838]
+  KVANT-HTTP-HSTS:
+    title: HSTS missing or short
+    means: The HTTPS response has no Strict-Transport-Security header, or its max-age is short.
+    why: Without HSTS, a client can be downgraded to plain HTTP, which bypasses any key exchange.
+    source: [rfc6797]
+  KVANT-TLS-CERT-EXPIRY:
+    title: Certificate lifetime
+    example: {dimension: certificate_chain, verdict: weak, algorithm: "cert-expired"}
+    means: The certificate is expired, expires soon, or has a validity period longer than public CAs issue.
+    why: Expired certificates break clients. Long-lived keys extend the window in which a recorded key matters.
+    source: [cabf-br]
+  KVANT-TLS-OCSP:
+    title: No OCSP stapling
+    means: The endpoint did not staple an OCSP response.
+    why: Revocation status reaches clients only through a separate request, if at all.
+    source: [rfc6066]
+  # ---------------------------------------------------------------- SSH
+  KVANT-SSH-KX-CLASSICAL:
+    title: SSH classical key exchange
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "curve25519-sha256 X25519 ECDH"}
+    means: The SSH server offers only classical key exchange (curve25519, ECDH or DH).
+    why: Recorded SSH sessions, including any credentials and data typed in them, can be decrypted once a quantum computer exists.
+    source: [openssh-release-notes, nist-ir-8547]
+  KVANT-SSH-KX-PQ:
+    title: SSH PQ key exchange
+    example: {dimension: key_exchange, verdict: hybrid, algorithm: "mlkem768x25519-sha256 ML-KEM-768 X25519"}
+    means: The server offers mlkem768x25519-sha256 or sntrup761x25519-sha512.
+    why: A current OpenSSH client negotiates PQ key exchange, which protects recorded sessions.
+    source: [openssh-release-notes]
+  KVANT-SSH-KX-FALLBACK:
+    title: SSH classical fallback accepted
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "curve25519-sha256 X25519 ECDH"}
+    means: The server also accepts classical key exchange for clients without PQ support.
+    why: Older clients keep classical key exchange and stay exposed to harvest now, decrypt later.
+    source: [openssh-release-notes]
+  KVANT-SSH-HOSTKEY-CLASSICAL:
+    title: SSH classical host key
+    example: {dimension: authentication, verdict: vulnerable, algorithm: "Ed25519"}
+    means: Host keys are RSA, ECDSA or Ed25519.
+    why: A quantum computer can forge host key signatures and impersonate the server.
+    source: [nist-ir-8547]
+  KVANT-SSH-BROKEN:
+    title: SSH broken algorithm offered
+    example: {dimension: symmetric_hash, verdict: weak, algorithm: "3DES"}
+    means: The server offers a broken algorithm (SHA-1 signatures, DSA, CBC or arcfour ciphers, MD5 or 96-bit MACs).
+    why: These are broken today, independent of quantum computing.
+    source: [rfc9142, openssh-sshd-config]
+  KVANT-SSH-STRICT-KEX:
+    title: SSH strict key exchange missing
+    means: The server does not advertise kex-strict-s-v00@openssh.com.
+    why: Without strict key exchange the handshake is open to prefix truncation (Terrapin).
+    source: [openssh-release-notes]
+  # ---------------------------------------------------------------- IKE
+  KVANT-IKE-KX-CLASSICAL:
+    title: IKEv2 classical key exchange
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "DH-2048 ECDH"}
+    means: The IKEv2 responder accepted a classical Diffie-Hellman group and no ML-KEM additional key exchange.
+    why: Recorded IPsec traffic can be decrypted once a quantum computer exists.
+    source: [rfc9370, nist-ir-8547]
+  KVANT-IKE-PQ:
+    title: IKEv2 ML-KEM additional key exchange
+    example: {dimension: key_exchange, verdict: hybrid, algorithm: "ML-KEM-768 ECDH"}
+    means: The responder accepted an RFC 9370 ML-KEM additional key exchange.
+    why: IPsec sessions get post-quantum protection.
+    source: [rfc9370]
+  KVANT-IKE-LEGACY:
+    title: IKEv2 legacy proposal accepted
+    means: The responder accepted a legacy proposal (broken group, cipher or PRF).
+    why: These are broken today.
+    source: [rfc8247]
+  # ---------------------------------------------------------------- files
+  KVANT-CODE-CLASSICAL:
+    title: Quantum-exposed algorithm in code
+    example: {dimension: authentication, verdict: vulnerable, algorithm: "RSA-2048"}
+    means: Source code calls a key exchange or signature algorithm that Shor's algorithm breaks.
+    why: Data protected by this code is exposed once a quantum computer exists. Keys and formats chosen in code are slow to change.
+    source: [nist-ir-8547]
+  KVANT-CODE-BROKEN:
+    title: Broken algorithm in code
+    example: {dimension: symmetric_hash, verdict: weak, algorithm: "MD5"}
+    means: Source code uses a broken algorithm or parameter (MD5, SHA-1 for signatures, DES, RC4, ECB, short keys).
+    why: Broken today, independent of quantum computing.
+    source: [nist-sp800-131a-r2]
+  KVANT-CODE-PQ:
+    title: Post-quantum algorithm in code
+    example: {dimension: key_exchange, verdict: safe, algorithm: "ML-KEM-768"}
+    means: Source code uses ML-KEM, ML-DSA, SLH-DSA or one of them combined with a classical algorithm.
+    why: This use resists a quantum computer.
+    source: [nist-fips-203, nist-fips-204]
+  KVANT-CONFIG-CLASSICAL:
+    title: Quantum-exposed algorithm in configuration
+    example: {dimension: key_exchange, verdict: vulnerable, algorithm: "X25519 ECDH"}
+    means: A configuration file selects classical key exchange or signatures only.
+    why: Every connection using this configuration is exposed to harvest now, decrypt later or to forged signatures.
+    source: [nist-ir-8547]
+  KVANT-CONFIG-BROKEN:
+    title: Broken setting in configuration
+    example: {dimension: protocol_hygiene, verdict: weak, algorithm: "TLS 1.0"}
+    means: A configuration file enables a broken protocol, cipher or hash.
+    why: Broken today, independent of quantum computing.
+    source: [nist-sp800-52-r2]
+  KVANT-CONFIG-PQ:
+    title: Post-quantum setting in configuration
+    example: {dimension: key_exchange, verdict: hybrid, algorithm: "X25519MLKEM768 ML-KEM-768 X25519"}
+    means: A configuration file selects post-quantum algorithms.
+    why: Connections using this configuration resist a quantum computer, as long as the software in use supports it.
+    source: [nist-fips-203]
+  KVANT-KEY-CLASSICAL:
+    title: Classical key on disk
+    example: {dimension: certificate_chain, verdict: vulnerable, algorithm: "RSA-2048"}
+    means: A key or certificate file holds an RSA, ECDSA, EdDSA or DH key.
+    why: Anything this key signs or protects can be forged or decrypted once a quantum computer exists.
+    source: [nist-ir-8547]
+  KVANT-KEY-BROKEN:
+    title: Broken key on disk
+    example: {dimension: certificate_chain, verdict: weak, algorithm: "RSA-1024"}
+    means: A key file holds a key that is too short, or a keystore without a password.
+    why: Breakable or readable today.
+    source: [nist-sp800-131a-r2]
+  KVANT-DEP-NO-PQ:
+    title: Crypto library without post-quantum support
+    means: A cryptographic library in use is at a version without ML-KEM or ML-DSA support.
+    why: Code built on it has no post-quantum algorithms available at this version.
+    source: [kvant-method]
+  KVANT-DEP-PQ:
+    title: Crypto library with post-quantum support
+    means: A cryptographic library in use supports ML-KEM or ML-DSA at this version.
+    why: Post-quantum algorithms are available to code built on it.
+    source: [kvant-method]
+  KVANT-BIN-CRYPTO:
+    title: Crypto library in a binary or image
+    means: A binary links or embeds a cryptographic library, or carries an algorithm constant. Best effort.
+    why: The library version decides which algorithms the program can use.
+    source: [elf-spec, pe-format]
+  KVANT-CLOUD-CLASSICAL:
+    title: Cloud key or policy is classical
+    example: {dimension: authentication, verdict: vulnerable, algorithm: "RSA-2048"}
+    means: A cloud key, certificate or TLS policy uses classical algorithms only.
+    why: Services behind it negotiate classical key exchange or sign with classical keys.
+    source: [aws-elb-policies, aws-kms-keyspec, gcp-kms-algorithms, azure-kv-keys, vault-transit, cert-manager-api]
+  KVANT-CLOUD-PQ:
+    title: Cloud policy with post-quantum key exchange
+    example: {dimension: authentication, verdict: safe, algorithm: "ML-DSA-65"}
+    means: A cloud TLS policy includes post-quantum key exchange.
+    why: Services behind it can negotiate post-quantum key exchange.
+    source: [aws-elb-policies]
+  KVANT-COVERAGE:
+    title: Scan incomplete
+    means: Part of the target could not be assessed.
+    why: Findings cover only what was reached. Missing parts are not evidence of safety.
+    source: [kvant-method]
+  KVANT-SVC-PLAINTEXT:
+    title: Plaintext service answers
+    example: {dimension: protocol_hygiene, verdict: weak, algorithm: "plaintext-accepted"}
+    means: The service answered a standard client greeting without TLS on this port.
+    why: Data sent to this port crosses the network unencrypted, which exposes it today, before any quantum computer.
+    source: [redis-tls, kafka-security, rabbitmq-tls, mongodb-hello]
+  KVANT-SVC-NO-TLS:
+    title: TLS not offered
+    example: {dimension: protocol_hygiene, verdict: weak, algorithm: "tls-not-offered"}
+    means: The server answered the protocol's TLS request with a refusal, or does not announce TLS support.
+    why: Clients of this service cannot encrypt their connection.
+    source: [postgres-protocol, mysql-protocol, ms-tds-prelogin]
+  KVANT-SVC-TLS-REQUIRED:
+    title: Encryption required by the server
+    means: The server announces before login that it requires encryption.
+    why: Clients cannot connect in plaintext. The TLS key exchange inside still decides the quantum exposure.
+    source: ms-tds-prelogin
+  KVANT-DNSSEC-CLASSICAL:
+    title: DNSSEC signed with a classical algorithm
+    example: {dimension: authentication, verdict: vulnerable, algorithm: "ECDSA P-256"}
+    means: The zone's DNSKEY records use RSA, ECDSA or EdDSA.
+    why: A quantum computer could forge signatures for the zone once it exists. Recorded data is not exposed; authenticity of future answers is.
+    source: [iana-dnssec-alg, nist-ir-8547]
+  KVANT-DNSSEC-BROKEN:
+    title: DNSSEC signed with a deprecated algorithm
+    example: {dimension: authentication, verdict: weak, algorithm: "RSA SHA-1"}
+    means: The zone's DNSKEY records use an algorithm the IANA registry marks MUST NOT for signing.
+    why: Validators may treat the zone as unsigned, and some of these algorithms are already breakable.
+    source: iana-dnssec-alg
+  KVANT-DNSSEC-PQ:
+    title: DNSSEC signed with a post-quantum algorithm
+    example: {dimension: authentication, verdict: safe, algorithm: "ML-DSA-65"}
+    means: The zone's DNSKEY records include a post-quantum signature algorithm.
+    why: Signatures resist a quantum computer. Few validators implement these algorithms yet.
+    source: iana-dnssec-alg
+  KVANT-IDP-KEY-CLASSICAL:
+    title: Identity provider signing key is classical
+    example: {dimension: authentication, verdict: vulnerable, algorithm: "RSA-2048"}
+    means: A key published in a JWKS, OIDC discovery document or SAML metadata is RSA, ECDSA or EdDSA, or the advertised token signing algorithms are.
+    why: A quantum computer could forge tokens and assertions signed with these keys, which grants access to every relying application.
+    source: [rfc7517, rfc7518, oidc-discovery, saml-metadata]
+  KVANT-IDP-KEY-BROKEN:
+    title: Identity provider key or algorithm is broken
+    example: {dimension: authentication, verdict: weak, algorithm: "RSA-1024"}
+    means: A published key or advertised algorithm is broken today (short RSA, SHA-1, or "none").
+    why: Tokens or assertions can be forged without a quantum computer.
+    source: [rfc7518, nist-sp800-131a-r2]
+  KVANT-IDP-KEY-PQ:
+    title: Identity provider publishes a post-quantum key
+    example: {dimension: authentication, verdict: safe, algorithm: "ML-DSA-65"}
+    means: A published key uses ML-DSA.
+    why: Tokens signed with it resist forgery by a quantum computer, for relying parties that accept the algorithm.
+    source: cose-dilithium
+  KVANT-OTHER:
+    title: Cryptographic algorithm observed
+    means: An algorithm was observed that no more specific finding covers.
+    why: The class of the algorithm and the reason for it are in the finding.
+    source: [kvant-method]

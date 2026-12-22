@@ -1,0 +1,85 @@
+name: KVANT Scanner
+description: Post-quantum readiness check for code, configuration, keys and dependencies. SARIF to code scanning, CBOM out.
+author: Benjamin Ferlauto
+branding:
+  icon: shield
+  color: gray-dark
+inputs:
+  path:
+    description: Path to scan
+    default: "."
+  fail-on:
+    description: Severities that fail the run (high, medium, low) or none
+    default: high
+  require:
+    description: Level every asset must meet (no-high, pq-negotiated, pq-required, pq); empty for none
+    default: ""
+  fail-below:
+    description: Fail when the readiness score is under this (0-750); empty for no minimum
+    default: ""
+  job-summary:
+    description: Write the result to the job summary
+    default: "true"
+  baseline:
+    description: Git ref; only findings new since this ref fail the run (needs fetch-depth 0)
+    default: ""
+  sarif:
+    description: SARIF output path
+    default: kvant.sarif
+  cbom:
+    description: CycloneDX 1.6 CBOM output path; empty to skip
+    default: kvant-cbom.cdx.json
+  upload-sarif:
+    description: Upload SARIF to GitHub code scanning (needs security-events write)
+    default: "true"
+outputs:
+  sarif:
+    description: SARIF file path
+    value: ${{ inputs.sarif }}
+  exit-code:
+    description: 0 pass, 2 fail, 3 inconclusive
+    value: ${{ steps.scan.outputs.rc }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.13"
+    - name: Install KVANT
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: python -m pip install "$ACTION_PATH"
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        P: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        REQUIRE: ${{ inputs.require }}
+        FAIL_BELOW: ${{ inputs.fail-below }}
+        JOB_SUMMARY: ${{ inputs.job-summary }}
+        BASELINE: ${{ inputs.baseline }}
+        SARIF: ${{ inputs.sarif }}
+        CBOM: ${{ inputs.cbom }}
+      run: |
+        args=(ci "$P" --fail-on "$FAIL_ON" --sarif "$SARIF")
+        [ -n "$REQUIRE" ] && args+=(--require "$REQUIRE")
+        [ -n "$FAIL_BELOW" ] && args+=(--fail-below "$FAIL_BELOW")
+        [ "$JOB_SUMMARY" = "true" ] && [ -n "$GITHUB_STEP_SUMMARY" ] && args+=(--summary "$GITHUB_STEP_SUMMARY")
+        [ -n "$BASELINE" ] && args+=(--baseline "$BASELINE")
+        [ -n "$CBOM" ] && args+=(--cbom "$CBOM")
+        set +e
+        kvant "${args[@]}"
+        echo "rc=$?" >> "$GITHUB_OUTPUT"
+    - name: Upload SARIF
+      if: ${{ inputs.upload-sarif == 'true' && always() }}
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+      with:
+        sarif_file: ${{ inputs.sarif }}
+        category: kvant
+    - name: Result
+      shell: bash
+      env:
+        RC: ${{ steps.scan.outputs.rc }}
+      run: exit "$RC"

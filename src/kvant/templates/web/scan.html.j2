@@ -1,0 +1,27 @@
+{% extends "base.html.j2" %}{% block title %}New scan{% endblock %}{% block body %}
+<div class="grid">
+<section class="card s7 m6"><div class="cardhead"><h2>Targets</h2></div>
+{% if not can_scan %}<p class="note">Scans start from the console only when it serves this machine alone and shows the scan history. Use the command line here.</p>
+{% else %}
+<form method="post" class="form"><input type="hidden" name="csrf" value="{{ csrf }}">
+<textarea name="targets" aria-label="Targets" placeholder="example.com&#10;smtp://mail.example.com&#10;ssh://bastion.example.com:2222" autofocus spellcheck="false" required>{{ typed }}</textarea>
+<p class="muted small">One per line or separated by spaces: a host, a host and port, a URL, or a folder on this machine. A URL scheme names the protocol on any port.</p>
+<div class="modes">
+<label class="mode"><input type="radio" name="mode" value="check" {{ 'checked' if mode != 'map' }}><b>Check these targets</b><span>Every TLS and SSH service on each host or URL, or the code in a folder.</span></label>
+<label class="mode"><input type="radio" name="mode" value="map" {{ 'checked' if mode == 'map' }}><b>Map the domain</b><span>Subdomains from certificate transparency and DNS, each one checked.</span></label>
+</div>
+<label class="check"><input type="checkbox" name="full" value="1"><span><b>Full enumeration</b><br><span class="muted">Every classical group, old protocol versions on their own and observed client handshakes. More connections to each endpoint.</span></span></label>
+{% if error %}<p class="note">{{ error }}</p>{% endif %}
+<p><button type="submit" class="primary">Start scan</button></p>
+</form>{% endif %}
+</section>
+<section class="card s5 m6"><div class="cardhead"><h2>What a scan sends</h2></div>
+<dl><dt>Probes</dt><dd>Standard TLS and SSH handshakes. No exploitation, no fuzzing, no credentials.</dd>
+<dt>Pace</dt><dd>Rate limited per host, a few connections at a time.</dd>
+<dt>Scope</dt><dd>Only the targets named. Anything else is refused and listed as refused.</dd>
+<dt>Record</dt><dd>The result is kept in the history on this machine and opens here when it finishes.</dd></dl>
+{% if recent %}<h3>Recent scans</h3>
+<table class="tbl"><tbody>{% for s in recent %}<tr data-href="/?scan={{ s.id }}"><td class="n"><a class="name" href="/?scan={{ s.id }}">{{ s.id }}</a></td><td class="mono">{{ s.targets[0] if s.targets }}{% if s.targets | length > 1 %} and {{ s.targets | length - 1 }} more{% endif %}</td><td class="n"><span class="score t-{{ band_class(s.score) }}">{{ s.score | num }}</span></td></tr>{% endfor %}</tbody></table>{% endif %}
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+# Configuration and infrastructure-as-code rules.
+#
+#   files:  fnmatch patterns on the file name or relative path
+#   match:  Python regex per line, case-insensitive; group `value` is the setting
+#   kind:   protocols | min_protocol | groups | ciphers | cipher_suites | kex |
+#           hostkeys | macs | single | elb_policy | gcp_profile | wireguard
+#   role, dimension: as in code rules
+#   software: id in software.yaml for version-aware fixes
+meta:
+  updated: 2026-12-21
+
+rules:
+  # nginx
+  - {id: nginx-protocols, files: ["nginx.conf", "*.nginx", "*/nginx/*.conf", "*/sites-*/*", "*/conf.d/*.conf"], match: '^\s*ssl_protocols\s+(?P<value>[^;]+);', kind: protocols, role: protocol, dimension: protocol_hygiene, software: nginx, source: nginx-ssl-module}
+  - {id: nginx-ciphers, files: ["nginx.conf", "*.nginx", "*/nginx/*.conf", "*/sites-*/*", "*/conf.d/*.conf"], match: '^\s*ssl_ciphers\s+[''"]?(?P<value>[^;''"]+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: nginx, source: [nginx-ssl-module, openssl-ciphers]}
+  - {id: nginx-curves, files: ["nginx.conf", "*.nginx", "*/nginx/*.conf", "*/sites-*/*", "*/conf.d/*.conf"], match: '^\s*ssl_ecdh_curve\s+(?P<value>[^;]+);', kind: groups, role: kex, dimension: key_exchange, software: nginx, source: nginx-ssl-module}
+  - {id: nginx-conf-groups, files: ["nginx.conf", "*.nginx", "*/nginx/*.conf", "*/sites-*/*", "*/conf.d/*.conf"], match: '^\s*ssl_conf_command\s+(?:Groups|Curves)\s+(?P<value>[^;]+);', kind: groups, role: kex, dimension: key_exchange, software: nginx, source: nginx-ssl-module}
+  # Apache httpd
+  - {id: apache-protocol, files: ["httpd.conf", "apache2.conf", "ssl.conf", "*/apache2/*", "*/httpd/*", "*.vhost"], match: '^\s*SSLProtocol\s+(?P<value>.+)$', kind: protocols, role: protocol, dimension: protocol_hygiene, software: apache, source: apache-mod-ssl}
+  - {id: apache-ciphers, files: ["httpd.conf", "apache2.conf", "ssl.conf", "*/apache2/*", "*/httpd/*", "*.vhost"], match: '^\s*SSLCipherSuite\s+(?:TLSv1\.3\s+)?[''"]?(?P<value>[^''"\s]+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: apache, source: [apache-mod-ssl, openssl-ciphers]}
+  - {id: apache-groups, files: ["httpd.conf", "apache2.conf", "ssl.conf", "*/apache2/*", "*/httpd/*", "*.vhost"], match: '^\s*SSLOpenSSLConfCmd\s+(?:Curves|Groups)\s+(?P<value>\S+)', kind: groups, role: kex, dimension: key_exchange, software: apache, source: apache-mod-ssl}
+  # HAProxy
+  - {id: haproxy-ciphers, files: ["haproxy.cfg", "*/haproxy/*.cfg"], match: '(?:ssl-default-bind-ciphers|ssl-default-server-ciphers|\sciphers)\s+(?P<value>\S+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: haproxy, source: [haproxy-config, openssl-ciphers]}
+  - {id: haproxy-minver, files: ["haproxy.cfg", "*/haproxy/*.cfg"], match: '(?:ssl-min-ver)\s+(?P<value>\S+)', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: haproxy, source: haproxy-config}
+  - {id: haproxy-curves, files: ["haproxy.cfg", "*/haproxy/*.cfg"], match: '(?:ssl-default-bind-curves|\scurves)\s+(?P<value>\S+)', kind: groups, role: kex, dimension: key_exchange, software: haproxy, source: haproxy-config}
+  # Caddy, Traefik
+  - {id: caddy-protocols, files: ["Caddyfile", "*.caddy"], match: '^\s*protocols\s+(?P<value>.+)$', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: caddy, source: caddy-tls}
+  - {id: caddy-curves, files: ["Caddyfile", "*.caddy"], match: '^\s*curves\s+(?P<value>.+)$', kind: groups, role: kex, dimension: key_exchange, software: caddy, source: caddy-tls}
+  - {id: traefik-minversion, files: ["traefik.yml", "traefik.yaml", "traefik.toml", "*/traefik/*"], match: 'minVersion\s*[:=]\s*[''"]?(?P<value>VersionTLS1[0-3])', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: traefik, map: {VersionTLS10: TLSv1.0, VersionTLS11: TLSv1.1, VersionTLS12: TLSv1.2, VersionTLS13: TLSv1.3}, source: traefik-tls}
+  - {id: traefik-curves, files: ["traefik.yml", "traefik.yaml", "traefik.toml", "*/traefik/*"], match: 'curvePreferences\s*[:=]\s*\[?(?P<value>[^\]\n]+)', kind: groups, role: kex, dimension: key_exchange, software: traefik, source: traefik-tls}
+  # OpenSSL configuration
+  - {id: openssl-minprotocol, files: ["openssl.cnf", "*/ssl/openssl.cnf", "*.cnf"], match: '^\s*MinProtocol\s*=\s*(?P<value>\S+)', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: openssl, source: openssl-ciphers}
+  - {id: openssl-cipherstring, files: ["openssl.cnf", "*/ssl/openssl.cnf", "*.cnf"], match: '^\s*CipherString\s*=\s*(?P<value>\S+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: openssl, source: openssl-ciphers}
+  - {id: openssl-groups, files: ["openssl.cnf", "*/ssl/openssl.cnf", "*.cnf"], match: '^\s*(?:Groups|Curves)\s*=\s*(?P<value>\S+)', kind: groups, role: kex, dimension: key_exchange, software: openssl, source: openssl-ciphers}
+  # OpenSSH
+  - {id: ssh-kex, files: ["sshd_config", "ssh_config", "*/sshd_config.d/*", "*/ssh_config.d/*", "*.sshd_config"], match: '^\s*KexAlgorithms\s+(?P<value>\S+)', kind: kex, role: kex, dimension: key_exchange, software: openssh, source: openssh-sshd-config}
+  - {id: ssh-hostkeyalgs, files: ["sshd_config", "ssh_config", "*/sshd_config.d/*", "*/ssh_config.d/*"], match: '^\s*(?:HostKeyAlgorithms|PubkeyAcceptedAlgorithms|PubkeyAcceptedKeyTypes)\s+(?P<value>\S+)', kind: hostkeys, role: signature, dimension: authentication, software: openssh, source: openssh-sshd-config}
+  - {id: ssh-ciphers, files: ["sshd_config", "ssh_config", "*/sshd_config.d/*", "*/ssh_config.d/*"], match: '^\s*Ciphers\s+(?P<value>\S+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: openssh, source: openssh-sshd-config}
+  - {id: ssh-macs, files: ["sshd_config", "ssh_config", "*/sshd_config.d/*", "*/ssh_config.d/*"], match: '^\s*MACs\s+(?P<value>\S+)', kind: macs, role: mac, dimension: symmetric_hash, software: openssh, source: openssh-sshd-config}
+  - {id: ssh-protocol1, files: ["sshd_config", "ssh_config"], match: '^\s*Protocol\s+(?P<value>.*1.*)$', kind: single, role: protocol, dimension: protocol_hygiene, software: openssh, map_value: SSH1, source: openssh-sshd-config}
+  # Mail
+  - {id: postfix-protocols, files: ["main.cf"], match: '^\s*(?:smtpd?_tls_(?:mandatory_)?protocols)\s*=\s*(?P<value>.+)$', kind: protocols, role: protocol, dimension: protocol_hygiene, software: postfix, source: postfix-postconf}
+  - {id: postfix-curves, files: ["main.cf"], match: '^\s*tls_eecdh_auto_curves\s*=\s*(?P<value>.+)$', kind: groups, role: kex, dimension: key_exchange, software: postfix, source: postfix-postconf}
+  - {id: postfix-ciphers, files: ["main.cf"], match: '^\s*(?:smtpd?_tls_(?:mandatory_)?ciphers)\s*=\s*(?P<value>\S+)', kind: single, role: cipher, dimension: symmetric_hash, software: postfix, map_value_table: {export: EXPORT, low: DES, medium: 3DES, null: NULL}, source: postfix-postconf}
+  - {id: dovecot-minproto, files: ["dovecot.conf", "10-ssl.conf", "*/dovecot/*"], match: '^\s*ssl_min_protocol\s*=\s*(?P<value>\S+)', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: dovecot, source: dovecot-ssl}
+  - {id: dovecot-ciphers, files: ["dovecot.conf", "10-ssl.conf", "*/dovecot/*"], match: '^\s*ssl_cipher_list\s*=\s*(?P<value>\S+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: dovecot, source: dovecot-ssl}
+  - {id: dovecot-curves, files: ["dovecot.conf", "10-ssl.conf", "*/dovecot/*"], match: '^\s*ssl_curve_list\s*=\s*(?P<value>\S+)', kind: groups, role: kex, dimension: key_exchange, software: dovecot, source: dovecot-ssl}
+  # Databases
+  - {id: pg-minproto, files: ["postgresql.conf", "*.postgresql.conf"], match: '^\s*ssl_min_protocol_version\s*=\s*[''"]?(?P<value>[\w.]+)', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: postgresql, source: postgres-ssl}
+  - {id: pg-ciphers, files: ["postgresql.conf"], match: '^\s*ssl_ciphers\s*=\s*[''"](?P<value>[^''"]+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: postgresql, source: postgres-ssl}
+  - {id: pg-curve, files: ["postgresql.conf"], match: '^\s*ssl_(?:ecdh_curve|groups)\s*=\s*[''"](?P<value>[^''"]+)', kind: groups, role: kex, dimension: key_exchange, software: postgresql, source: postgres-ssl}
+  - {id: pg-password, files: ["postgresql.conf"], match: '^\s*password_encryption\s*=\s*[''"]?(?P<value>md5)', kind: single, role: hash, dimension: symmetric_hash, software: postgresql, source: postgres-ssl}
+  - {id: mysql-tls, files: ["my.cnf", "*.cnf", "mysqld.cnf"], match: '^\s*tls[_-]version\s*=\s*(?P<value>.+)$', kind: protocols, role: protocol, dimension: protocol_hygiene, software: mysql, source: mysql-tls}
+  - {id: mysql-cipher, files: ["my.cnf", "mysqld.cnf"], match: '^\s*ssl[_-]cipher\s*=\s*(?P<value>\S+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: mysql, source: mysql-tls}
+  # VPN
+  - {id: strongswan-ike, files: ["ipsec.conf", "swanctl.conf", "*/swanctl/*.conf", "*/ipsec.d/*"], match: '^\s*(?:ike|esp|proposals|esp_proposals)\s*=\s*(?P<value>.+)$', kind: kex, role: kex, dimension: key_exchange, software: strongswan, split: '[,!]', source: strongswan-proposals}
+  - {id: openvpn-cipher, files: ["*.ovpn", "*/openvpn/*.conf", "server.conf", "client.conf"], match: '^\s*(?:cipher|data-ciphers)\s+(?P<value>\S+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: openvpn, source: openvpn-manual}
+  - {id: openvpn-tlsmin, files: ["*.ovpn", "*/openvpn/*.conf", "server.conf", "client.conf"], match: '^\s*tls-version-min\s+(?P<value>\S+)', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: openvpn, map: {"1.0": TLSv1.0, "1.1": TLSv1.1, "1.2": TLSv1.2, "1.3": TLSv1.3}, source: openvpn-manual}
+  - {id: openvpn-ecdh, files: ["*.ovpn", "*/openvpn/*.conf", "server.conf"], match: '^\s*ecdh-curve\s+(?P<value>\S+)', kind: groups, role: kex, dimension: key_exchange, software: openvpn, source: openvpn-manual}
+  - {id: wireguard, files: ["*.conf"], requires: '^\s*\[Interface\]', match: '^\s*\[Interface\]', kind: wireguard, role: kex, dimension: key_exchange, software: wireguard, source: wireguard-protocol}
+  # Java
+  - {id: java-namedgroups, files: ["java.security", "*.properties", "*.conf", "*.yaml", "*.yml"], match: 'jdk\.tls\.namedGroups\s*[=:]\s*[''"]?(?P<value>[\w,\s]+)', kind: groups, role: kex, dimension: key_exchange, split: ',', software: java, source: jep-527}
+  - {id: java-protocols, files: ["*.properties", "*.yaml", "*.yml"], match: '(?:server\.ssl\.enabled-protocols|https\.protocols|jdk\.tls\.client\.protocols)\s*[=:]\s*(?P<value>[\w.,\s]+)', kind: protocols, role: protocol, dimension: protocol_hygiene, split: ',', software: java, source: java-security-props}
+  # Kubernetes, service mesh, Envoy
+  - {id: k8s-ingress-ciphers, files: ["*.yaml", "*.yml"], match: 'nginx\.ingress\.kubernetes\.io/ssl-ciphers\s*:\s*[''"]?(?P<value>[^''"\n]+)', kind: ciphers, role: cipher, dimension: symmetric_hash, software: ingress-nginx, source: k8s-ingress-nginx}
+  - {id: k8s-ingress-protocols, files: ["*.yaml", "*.yml"], match: '(?:^|\s)ssl-protocols\s*:\s*[''"]?(?P<value>[^''"\n]+)', kind: protocols, role: protocol, dimension: protocol_hygiene, software: ingress-nginx, source: k8s-ingress-nginx}
+  - {id: k8s-ingress-curve, files: ["*.yaml", "*.yml"], match: '(?:^|\s)ssl-ecdh-curve\s*:\s*[''"]?(?P<value>[^''"\n]+)', kind: groups, role: kex, dimension: key_exchange, software: ingress-nginx, source: k8s-ingress-nginx}
+  - {id: istio-minproto, files: ["*.yaml", "*.yml"], match: 'minProtocolVersion\s*:\s*(?P<value>TLSV1_[0-3])', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: istio, map: {TLSV1_0: TLSv1.0, TLSV1_1: TLSv1.1, TLSV1_2: TLSv1.2, TLSV1_3: TLSv1.3}, source: istio-tls}
+  - {id: istio-curves, files: ["*.yaml", "*.yml"], match: 'ecdhCurves\s*:\s*\[?(?P<value>[^\]\n]+)', kind: groups, role: kex, dimension: key_exchange, split: '[,\s]+', software: istio, source: istio-tls}
+  - {id: envoy-minproto, files: ["*.yaml", "*.yml", "*.json"], match: 'tls_minimum_protocol_version[''"]?\s*:\s*[''"]?(?P<value>TLSv1_[0-3])', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: envoy, map: {TLSv1_0: TLSv1.0, TLSv1_1: TLSv1.1, TLSv1_2: TLSv1.2, TLSv1_3: TLSv1.3}, source: envoy-tls}
+  - {id: envoy-curves, files: ["*.yaml", "*.yml", "*.json"], match: 'ecdh_curves[''"]?\s*:\s*\[?(?P<value>[^\]\n]+)', kind: groups, role: kex, dimension: key_exchange, split: '[,\s"'']+', software: envoy, source: envoy-tls}
+  # Terraform / CloudFormation / cloud TLS policies and key specs
+  - {id: tf-elb-policy, files: ["*.tf", "*.tf.json", "*.yaml", "*.yml", "*.json", "*.template"], match: '(?:ssl_policy|SslPolicy)[''"]?\s*[:=]\s*[''"](?P<value>ELBSecurityPolicy[\w.-]*)[''"]', kind: elb_policy, role: kex, dimension: key_exchange, software: aws-elb, source: [terraform-aws, aws-elb-policies]}
+  - {id: tf-cloudfront-min, files: ["*.tf", "*.tf.json", "*.yaml", "*.yml", "*.json", "*.template"], match: '(?:minimum_protocol_version|MinimumProtocolVersion)[''"]?\s*[:=]\s*[''"](?P<value>(?:TLSv1|SSLv3)[\w.]*)[''"]', kind: single, role: protocol, dimension: protocol_hygiene, software: aws-cloudfront, value_regex: '^(?P<v>TLSv1(?:\.\d)?|SSLv3)', source: [terraform-aws, aws-cloudfront-policies]}
+  - {id: tf-kms-keyspec, files: ["*.tf", "*.tf.json", "*.yaml", "*.yml", "*.json", "*.template"], match: '(?:customer_master_key_spec|key_spec|KeySpec)[''"]?\s*[:=]\s*[''"](?P<value>(?:RSA|ECC|ML_DSA|HMAC|SM2|SYMMETRIC)[\w]*)[''"]', kind: single, role: signature, dimension: authentication, software: aws-kms, source: [terraform-aws, aws-kms-keyspec]}
+  - {id: tf-tls-private-key, files: ["*.tf"], match: '^\s*algorithm\s*=\s*"(?P<value>RSA|ECDSA|ED25519)"', kind: single, role: signature, dimension: authentication, software: terraform-tls, source: terraform-tls}
+  - {id: tf-rsa-bits, files: ["*.tf"], match: '^\s*rsa_bits\s*=\s*(?P<value>\d+)', kind: single, role: signature, dimension: authentication, software: terraform-tls, value_template: "RSA-{value}", source: terraform-tls}
+  - {id: tf-ecdsa-curve, files: ["*.tf"], match: '^\s*ecdsa_curve\s*=\s*"(?P<value>P\d+)"', kind: single, role: signature, dimension: authentication, software: terraform-tls, value_template: "ECDSA {value}", source: terraform-tls}
+  - {id: tf-gcp-ssl-policy, files: ["*.tf"], match: '^\s*min_tls_version\s*=\s*"(?P<value>TLS_1_[0-3])"', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: gcp-lb, map: {TLS_1_0: TLSv1.0, TLS_1_1: TLSv1.1, TLS_1_2: TLSv1.2, TLS_1_3: TLSv1.3}, source: gcp-ssl-policies}
+  - {id: tf-gcp-profile, files: ["*.tf"], match: '^\s*profile\s*=\s*"(?P<value>COMPATIBLE|MODERN|RESTRICTED|CUSTOM)"', kind: gcp_profile, role: cipher, dimension: symmetric_hash, software: gcp-lb, source: gcp-ssl-policies}
+  - {id: tf-azure-min-tls, files: ["*.tf"], match: '^\s*(?:min_tls_version|minimum_tls_version)\s*=\s*"(?P<value>(?:TLS)?1[._]?[0-3])"', kind: min_protocol, role: protocol, dimension: protocol_hygiene, software: azure, map: {TLS1_0: TLSv1.0, TLS1_1: TLSv1.1, TLS1_2: TLSv1.2, "1.0": TLSv1.0, "1.1": TLSv1.1, "1.2": TLSv1.2, "1.3": TLSv1.3}, source: terraform-azurerm}
+  - {id: tf-azure-keyvault, files: ["*.tf"], match: '^\s*key_type\s*=\s*"(?P<value>RSA|RSA-HSM|EC|EC-HSM)"', kind: single, role: signature, dimension: authentication, software: azure-keyvault, source: terraform-azurerm}

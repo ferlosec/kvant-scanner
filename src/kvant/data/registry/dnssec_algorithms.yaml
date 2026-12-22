@@ -1,0 +1,20 @@
+# IANA DNS Security Algorithm Numbers. `algorithm` is the name the classifier reads.
+meta:
+  updated: 2026-12-22
+
+algorithms:
+  - {code: 1, mnemonic: RSAMD5, description: "RSA/MD5 (DEPRECATED, see 5)", algorithm: "RSA MD5", use_for_signing: "MUST NOT", source: iana-dnssec-alg}
+  - {code: 3, mnemonic: DSA, description: "DSA/SHA1", algorithm: "DSA SHA-1", use_for_signing: "MUST NOT", source: iana-dnssec-alg}
+  - {code: 5, mnemonic: RSASHA1, description: "RSA/SHA-1", algorithm: "RSA SHA-1", use_for_signing: "MUST NOT", source: iana-dnssec-alg}
+  - {code: 6, mnemonic: DSA-NSEC3-SHA1, description: "DSA-NSEC3-SHA1", algorithm: "DSA SHA-1", use_for_signing: "MUST NOT", source: iana-dnssec-alg}
+  - {code: 7, mnemonic: RSASHA1-NSEC3-SHA1, description: "RSASHA1-NSEC3-SHA1", algorithm: "RSA SHA-1", use_for_signing: "MUST NOT", source: iana-dnssec-alg}
+  - {code: 8, mnemonic: RSASHA256, description: "RSA/SHA-256", algorithm: "RSA SHA-256", use_for_signing: "RECOMMENDED", source: iana-dnssec-alg}
+  - {code: 10, mnemonic: RSASHA512, description: "RSA/SHA-512", algorithm: "RSA SHA-512", use_for_signing: "NOT RECOMMENDED", source: iana-dnssec-alg}
+  - {code: 12, mnemonic: ECC-GOST, description: "GOST R 34.10-2001 (DEPRECATED)", algorithm: "GOST R 34.10-2001", use_for_signing: "MUST NOT", source: iana-dnssec-alg}
+  - {code: 13, mnemonic: ECDSAP256SHA256, description: "ECDSA Curve P-256 with SHA-256", algorithm: "ECDSA P-256 SHA-256", use_for_signing: "RECOMMENDED", source: iana-dnssec-alg}
+  - {code: 14, mnemonic: ECDSAP384SHA384, description: "ECDSA Curve P-384 with SHA-384", algorithm: "ECDSA P-384 SHA-384", use_for_signing: "MAY", source: iana-dnssec-alg}
+  - {code: 15, mnemonic: ED25519, description: "Ed25519", algorithm: "Ed25519", use_for_signing: "RECOMMENDED", source: iana-dnssec-alg}
+  - {code: 16, mnemonic: ED448, description: "Ed448", algorithm: "Ed448", use_for_signing: "MAY", source: iana-dnssec-alg}
+  - {code: 17, mnemonic: SM2SM3, description: "SM2 signing algorithm with SM3 hashing algorithm", algorithm: "SM2", use_for_signing: "MAY", source: iana-dnssec-alg}
+  - {code: 18, mnemonic: MLDSA44, description: "ML-DSA-44", algorithm: "ML-DSA-44", use_for_signing: "MAY", source: iana-dnssec-alg}
+  - {code: 19, mnemonic: MTLMLDSA44, description: "MTL-ML-DSA-44", algorithm: "ML-DSA-44", use_for_signing: "MAY", source: iana-dnssec-alg}

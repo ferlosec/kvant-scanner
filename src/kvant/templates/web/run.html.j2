@@ -1,0 +1,17 @@
+{% extends "base.html.j2" %}{% block title %}Scan{% endblock %}{% block heading %}Scan{% endblock %}{% block head %}{% if job.state == "running" %}<noscript><meta http-equiv="refresh" content="3"></noscript>{% endif %}{% endblock %}{% block body %}
+<section class="card" data-job="{{ job.id }}" data-state="{{ job.state }}">
+<div class="runhead"><div class="sweep {{ job.state }}" data-sweep aria-hidden="true"></div>
+<div><p class="big" data-status>{{ {'running': 'Scanning', 'done': 'Finished', 'failed': 'Failed'}[job.state] }}</p>
+<p class="mono">{{ job.targets | join(' ') }}</p>
+<p class="muted"><span data-done>{{ job.done }}</span> of <span data-total>{{ job.total }}</span> checks finished · <span data-elapsed>{{ job.elapsed }}</span> s</p></div>
+<div data-result>{% if job.state == 'done' and job.scan_id %}<a class="btn primary" href="/?scan={{ job.scan_id }}">Open the result</a>{% endif %}</div></div>
+<div class="progress {{ job.state }}" data-progress><i></i></div>
+<p class="note {{ 'hidden' if not job.error }}" data-error>{{ job.error }}</p>
+</section>
+<section class="card flow"><div class="cardhead"><h2>Checks</h2><span class="aside">newest last</span></div>
+<ul class="steplist" data-steps>{% for s in job.steps %}<li class="v-{{ s.verdict or 'unknown' }}">{% if s.state == 'done' %}<span class="okdot"></span>{% else %}<span class="spin"></span>{% endif %}<span><span class="mono strong">{{ s.key }}</span> <span class="muted">{{ s.what }}</span></span><span>{% if s.verdict %}<span class="chip v-{{ s.verdict }}">{{ chip[s.verdict] }}</span>{% endif %}</span><span class="mono faint">{% if s.ms is not none %}{{ s.ms }} ms{% endif %}</span></li>{% endfor %}</ul>
+<p class="empty {{ 'hidden' if job.steps }}" data-nosteps>Resolving targets.</p>
+</section>
+<section class="card flow"><div class="cardhead"><h2>Log</h2></div><pre class="log" data-log>{{ job.log | join('\n') }}</pre></section>
+<template data-chips>{% for v in verdict_order %}<span data-v="{{ v }}">{{ chip[v] }}</span>{% endfor %}</template>
+{% endblock %}

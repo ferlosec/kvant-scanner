@@ -1,0 +1,127 @@
+{% extends "base.html.j2" %}{% block title %}{{ a.name }}{% endblock %}{% block heading %}Asset{% endblock %}{% block body %}
+{% set kx = tls.key_exchange or {} %}{% set au = tls.authentication or {} %}{% set clients = tls.clients or ssh.clients %}
+<p class="crumb"><a href="/assets{{ qs }}">Assets</a> / <span class="mono">{{ a.name }}</span></p>
+<section class="card assethead">
+<div class="head">{{ ring | safe }}
+<div><h2>{{ a.name }}</h2>
+<p class="chips">{{ chiptag(a.verdict) }}{% if row.status %}<span class="pill t-{{ row.status_tone }}" title="{{ row.status_text }}">{{ row.status_label }}</span>{% endif %}{% if a.risk.hndl %}<span class="pill t-{{ {'none': 'safe', 'low': 'vulnerable', 'medium': 'vulnerable'}.get(a.risk.hndl.level, 'weak') }}">exposure {{ a.risk.hndl.level }}</span>{% endif %}</p>
+{% if row.status_text %}<p class="muted">{{ row.status_text }}</p>{% endif %}
+<dl class="facts"><div><dt>Kind</dt><dd>{{ a.type }}</dd></div>{% if a.tags.address %}<div><dt>Address</dt><dd>{{ a.tags.address }}</dd></div>{% endif %}{% if a.tags.service %}<div><dt>Service</dt><dd>{{ a.tags.service }}</dd></div>{% endif %}<div><dt>Reach</dt><dd>{{ a.exposure }}</dd></div><div><dt>Check</dt><dd>{{ a.scan_status }}</dd></div>{% for s in a.software %}<div><dt>Software</dt><dd>{{ s.id }} {{ s.version }}</dd></div>{% endfor %}{% if tls.connections %}<div><dt>Connections</dt><dd>{{ tls.connections }}</dd></div>{% endif %}</dl>
+</div></div>
+<div class="ah-scores"><h3>Subscores</h3>
+<table class="bars">{% for d in dims %}<tr title="{{ d.calculation }}"><th>{{ d.name }}</th><td class="meter">{{ bar(d.score, d.band) }}</td><td class="n strong">{{ d.score | num }}</td><td class="n muted nw">{{ d.met }}/{{ d.total }}</td></tr>{% endfor %}</table>
+<p class="muted small">{{ a.score.calculation }}</p></div>
+{% if a.risk.hndl or a.scan_notes %}<div class="ah-notes">
+{% if a.risk.hndl %}<p class="muted small">{{ a.risk.hndl.why }}</p>{% endif %}
+{% for n in a.scan_notes %}<p class="muted small">{{ n }}</p>{% endfor %}
+</div>{% endif %}
+</section>
+
+<nav class="subnav" aria-label="On this page">
+{% if kx or ssh.offered %}<a href="#handshake">Handshake</a>{% endif %}{% if clients %}<a href="#clients">Clients</a>{% endif %}{% if tls.backends %}<a href="#backends">Backends</a>{% endif %}{% if chain %}<a href="#chain">Certificate chain</a>{% endif %}{% if requirements %}<a href="#standards">Standards {{ requirements | length }}</a>{% endif %}<a href="#findings">Findings {{ findings | length }}</a>{% if tls.probes %}<a href="#evidence">Evidence {{ tls.probes | length }}</a>{% endif %}{% if coverage %}<a href="#coverage">Coverage</a>{% endif %}
+</nav>
+
+{% if kx %}
+<section class="card flow" id="handshake"><div class="cardhead"><h2>Handshake</h2><span class="aside mono">{{ row.status_label }}</span></div>
+{% set neg = kx.negotiated %}
+<div class="path">
+<div class="node"><span class="k">Current client</span><b>browser-class offer</b><span>{% if offer.key_shares %}key shares {{ offer.key_shares | join(', ') }}{% else %}post-quantum and classical groups{% endif %}</span></div>
+{% if neg.result == 'accepted' %}<div class="wire t-{{ 'hybrid' if neg.pq else 'vulnerable' }}"><b>{{ neg.group or neg.cipher }}</b><span>{{ neg.version }}{% if neg.cipher and neg.group %} · {{ neg.cipher }}{% endif %}{% if neg.hrr %} · after a HelloRetryRequest{% endif %}</span></div>
+{% else %}<div class="wire dash t-unknown"><b>{{ {'rejected': 'refused', 'inconclusive': 'no answer'}.get(neg.result, neg.result) }}</b><span>{{ neg.detail or 'no handshake with this offer' }}</span></div>{% endif %}
+<div class="node"><span class="k">Endpoint</span><b>{{ a.name }}</b><span>{% for s in a.software %}{{ s.id }} {{ s.version }}{{ ' ' }}{% endfor %}{{ a.tags.address }}</span></div>
+</div>
+{% set fb = kx.fallback %}
+<div class="path">
+<div class="node"><span class="k">Legacy client</span><b>classical groups only</b><span>TLS 1.3, then TLS 1.2 and older</span></div>
+{% if fb.result == 'accepted' %}<div class="wire dash t-vulnerable"><b>{{ fb.group or fb.cipher or 'accepted' }}</b><span>{{ fb.version }} · classical fallback accepted</span></div>
+{% elif fb.result == 'refused' %}<div class="wire dash t-safe"><b>refused</b><span>no classical-only handshake completes</span></div>
+{% else %}<div class="wire dash t-unknown"><b>{{ {'inconclusive': 'no answer'}.get(fb.result, fb.result or 'not tested') }}</b><span>classical-only offer</span></div>{% endif %}
+<div class="node"><span class="k">Endpoint</span><b>{{ a.name }}</b><span>same address</span></div>
+</div>
+
+<h3>Key exchange</h3>
+<div class="lanes">
+<div class="lane"><span class="k">Supported</span>{% for g, s in kx.supported.items() %}<span class="tag res-{{ s.result }}" title="probe {{ s.probe }}{% if s.strength %}, {{ s.strength }}{% endif %}">{{ g }} <i>{{ {'rejected': 'refused', 'inconclusive': 'no answer'}.get(s.result, s.result) }}</i></span>{% endfor %}</div>
+<div class="lane"><span class="k">Negotiated</span><span class="v">{{ neg.group or neg.cipher or '-' }}</span>{{ res(neg.result) }} <span class="mono">{{ neg.version }}</span><p>What a current browser-class client gets{% if neg.strength %}; evidence: {{ neg.strength }}{% endif %}.</p></div>
+<div class="lane"><span class="k">Preferred</span><span class="v">{{ kx.preferred.group or '-' }}</span>{{ res(kx.preferred.result) }}<p>{{ kx.preferred.detail }}</p>{% if kx.preferred.hrr_upgrade %}<p>HelloRetryRequest to post-quantum: {{ kx.preferred.hrr_upgrade }}</p>{% endif %}</div>
+<div class="lane"><span class="k">Fallback</span><span class="v">{{ fb.group or fb.cipher or '-' }}</span>{{ res(fb.result) }} <span class="mono">{{ fb.version }}</span><p>Whether a client offering only classical groups still connects.</p></div>
+</div>
+<h3>Authentication</h3>
+<div class="lanes">
+<div class="lane"><span class="k">Supported</span>{% for g, s in (au.supported or {}).items() %}<span class="tag res-{{ s.result }}" title="probe {{ s.probe }}">{{ g }} <i>{{ s.result }}</i></span>{% endfor %}</div>
+<div class="lane"><span class="k">Negotiated</span><span class="v">{{ au.negotiated.scheme or '-' }}</span>{% if au.negotiated.leaf_key %}<span class="mono">key {{ au.negotiated.leaf_key }}</span>{% endif %}<p>{{ au.negotiated.how }}</p></div>
+<div class="lane"><span class="k">Preferred</span><span class="v">{{ (au.preferred or {}).scheme or '-' }}</span><p>{{ (au.preferred or {}).basis }}</p></div>
+<div class="lane"><span class="k">Fallback</span><span class="v">{{ res((au.fallback or {}).result) }}</span><p>{{ (au.fallback or {}).detail }}</p></div>
+</div>
+<h3>Protocol versions</h3>
+<p class="ladder">{% for v, s in (tls.versions or {}).items() %}<span class="rung"><b>{{ v }}</b>{{ res(s) }}</span>{% endfor %}
+{% if tls.large_hello %}<span class="rung"><b>Split ClientHello</b><span class="muted">{{ tls.large_hello.result }}{% if tls.large_hello.bytes %}, {{ tls.large_hello.bytes }} bytes in {{ tls.large_hello.segments }} segments{% endif %}</span></span>{% endif %}</p>
+</section>
+{% endif %}
+
+{% if ssh.offered %}
+<section class="card flow" id="handshake"><div class="cardhead"><h2>Handshake</h2><span class="aside mono">{{ row.status_label }}</span></div>
+<div class="path">
+<div class="node"><span class="k">Current client</span><b>OpenSSH defaults</b><span>post-quantum hybrid listed first</span></div>
+<div class="wire t-{{ 'hybrid' if row.status in ('pq-enforced', 'pq-with-fallback') else 'vulnerable' }}"><b>{{ ssh.negotiated.kex or '-' }}</b><span>host key {{ ssh.negotiated.hostkey or '-' }}</span></div>
+<div class="node"><span class="k">Endpoint</span><b>{{ a.name }}</b><span>{{ ssh.banner }}</span></div>
+</div>
+<div class="lanes">
+<div class="lane"><span class="k">Supported key exchange</span>{% for k in ssh.offered.kex %}<span class="tag">{{ k }}</span>{% endfor %}</div>
+<div class="lane"><span class="k">Supported host keys</span>{% for k in ssh.offered.hostkey %}<span class="tag">{{ k }}</span>{% endfor %}</div>
+<div class="lane"><span class="k">Preferred</span><span class="v">{{ ssh.preferred.kex or '-' }}</span><span class="mono">host key {{ ssh.preferred.hostkey or '-' }}</span><p>First in the server's own lists.</p></div>
+<div class="lane"><span class="k">Fallback</span><span class="v">{{ res(ssh.fallback.result) }}</span><span class="mono">{{ (ssh.fallback.algorithms or []) | join(', ') }}</span><p>Whether classical key exchange is also listed.</p></div>
+</div>
+{% if ssh.exchange %}<p class="kvs"><span><b>Exchange run</b>{{ res(ssh.exchange.result) }}</span>{% if ssh.exchange.algorithm %}<span><b>Algorithm</b><span class="mono">{{ ssh.exchange.algorithm }}</span></span>{% endif %}{% if ssh.exchange.reply_bytes %}<span><b>Server share</b>{{ ssh.exchange.reply_bytes }} bytes</span>{% endif %}</p><p class="muted small">{{ ssh.exchange.how or ssh.exchange.note }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if clients %}<section class="card flow" id="clients"><div class="cardhead"><h2>Client simulation</h2><span class="aside">{{ clients | selectattr('pq') | list | length }} of {{ clients | length }} get post-quantum key exchange</span></div>
+<div class="clients">{% for cl in clients %}<div class="client t-{{ 'unknown' if cl.result not in ('connects', 'accepted') else ('hybrid' if cl.pq else ('unknown' if cl.pq is none else 'vulnerable')) }}"><b class="nm">{{ cl.name or cl.client }}</b>
+<span class="mono">{{ cl.group or cl.kex or '-' }}{% if cl.hrr %} (after a retry){% endif %}</span>
+<span>{{ res(cl.result) }} <span class="mono">{{ cl.version or '' }}</span> · post-quantum {% if cl.pq %}<b class="tc t-hybrid">yes</b>{% elif cl.pq is none %}no answer{% else %}<b class="tc t-vulnerable">no</b>{% endif %}</span>
+<small>{{ cl.basis }}</small></div>{% endfor %}</div>
+<p class="muted small">Derived rows come from the probe answers. Observed rows come from a handshake sent with that client's offer (<span class="mono">--full</span>).</p></section>{% endif %}
+
+{% if tls.backends %}<section class="card flow" id="backends"><div class="cardhead"><h2>Backends</h2><span class="aside">{{ row.backends[0] if row.backends else 0 }} of {{ row.backends[1] if row.backends else tls.backends | length }} negotiate post-quantum</span></div>
+<div class="wrap"><table class="tbl stackable"><thead><tr><th>Address</th><th>Family</th><th>Result</th><th>Key exchange</th><th>Protocol</th><th>Fallback</th><th>Certificate</th><th>Edge</th></tr></thead><tbody>
+{% for b in tls.backends %}<tr><td class="mono strong">{{ b.address }}</td><td>{{ b.family }}</td><td>{{ res(b.result) }}</td><td><span class="pill t-{{ 'hybrid' if b.pq else 'vulnerable' }}">{{ b.group or '-' }}</span></td><td class="mono">{{ b.version }}</td><td>{{ b.fallback or '' }}</td><td class="mono muted">{{ b.cert }}</td><td>{{ b.edge or '' }}</td></tr>
+{% endfor %}</tbody></table></div></section>{% endif %}
+
+{% if chain %}<section class="card flow" id="chain"><div class="cardhead"><h2>Certificate chain</h2><span class="aside">{{ chain | length }} certificate(s), source: {{ tls.chain_source }}</span></div>
+{% if tls.validation %}<p class="kvs"><span><b>Validation</b>{{ res(tls.validation.result) }}</span><span><b>PKI</b>{{ tls.validation.pki }}</span><span><b>Trust store</b>{{ tls.validation.store }}</span></p>{% if tls.validation.error %}<p class="note">{{ tls.validation.error }}</p>{% endif %}{% endif %}
+<div class="chain">{% for c in chain %}<div class="cert"><p class="role">{{ c.role }}</p><p class="mono strong">{{ c.subject }}</p>
+<dl><dt>Issuer</dt><dd class="mono">{{ c.issuer }}</dd><dt>Key</dt><dd class="mono">{{ c.key.name }}</dd><dt>Signature</dt><dd class="mono">{{ c.signature.name }}</dd><dt>Valid</dt><dd>{{ c.not_before[:10] }} to {{ c.not_after[:10] }}, {{ c.days_left }} days left{% if c.expired %} <b class="tc t-weak">expired</b>{% endif %}</dd>{% if c.dns_names %}<dt>Names</dt><dd class="mono">{{ c.dns_names | join(', ') }}</dd>{% endif %}<dt>SHA-256</dt><dd class="mono">{{ c.sha256 }}</dd>{% if c.key_sha256 %}<dt>Key SHA-256</dt><dd class="mono">{{ c.key_sha256 }}</dd>{% endif %}</dl></div>{% endfor %}</div>
+</section>{% endif %}
+
+{% if requirements %}<section class="card flow" id="standards"><div class="cardhead"><h2>Standards</h2><span class="aside">{{ a.score.met }} of {{ a.score.total }} requirements met, {{ a.score.part or 0 }} in part</span></div>
+<table class="bars">{% for d in standards %}<tr><th>{{ d.name }}</th><td class="meter">{{ bar(d.score, d.band) }}</td><td class="n strong">{{ d.score | num }}</td><td class="n muted nw">{{ d.met }}/{{ d.total }}</td></tr>{% endfor %}</table>
+<div class="wrap"><table class="tbl stackable"><thead><tr><th>Met</th><th>Standard</th><th>Date</th><th>Requirement</th><th class="n">Weight</th><th class="n">Findings</th></tr></thead><tbody>
+{% for x in requirements | sort(attribute='met') %}<tr title="{{ x.weight_calculation }}"><td class="nw">{% if x.met >= 1 %}<span class="pill t-safe">met</span>{% elif x.met > 0 %}<span class="pill t-vulnerable">{{ (x.met * 100) | round | int }}%</span>{% else %}<span class="pill t-weak">not met</span>{% endif %}</td><td><b>{{ x.name }}</b>{% if x.control %}<span class="sub">{{ x.control }}</span>{% endif %}</td><td class="mono nw">{{ x.date or 'no date' }}</td><td>{{ x.text }}</td><td class="n mono">{{ x.weight }}</td><td class="n">{{ x.findings }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="muted small">{{ a.score.calculation }}</p></section>{% endif %}
+
+<section class="card flow" id="findings"><div class="cardhead"><h2>Findings</h2><span class="aside">{{ findings | selectattr('status', 'equalto', 'counted') | list | length }} counted, {{ findings | rejectattr('status', 'equalto', 'counted') | list | length }} informational</span></div>
+{% for f in findings %}<details class="finding v-{{ f.verdict if f.status == 'counted' else 'info' }}"{% if loop.index <= 3 and f.status == 'counted' %} open{% endif %}><summary>{% if f.status == 'counted' %}{{ chiptag(f.verdict) }}{% else %}<span class="chip v-info">INFO</span>{% endif %} <span class="strong">{{ f.title }}</span>{% if f.tier == 'offered' %} <span class="muted">legacy clients only</span>{% endif %} <a class="rid mono" href="/explain?id={{ f.rule_id }}{{ qa }}">{{ f.rule_id }}</a></summary>
+<dl><dt>Found</dt><dd>{{ f.classification.reason }}</dd>
+{% if f.why %}<dt>Matters</dt><dd>{{ f.why }}</dd>{% endif %}
+{% for e in f.evidence %}<dt>Evidence</dt><dd><span class="mono">{{ e.kind }} {{ e.location }}</span>{% if e.excerpt %}<pre class="ev">{{ e.excerpt }}</pre>{% endif %}</dd>{% endfor %}
+{% if f.best_effort %}<dt>Limits</dt><dd>{{ f.best_effort }}</dd>{% endif %}
+{% if f.standards %}<dt>Standards</dt><dd>{% for s in f.standards %}<span class="tag" title="{{ s.text }}">{{ s.name }}{% if s.control %} {{ s.control }}{% endif %}{% if s.date %} {{ s.date }}{% endif %}</span>{% endfor %}</dd>{% endif %}
+</dl></details>{% endfor %}
+{% if not findings %}<p class="empty">No finding for this asset.</p>{% endif %}
+</section>
+
+{% if tls.probes %}<section class="card flow" id="evidence"><div class="cardhead"><h2>Handshake evidence</h2><span class="aside">{{ tls.probes | length }} probes, {{ tls.connections }} connections</span></div>
+{% for p in tls.probes %}<details class="probe"><summary><span class="mono strong">{{ p.id }}</span> {{ res(p.result) }} <span class="muted">{{ p.question }}</span>{% if p.duration_ms is defined %}<span class="ms">{{ p.duration_ms }} ms</span>{% endif %}</summary>
+<dl>{% if p.offer %}<dt>Offered</dt><dd class="mono">{% if p.offer.versions %}versions {{ p.offer.versions | join(', ') }}{% endif %}{% if p.offer.groups %}<br>groups {{ p.offer.groups | join(', ') }}{% endif %}{% if p.offer.key_shares is defined %}<br>key shares {{ p.offer.key_shares | join(', ') or 'none' }}{% endif %}</dd>{% endif %}
+{% if p.observation %}<dt>Observed</dt><dd class="mono">{% for k, v in p.observation.items() %}{{ k }}={{ v }}{{ ' ' }}{% endfor %}</dd>{% endif %}
+{% if p.certificate_verify %}<dt>Signature</dt><dd class="mono">{{ p.certificate_verify.scheme }}: {{ p.certificate_verify.how }}</dd>{% endif %}
+{% if p.finished_verified is defined %}<dt>Finished</dt><dd>{{ 'verified' if p.finished_verified else 'not verified' }}</dd>{% endif %}
+{% if p.derived_from %}<dt>Derived</dt><dd>from {{ p.derived_from }}, no extra connection</dd>{% endif %}
+{% if p.note %}<dt>Note</dt><dd>{{ p.note }}</dd>{% endif %}
+<dt>Cost</dt><dd>{{ p.connections or 0 }} connection(s){% if p.client_hello_bytes %}, ClientHello {{ p.client_hello_bytes }} bytes{% if p.split %} in two segments{% endif %}{% endif %}</dd></dl></details>{% endfor %}
+</section>{% endif %}
+
+{% if coverage %}<section class="card flow" id="coverage"><div class="cardhead"><h2>Coverage</h2></div><dl><dt>Sees</dt><dd>{{ coverage.sees }}</dd><dt>Cannot see</dt><dd>{{ coverage.cannot_see }}</dd></dl></section>{% endif %}
+{% endblock %}

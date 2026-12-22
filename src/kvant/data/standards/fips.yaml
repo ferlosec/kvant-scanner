@@ -1,0 +1,23 @@
+# FIPS 140-3 validated modules may only use approved security functions.
+meta:
+  updated: 2026-12-21
+
+standards:
+  fips-140-3: {name: FIPS 140-3, version: "FIPS 140-3 with SP 800-131A Rev. 2 transitions", jurisdiction: US/CA, source: [nist-fips-140-3, nist-sp800-131a-r2]}
+
+requirements:
+  - id: fips-not-approved-broken
+    standard: fips-140-3
+    text: Broken or disallowed algorithms cannot be used in an approved mode.
+    action: disallowed
+    date: 2023-12-31
+    verdicts: [weak]
+    source: [nist-fips-140-3, nist-sp800-131a-r2]
+  - id: fips-pq-approved
+    standard: fips-140-3
+    text: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) are approved post-quantum algorithms.
+    action: approved
+    date: 2024-08-13
+    components_any: 'ML-KEM|ML-DSA|SLH-DSA'
+    informational: true
+    source: [nist-fips-203, nist-fips-204, nist-fips-205]

@@ -1,0 +1,11 @@
+{% extends "base.html.j2" %}{% block title %}{{ rid }}{% endblock %}{% block heading %}Finding{% endblock %}{% block body %}
+<section class="card"><div class="cardhead"><h2 class="mono">{{ rid }}</h2></div>
+<p class="big">{{ e.title }}</p>
+<dl><dt>What it means</dt><dd>{{ e.means }}</dd><dt>Why it matters</dt><dd>{{ e.why }}</dd></dl>
+</section>
+<section class="card flow"><div class="cardhead"><h2>Standards requirements</h2><span class="aside">{{ touches | length }} apply to this finding</span></div>
+{% if touches %}<table class="tbl stackable"><thead><tr><th>Standard</th><th>Date</th><th>Requirement</th></tr></thead><tbody>
+{% for t in touches %}<tr><td><b>{{ t.standard }}</b>{% if t.control %}<span class="sub">{{ t.control }}</span>{% endif %}</td><td class="mono nw">{{ t.date or '-' }}</td><td>{{ t.text }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">No loaded requirement applies to this finding.</p>{% endif %}
+</section>
+{% endblock %}

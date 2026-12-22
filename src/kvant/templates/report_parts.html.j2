@@ -1,0 +1,46 @@
+{# Shared pieces of the web console and the HTML report. Every word comes from data/strings.yaml. #}
+{% macro mark(v) %}<span class="st st-{{ v.colour }}">{{ v.label }}</span>{% endmacro %}
+{% macro th(keys) %}<thead><tr>{% for k in keys %}<th class="{{ 'r' if k in ('score', 'left', 'services', 'time', 'entries', 'sources') }}">{{ t('columns.' ~ k) }}</th>{% endfor %}</tr></thead>{% endmacro %}
+
+{% macro services_table(rows, qa='', actions=false, link=true, tid='') %}
+<table class="tbl" {% if tid %}id="{{ tid }}"{% endif %}>{{ th(['verdict', 'score', 'service', 'negotiated', 'preferred', 'fallback', 'auth', 'addresses'] + (['actions'] if actions else [])) }}
+<tbody>{% for s in rows %}<tr {% if link %}data-href="/service?id={{ s.id | urlencode }}{{ qa }}"{% endif %}>
+<td>{{ mark(s.verdict) }}</td><td class="r mono">{{ s.score | num }}</td>
+<td class="mono strong">{% if link %}<a href="/service?id={{ s.id | urlencode }}{{ qa }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</td>
+<td class="mono">{{ s.negotiated }}</td><td class="mono">{{ s.preferred }}</td><td>{{ s.fallback }}</td>
+<td>{{ mark(s.auth) }}</td><td class="mono">{{ s.addresses }}</td>
+{% if actions %}<td class="acts"><a href="/findings?service={{ s.id | urlencode }}{{ qa }}">{{ t('console.explain') }}</a>{% if caller.can_scan %}{% endif %}</td>{% endif %}
+</tr>{% endfor %}</tbody></table>
+{% endmacro %}
+
+{% macro evidence(groups, probes=true) %}
+<table class="tbl kv">{% for g in groups %}
+<tr class="grp"><th>{{ g.title }}</th><td>{% if g.verdict %}{{ mark(g.verdict) }}{% endif %}{% for c in g.cells or [] %}<span class="cell"><span class="mono">{{ c.address }}</span> {{ mark(c.verdict) }}</span>{% endfor %}</td>{% if probes %}<td></td>{% endif %}</tr>
+{% for r in g.rows %}<tr><th class="sub">{{ r.label }}</th><td class="mono">{{ r.value }}</td>{% if probes %}<td class="mono faint r">{{ r.probe }}</td>{% endif %}</tr>{% endfor %}
+{% endfor %}</table>
+{% endmacro %}
+
+{% macro clients(cl, compact=false, limit=0) %}
+{% if cl.rows %}<table class="tbl {{ 'matrix' if compact }}"><thead><tr><th>{{ t('columns.service') }}</th>{% for c in cl.columns %}<th>{{ c.name }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in (cl.rows[:limit] if limit else cl.rows) %}<tr><td class="mono strong {{ 'nw' if not compact }}">{{ r.name | wbr }}</td>{% for c in r.cells %}<td class="mono">{% if compact %}<span class="dot bg-{{ c.colour }}" title="{{ c.value }}"></span><span class="sr">{{ c.value }}</span>{% else %}<span class="tx tx-{{ c.colour }}">{{ c.value }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+{% else %}<p class="muted">{{ t('clients.none') }}</p>{% endif %}
+{% endmacro %}
+
+{% macro subscores(rd, cols=1) %}
+<div class="subs c{{ cols }}">{% for s in rd.subscores %}<div class="sub"><div class="subtop"><span>{{ s.name }}</span><span class="mono">{{ s.score | num }}</span></div>
+<svg class="meter" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="track-fill" width="100" height="4"/><rect class="arc-fill" width="{{ s.pct }}" height="4"/></svg>
+<p class="fact">{{ s.fact }}</p></div>{% endfor %}</div>
+{% endmacro %}
+
+{% macro deadlines(rows, compact=false) %}
+{% if rows %}<table class="tbl">{{ th(['standard', 'date', 'left'] + ([] if compact else ['services'])) }}
+<tbody>{% for d in rows %}<tr><td>{{ d.name }}</td><td class="mono nw">{{ d.date }}</td><td class="r mono nw">{{ d.when }}</td>{% if not compact %}<td class="r mono">{{ d.services }}</td>{% endif %}</tr>{% endfor %}</tbody></table>
+{% else %}<p class="muted">{{ t('deadlines.none') }}</p>{% endif %}
+{% endmacro %}
+
+{% macro findings(rows, qa='', link=true) %}
+{% if rows %}<div class="flist">{% for x in rows %}<div class="frow"><div class="fsev">{{ mark(x.severity) }}</div>
+<div><p class="fhead"><span class="mono strong">{% if link %}<a href="/explain?id={{ x.id }}{{ qa }}">{{ x.id }}</a>{% else %}{{ x.id }}{% endif %}</span> {{ x.title }}</p>
+<p class="fnote">{{ x.seen }}. {{ x.why }}</p></div></div>{% endfor %}</div>
+{% else %}<p class="muted">{{ t('findings.none') }}</p>{% endif %}
+{% endmacro %}

@@ -1,0 +1,48 @@
+# Context grading for code and config findings.
+#
+# environment: path patterns (fnmatch on the path relative to the scan root,
+#              forward slashes) that mark test, example and vendored code.
+# use:         words near a hash call that indicate security or non-security
+#              use. Only hash and checksum algorithms are graded by use; key
+#              generation, encryption and signatures are always security use.
+# window:      lines before and after the match that are read for these words.
+meta:
+  updated: 2026-12-21
+
+environment:
+  test:
+    patterns: ["test/*", "tests/*", "*/test/*", "*/tests/*", "*/__tests__/*", "*_test.go", "*_test.py", "test_*.py", "*.test.js", "*.test.ts", "*.spec.js", "*.spec.ts", "*/src/test/*", "*Test.java", "*Tests.java", "*Test.kt", "*_spec.rb", "spec/*", "*/spec/*", "*Tests.cs", "*.Tests/*", "*/testdata/*", "testdata/*", "*/fixtures/*", "fixtures/*", "conftest.py"]
+    source: kvant-method
+  example:
+    patterns: ["example/*", "examples/*", "*/example/*", "*/examples/*", "sample/*", "samples/*", "*/samples/*", "demo/*", "*/demo/*", "docs/*", "*/docs/*", "*.md", "*.rst", "*.ipynb"]
+    source: kvant-method
+  vendored:
+    patterns: ["vendor/*", "*/vendor/*", "node_modules/*", "*/node_modules/*", "third_party/*", "*/third_party/*", "thirdparty/*", "external/*", ".venv/*", "venv/*", "*/site-packages/*", "*/dist-packages/*", "bower_components/*", "Pods/*", "*/target/*", "*/build/*", "*.min.js"]
+    source: kvant-method
+
+use:
+  non_security:
+    words: [cache, caching, cachekey, cache_key, etag, checksum, crc, dedup, dedupe, deduplicate, shard, sharding, partition, bucket, content_hash, contenthash, filehash, file_hash, fingerprint_file, filename, cachebust, cache_bust, hashring, consistent_hash, idempotency, telemetry, uuid3, uuid5, gravatar, avatar, colour, color, sample, sampling, ab_test, experiment, cdn, asset, assets, static]
+    flags: ["usedforsecurity=False", "usedforsecurity = False"]
+    source: [kvant-method, python-hashlib]
+  security:
+    words: [password, passwd, pwd, secret, token, signature, sign, signing, verify, verification, hmac, auth, authenticate, session, csrf, nonce, credential, credentials, apikey, api_key, private, privkey, encrypt, decrypt, cipher, certificate, cert, otp, totp, salt, kdf, derive, integrity, tamper, jwt]
+    source: kvant-method
+  window: {lines: 2, source: kvant-method}
+
+# Algorithms whose findings are graded by use. Everything else is security use.
+graded_algorithms:
+  hashes: {list: [MD5, MD4, SHA1, SHA-1, RIPEMD160, CRC32], source: kvant-method}
+
+# String literals of 32+ characters are masked in evidence in case they are
+# secrets. Literals matching one of these public identifier patterns are kept.
+evidence_unmasked:
+  - {match: '^ELBSecurityPolicy[\w.-]*$', source: aws-elb-policies}
+  - {match: '^(?:[A-Z0-9]+[-_+@!:])+[A-Z0-9]+$', help: "OpenSSL-style cipher and group strings", source: openssl-ciphers}
+  - {match: '^TLS_[A-Z0-9_]+$', source: iana-tls-ciphers-csv}
+  - {match: '^[\w.-]+(?:,[\w.@-]+)+$', help: "comma-separated algorithm lists", source: openssh-sshd-config}
+
+# The model that writes the scan summary and suggests files, when one is named with --ai-model.
+# endpoint: used when --ai-endpoint is not given; a local Ollama serves this address.
+model:
+  endpoint: {value: "http://127.0.0.1:11434/v1", source: kvant-method}

@@ -1,0 +1,208 @@
+# Validation lab: servers with known cryptography. `kvant lab compose` writes
+# a docker compose file from this; `kvant lab verify` scans the running lab and
+# checks every expectation. Run before every release (CI workflow lab.yml).
+#
+# A service may set:
+#   bind:    loopback address to publish on (default 127.0.0.1)
+#   target:  what to scan instead of 127.0.0.1:PORT (a URL scheme, or a name)
+#   resolve: addresses for a name in `target`, passed as --resolve
+#   mount:   files from lab/ made readable in the container
+#   profile: the release profile this service stands for
+#   class:   the key exchange class a correct scanner reports (see `classes`)
+# The SSH servers run with PerSourcePenalties off and a high MaxStartups: every scan comes from one
+# source without logging in, and the server's own throttling of that would otherwise decide what
+# repeated or parallel scans see, for any scanner.
+# Expectations: {title, verdict} a finding; {asset} the asset verdict;
+# {status} the key exchange status; {supported: GROUP, result} one group;
+# {backends: [pq, answered]} addresses that negotiate post-quantum.
+meta:
+  updated: 2026-12-21
+
+images:
+  base:
+    ref: "alpine:3.25.1"
+    packages: {openssl: "3.5.10-r0", openssh-server: "10.6_p2-r0", python3: "3.14.11-r0"}
+    source: [docker-hub-alpine, alpine-packages]
+
+services:
+  tls-hybrid:
+    profile: hybrid-preferred
+    class: pq-with-fallback
+    port: 24431
+    internal: 4433
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey rsa:2048 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-hybrid"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -www -quiet"
+    expect:
+      - {title: '^Key exchange .*negotiated', verdict: hybrid}
+      - {asset: hybrid}
+      - {status: pq-with-fallback}
+    note: OpenSSL 3.5 default groups put X25519MLKEM768 first.
+    source: [openssl-35-news, rfc10024]
+  tls-mlkem:
+    profile: pure-ml-kem
+    class: pq-supported
+    port: 24432
+    internal: 4433
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey rsa:2048 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-mlkem"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -groups MLKEM768 -www -quiet"
+    expect:
+      - {title: '^Key exchange MLKEM768', verdict: safe}
+    note: Pure ML-KEM-768 key exchange; a typical browser-class client is refused.
+    source: [openssl-35-news, nist-fips-203]
+  tls-classical:
+    profile: classical-only
+    class: classical-only
+    port: 24433
+    internal: 4433
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-classical"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -groups x25519:secp256r1 -www -quiet"
+    expect:
+      - {title: '^Key exchange .*negotiated', verdict: vulnerable}
+      - {title: '^Certificate key ECDSA P-256', verdict: vulnerable}
+      - {asset: vulnerable}
+      - {status: classical-only}
+    source: openssl-ciphers
+  tls-weak:
+    profile: legacy-tls
+    class: classical-only
+    port: 24434
+    internal: 4433
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey rsa:1024 -sha1 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-weak"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -tls1 -cipher AES128-SHA:@SECLEVEL=0 -www -quiet"
+    expect:
+      - {title: '^Protocol TLSv1.0 accepted', verdict: weak}
+      - {title: '^Certificate key RSA-1024', verdict: weak}
+      - {title: '^RSA key transport', verdict: vulnerable}
+      - {asset: weak}
+    source: [rfc8996, nist-sp800-131a-r2]
+  ssh-pq:
+    profile: ssh-pq
+    class: pq-with-fallback
+    port: 24435
+    internal: 22
+    target: "ssh://127.0.0.1:24435"
+    setup: "apk add --no-cache {pkg:openssh-server} >/dev/null && ssh-keygen -A >/dev/null"
+    run: "/usr/sbin/sshd -D -e -o PerSourcePenalties=no -o MaxStartups=1000"
+    expect:
+      - {title: '^SSH key exchange mlkem768x25519-sha256', verdict: hybrid}
+    note: OpenSSH 10.0 and later default to mlkem768x25519-sha256.
+    source: [openssh-release-notes, rfc10042]
+  ssh-classical:
+    profile: ssh-classical
+    class: classical-only
+    port: 24436
+    internal: 22
+    target: "ssh://127.0.0.1:24436"
+    setup: "apk add --no-cache {pkg:openssh-server} >/dev/null && ssh-keygen -A >/dev/null"
+    run: "/usr/sbin/sshd -D -e -o KexAlgorithms=curve25519-sha256 -o PerSourcePenalties=no -o MaxStartups=1000"
+    expect:
+      - {title: '^SSH key exchange curve25519-sha256', verdict: vulnerable}
+    source: openssh-sshd-config
+  tls-not-preferred:
+    profile: hybrid-available-not-preferred
+    class: pq-not-preferred
+    port: 24437
+    internal: 4433
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey rsa:2048 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-not-preferred"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -groups x25519:X25519MLKEM768 -serverpref -www -quiet"
+    expect:
+      - {title: '^Key exchange .*negotiated', verdict: vulnerable}
+      - {status: pq-available-not-negotiated}
+      - {supported: X25519MLKEM768, result: accepted}
+      - {asset: vulnerable}
+    note: The server lists the classical group first and keeps its own order, so a client that offers both gets X25519.
+    source: [openssl-35-news, rfc10024]
+  tls-hrr:
+    profile: pq-requires-hello-retry-request
+    class: pq-not-preferred
+    port: 24438
+    internal: 4433
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey rsa:2048 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-hrr"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -groups SecP384r1MLKEM1024:x25519 -www -quiet"
+    expect:
+      - {status: pq-available-not-negotiated}
+      - {supported: SecP384r1MLKEM1024, result: accepted}
+      - {supported: X25519MLKEM768, result: rejected}
+      - {asset: vulnerable}
+    note: The only post-quantum group is one a browser-class client lists without a key share. It is reached through a HelloRetryRequest and nowhere else.
+    source: [openssl-35-news, rfc8446]
+  tls-pq-only:
+    profile: hybrid-enforced
+    class: pq-required
+    port: 24442
+    internal: 4433
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey rsa:2048 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-pq-only"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -groups X25519MLKEM768 -tls1_3 -www -quiet"
+    expect:
+      - {status: pq-enforced}
+      - {title: '^Key exchange .*negotiated', verdict: hybrid}
+      - {asset: hybrid}
+    note: TLS 1.3 only and the hybrid group only. A client offering classical groups, TLS 1.2 or older is refused.
+    source: [openssl-35-news, rfc10024]
+  tls-private-ca:
+    profile: private-ca
+    class: pq-with-fallback
+    port: 24439
+    internal: 4433
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-384 -nodes -keyout /ca.key -out /ca.pem -days 365 -subj '/O=KVANT Lab/CN=KVANT Lab Root' && openssl req -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout /k.pem -out /l.csr -subj /CN=lab-private.kvant.test && printf 'subjectAltName=DNS:lab-private.kvant.test,IP:127.0.0.1\nbasicConstraints=CA:FALSE\n' > /ext.cnf && openssl x509 -req -in /l.csr -CA /ca.pem -CAkey /ca.key -CAcreateserial -out /c.pem -days 365 -extfile /ext.cnf"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -cert_chain /ca.pem -www -quiet"
+    expect:
+      - {title: '^Private PKI', verdict: hybrid}
+      - {title: '^Certificate key ECDSA P-256', verdict: vulnerable}
+      - {title: '^Certificate key \(root\) ECDSA P-384', verdict: vulnerable}
+      - {asset: hybrid}
+    note: A two-certificate chain from a CA no public trust store holds. The chain is audited although it does not validate.
+    source: [openssl-35-news, rfc5280]
+  tls-mixed-a:
+    profile: mixed-backends
+    class: mixed
+    port: 24440
+    internal: 4433
+    target: "lab-mixed.kvant.test:24440"
+    resolve: ["127.0.0.1", "127.0.0.2"]
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey rsa:2048 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-mixed.kvant.test"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -www -quiet"
+    expect:
+      - {backends: [1, 2]}
+      - {title: '^Backends', verdict: vulnerable}
+      - {asset: vulnerable}
+    note: One name, two addresses. This one negotiates the hybrid group.
+    source: [openssl-35-news, kvant-method]
+  tls-mixed-b:
+    port: 24440
+    bind: "127.0.0.2"
+    internal: 4433
+    part_of: tls-mixed-a
+    setup: "apk add --no-cache {pkg:openssl} >/dev/null && openssl req -x509 -newkey rsa:2048 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-mixed.kvant.test"
+    run: "openssl s_server -accept 4433 -cert /c.pem -key /k.pem -groups x25519:secp256r1 -www -quiet"
+    expect: []
+    note: The second address of lab-mixed.kvant.test. Classical groups only.
+    source: openssl-ciphers
+  smtp-starttls:
+    profile: starttls-mail
+    class: pq-with-fallback
+    port: 24441
+    internal: 2525
+    target: "smtp://127.0.0.1:24441"
+    mount: [starttls.py]
+    setup: "apk add --no-cache {pkg:openssl} {pkg:python3} >/dev/null && openssl req -x509 -newkey rsa:2048 -nodes -keyout /k.pem -out /c.pem -days 365 -subj /CN=lab-mail"
+    run: "python3 /lab/starttls.py 2525 /c.pem /k.pem 0.0.0.0"
+    expect:
+      - {title: '^Key exchange .*negotiated', verdict: hybrid}
+      - {status: pq-with-fallback}
+      - {asset: hybrid}
+    note: SMTP that offers STARTTLS (lab/starttls.py), TLS from the image's OpenSSL with its default groups.
+    source: [rfc3207, openssl-35-news]
+
+# Key exchange classes a lab profile is built to show (`class` on a service),
+# with the status names that mean each.
+classes:
+  pq-required: {kvant: [pq-enforced], help: "Post-quantum negotiated and classical-only clients refused.", source: kvant-method}
+  pq-with-fallback: {kvant: [pq-with-fallback, pq-available], help: "Post-quantum negotiated by current clients, classical still accepted.", source: kvant-method}
+  pq-negotiated: {kvant: [pq-negotiated], help: "Post-quantum negotiated, fallback not decided.", source: kvant-method}
+  pq-not-preferred: {kvant: [pq-available-not-negotiated], help: "Post-quantum accepted when asked for, but a client offering both gets classical.", source: kvant-method}
+  pq-supported: {kvant: [pq-supported], help: "Post-quantum accepted on its own; a browser-class client gets no connection.", source: kvant-method}
+  classical-only: {kvant: [classical-only], help: "Classical negotiated and every tested post-quantum option refused.", source: kvant-method}
+  classical-negotiated: {kvant: [classical-negotiated], help: "Classical negotiated, post-quantum support not decided.", source: kvant-method}
+  inconclusive: {kvant: [inconclusive], help: "Not decided.", source: kvant-method}
+  mixed: {kvant: [], help: "Addresses behind one name give different answers. Correct when both are reported.", source: kvant-method}

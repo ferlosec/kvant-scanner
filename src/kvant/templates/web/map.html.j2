@@ -1,0 +1,17 @@
+{% extends "base.html.j2" %}{% block title %}Exposure map{% endblock %}{% block body %}
+<div class="kpis flow">
+<div class="kpi"><p class="k">Assets with a certificate</p><p class="v">{{ graph["assets"] | length }}</p><p class="s">drawn on the map</p></div>
+<div class="kpi"><p class="k">Issuing CAs</p><p class="v">{{ graph["cas"] | length }}</p><p class="s">{% if graph["cas"] %}largest issues for {{ graph["cas"][0].assets | length }}{% else %}none seen{% endif %}</p></div>
+<div class="kpi {{ 'alert' if graph["keys"] }}"><p class="k">Shared keys</p><p class="v">{{ graph["keys"] | length }}</p><p class="s">one key behind several assets</p></div>
+</div>
+<section class="card flow"><div class="cardhead"><h2>Exposure map</h2><span class="aside">hover an asset to trace its links</span></div>
+<p class="muted">Assets joined by what they share. One issuing CA or one certificate key behind several assets means one change, or one compromise, reaches all of them.</p>
+{% if svg %}<div class="chart scroll">{{ svg | safe }}</div>{% else %}<p class="empty">No asset in this scan presented a certificate.</p>{% endif %}
+</section>
+{% if graph["keys"] %}<section class="card flow"><div class="cardhead"><h2>Shared keys</h2><span class="aside">{{ graph["keys"] | length }}</span></div>
+<div class="wrap"><table class="tbl stackable"><thead><tr><th>Key</th><th>Public key SHA-256</th><th>Assets</th></tr></thead><tbody>
+{% for k in graph["keys"] %}<tr><td class="mono strong">{{ k.label }}</td><td class="mono">{{ k.id }}</td><td>{% for i in k.assets %}<a class="tag" href="/asset?id={{ i | urlencode }}{{ qa }}">{{ i.split('://')[-1] }}</a>{% endfor %}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% if graph["cas"] %}<section class="card flow"><div class="cardhead"><h2>Issuing CAs</h2><span class="aside">{{ graph["cas"] | length }}</span></div>
+<div class="wrap"><table class="tbl stackable"><thead><tr><th>Issuer</th><th class="n">Count</th><th>Assets</th></tr></thead><tbody>
+{% for c in graph["cas"] %}<tr><td class="mono strong">{{ c.id }}</td><td class="n">{{ c.assets | length }}</td><td>{% for i in c.assets %}<a class="tag" href="/asset?id={{ i | urlencode }}{{ qa }}">{{ i.split('://')[-1] }}</a>{% endfor %}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% endblock %}

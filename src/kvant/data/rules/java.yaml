@@ -1,0 +1,24 @@
+# Java and Kotlin (JCA/JCE, Bouncy Castle).
+meta:
+  updated: 2026-12-21
+
+rules:
+  - {id: java-md, match: 'MessageDigest\.getInstance\(\s*"(?P<alg>[\w-]+)"', alg: "{alg}", role: hash, dimension: symmetric_hash, source: java-jca}
+  - {id: java-md-var, match: 'MessageDigest\.getInstance\(\s*(?P<alg>[A-Za-z_][\w.]*)\s*[,)]', alg: "{alg}", resolve: [alg], role: hash, dimension: symmetric_hash, source: java-jca}
+  - {id: java-cipher-aes-default, match: 'Cipher\.getInstance\(\s*"AES"\s*[,)]', alg: AES-ECB, role: cipher, dimension: symmetric_hash, note: 'The JCA default for "AES" is AES/ECB/PKCS5Padding.', source: java-security-names}
+  - {id: java-cipher, match: 'Cipher\.getInstance\(\s*"(?P<alg>[\w/-]+)"', alg: "{alg}", role: cipher, dimension: symmetric_hash, source: java-jca}
+  - {id: java-cipher-var, match: 'Cipher\.getInstance\(\s*(?P<alg>[A-Za-z_][\w.]*)\s*[,)]', alg: "{alg}", resolve: [alg], role: cipher, dimension: symmetric_hash, source: java-jca}
+  - {id: java-kpg, match: 'KeyPairGenerator\.getInstance\(\s*"(?P<alg>[\w-]+)"', alg: "{alg}", role: signature, dimension: authentication, source: java-jca}
+  - {id: java-kpg-init, match: '\.initialize\(\s*(?P<bits>[\w.]+)\s*[,)]', alg: "RSA-{bits}", resolve: [bits], role: signature, dimension: authentication, requires_in_file: 'KeyPairGenerator\.getInstance\(\s*"RSA"', source: java-jca}
+  - {id: java-ecgen, match: 'ECGenParameterSpec\(\s*"(?P<curve>[\w-]+)"', alg: "ECDSA {curve}", role: signature, dimension: authentication, source: java-jca}
+  - {id: java-sig, match: 'Signature\.getInstance\(\s*"(?P<alg>[\w-]+)"', alg: "{alg}", role: signature, dimension: authentication, source: java-jca}
+  - {id: java-ka, match: 'KeyAgreement\.getInstance\(\s*"(?P<alg>[\w-]+)"', alg: "{alg}", role: kex, dimension: key_exchange, source: java-jca}
+  - {id: java-kem, match: 'KEM\.getInstance\(\s*"(?P<alg>[\w-]+)"', alg: "{alg}", role: kex, dimension: key_exchange, source: jep-496}
+  - {id: java-mac, match: 'Mac\.getInstance\(\s*"(?P<alg>[\w-]+)"', alg: "{alg}", role: mac, dimension: symmetric_hash, source: java-jca}
+  - {id: java-keygen, match: 'KeyGenerator\.getInstance\(\s*"(?P<alg>[\w-]+)"', alg: "{alg}", role: cipher, dimension: symmetric_hash, source: java-jca}
+  - {id: java-sslcontext, match: 'SSLContext\.getInstance\(\s*"(?P<alg>[\w.]+)"', alg: "{alg}", role: protocol, dimension: protocol_hygiene, source: java-jca}
+  - {id: java-protocols, match: 'setEnabledProtocols\(.*?"(?P<alg>(?:SSLv3|TLSv1(?:\.1)?))"', alg: "{alg}", role: protocol, dimension: protocol_hygiene, source: java-jca}
+  - {id: java-namedgroups, match: 'setNamedGroups\(.*?"(?P<alg>[\w]+)"', alg: "{alg}", role: kex, dimension: key_exchange, source: jep-527}
+  - {id: java-digestutils, match: 'DigestUtils\.(?P<alg>md5|sha1|md2)(?:Hex)?\(', alg: "{alg}", role: hash, dimension: symmetric_hash, source: java-jca}
+  - {id: java-guava-hash, match: 'Hashing\.(?P<alg>md5|sha1)\(\)', alg: "{alg}", role: hash, dimension: symmetric_hash, source: java-jca}
+  - {id: java-bc-pqc, match: '(?P<alg>MLKEM|MLDSA|SLHDSA|Kyber|Dilithium)(?:Parameters)?\.(?P<p>\w+)', alg: "{alg} {p}", role: kex, dimension: key_exchange, source: bouncycastle-releases}

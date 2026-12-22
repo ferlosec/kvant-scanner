@@ -1,0 +1,6 @@
+{% extends "base.html.j2" %}{% block title %}Sign in{% endblock %}{% block body %}
+<section class="card narrow"><div class="cardhead"><h2>Access token</h2></div>
+<form method="post" class="form"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="password" name="token" aria-label="Access token" autofocus autocomplete="off"> <button type="submit" class="primary">Open the console</button></form>
+{% if error %}<p class="note">{{ error }}</p>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+# Discovery settings: certificate transparency search and DNS record types.
+meta:
+  updated: 2026-12-21
+
+ct_logs:
+  crtsh:
+    url: "https://crt.sh/?q=%25.{domain}&output=json"
+    max_bytes: 20000000
+    timeout: 60
+    source: [crtsh, rfc6962]
+
+dns:
+  records:
+    types: [A, AAAA, CNAME, MX, TXT, HTTPS, SVCB, CAA]
+    source: rfc9460
+  srv:
+    names: [_submission._tcp, _submissions._tcp, _imap._tcp, _imaps._tcp, _pop3s._tcp, _xmpp-client._tcp, _xmpp-server._tcp, _sip._tls, _sips._tcp, _ldap._tcp, _ldaps._tcp, _autodiscover._tcp]
+    source: iana-ports
+
+network:
+  max_cidr_hosts: {value: 4096, help: "Largest CIDR KVANT expands; split bigger ranges.", source: kvant-method}
+  ssh_banner_wait: {value: [0.15, 2.0, 6], help: "Unknown ports: wait for an SSH banner at least min and at most max seconds, else factor times the TCP connect time.", source: kvant-method}
+  port_check_timeout: {value: 3, help: "Seconds to wait for a TCP connect before a port counts as closed.", source: kvant-method}
+  max_ct_names: {value: 500, help: "Most names taken from certificate transparency per domain.", source: kvant-method}
+
+# Limits a scan keeps unless a scope file or the command line says otherwise. The rate limit is
+# per host, so one server never sees more than this however many of its ports are scanned; the
+# global figures only bound the scanner's own load.
+limits:
+  per_host_rate: {value: 50, help: "New connections per second to one address. The first second may use the same number at once.", source: kvant-method}
+  global_rate: {value: 1000, help: "New connections per second across every address.", source: kvant-method}
+  concurrency: {value: 128, help: "Connections open at once across every address.", source: kvant-method}
+  per_target_concurrency: {value: 4, help: "Connections open at once to one address and port.", source: kvant-method}
+  timeout: {value: 8.0, help: "Seconds to wait for one probe.", source: kvant-method}
+  retries: {value: 1, help: "Further tries for a probe that got no answer.", source: kvant-method}
+
+git:
+  clone_depth: {value: 1, source: kvant-method}
+  clone_timeout: {value: 300, source: kvant-method}
+
+identity:
+  paths: {value: [/.well-known/openid-configuration], help: "Fetched once on each HTTPS endpoint on port 443.", source: oidc-discovery}
+  max_bytes: {value: 1048576, help: "Largest identity document KVANT reads.", source: kvant-method}

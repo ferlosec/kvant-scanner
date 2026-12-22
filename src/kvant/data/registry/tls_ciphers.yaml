@@ -1,0 +1,1800 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+ciphers:
+- code: 0
+  name: TLS_NULL_WITH_NULL_NULL
+  status: not-recommended
+  ref: '[RFC 5246]'
+  source: iana-tls-ciphers-csv
+- code: 1
+  name: TLS_RSA_WITH_NULL_MD5
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 2
+  name: TLS_RSA_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 3
+  name: TLS_RSA_EXPORT_WITH_RC4_40_MD5
+  status: discouraged
+  ref: '[RFC 4346]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 4
+  name: TLS_RSA_WITH_RC4_128_MD5
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 5
+  name: TLS_RSA_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 6
+  name: TLS_RSA_EXPORT_WITH_RC2_CBC_40_MD5
+  status: discouraged
+  ref: '[RFC 4346]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 7
+  name: TLS_RSA_WITH_IDEA_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8996]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 8
+  name: TLS_RSA_EXPORT_WITH_DES40_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4346]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 9
+  name: TLS_RSA_WITH_DES_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8996]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 10
+  name: TLS_RSA_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 11
+  name: TLS_DH_DSS_EXPORT_WITH_DES40_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4346]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 12
+  name: TLS_DH_DSS_WITH_DES_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8996]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 13
+  name: TLS_DH_DSS_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 14
+  name: TLS_DH_RSA_EXPORT_WITH_DES40_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4346]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 15
+  name: TLS_DH_RSA_WITH_DES_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8996]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 16
+  name: TLS_DH_RSA_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 17
+  name: TLS_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4346]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 18
+  name: TLS_DHE_DSS_WITH_DES_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8996]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 19
+  name: TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 20
+  name: TLS_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4346]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 21
+  name: TLS_DHE_RSA_WITH_DES_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8996]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 22
+  name: TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 23
+  name: TLS_DH_anon_EXPORT_WITH_RC4_40_MD5
+  status: discouraged
+  ref: '[RFC 4346]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 24
+  name: TLS_DH_anon_WITH_RC4_128_MD5
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 25
+  name: TLS_DH_anon_EXPORT_WITH_DES40_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4346]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 26
+  name: TLS_DH_anon_WITH_DES_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8996]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 27
+  name: TLS_DH_anon_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 30
+  name: TLS_KRB5_WITH_DES_CBC_SHA
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 31
+  name: TLS_KRB5_WITH_3DES_EDE_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 2712]'
+  source: iana-tls-ciphers-csv
+- code: 32
+  name: TLS_KRB5_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 6347]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 33
+  name: TLS_KRB5_WITH_IDEA_CBC_SHA
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 34
+  name: TLS_KRB5_WITH_DES_CBC_MD5
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 35
+  name: TLS_KRB5_WITH_3DES_EDE_CBC_MD5
+  status: not-recommended
+  ref: '[RFC 2712]'
+  source: iana-tls-ciphers-csv
+- code: 36
+  name: TLS_KRB5_WITH_RC4_128_MD5
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 6347]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 37
+  name: TLS_KRB5_WITH_IDEA_CBC_MD5
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 38
+  name: TLS_KRB5_EXPORT_WITH_DES_CBC_40_SHA
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 39
+  name: TLS_KRB5_EXPORT_WITH_RC2_CBC_40_SHA
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 40
+  name: TLS_KRB5_EXPORT_WITH_RC4_40_SHA
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 6347]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 41
+  name: TLS_KRB5_EXPORT_WITH_DES_CBC_40_MD5
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 42
+  name: TLS_KRB5_EXPORT_WITH_RC2_CBC_40_MD5
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 43
+  name: TLS_KRB5_EXPORT_WITH_RC4_40_MD5
+  status: discouraged
+  ref: '[RFC 2712]; [RFC 6347]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 44
+  name: TLS_PSK_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 4785]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 45
+  name: TLS_DHE_PSK_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 4785]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 46
+  name: TLS_RSA_PSK_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 4785]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 47
+  name: TLS_RSA_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 48
+  name: TLS_DH_DSS_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49
+  name: TLS_DH_RSA_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 50
+  name: TLS_DHE_DSS_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 51
+  name: TLS_DHE_RSA_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 52
+  name: TLS_DH_anon_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 53
+  name: TLS_RSA_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 54
+  name: TLS_DH_DSS_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 55
+  name: TLS_DH_RSA_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 56
+  name: TLS_DHE_DSS_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 57
+  name: TLS_DHE_RSA_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 58
+  name: TLS_DH_anon_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 59
+  name: TLS_RSA_WITH_NULL_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 60
+  name: TLS_RSA_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 61
+  name: TLS_RSA_WITH_AES_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 62
+  name: TLS_DH_DSS_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 63
+  name: TLS_DH_RSA_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 64
+  name: TLS_DHE_DSS_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 65
+  name: TLS_RSA_WITH_CAMELLIA_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 66
+  name: TLS_DH_DSS_WITH_CAMELLIA_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 67
+  name: TLS_DH_RSA_WITH_CAMELLIA_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 68
+  name: TLS_DHE_DSS_WITH_CAMELLIA_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 69
+  name: TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 70
+  name: TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 103
+  name: TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 104
+  name: TLS_DH_DSS_WITH_AES_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 105
+  name: TLS_DH_RSA_WITH_AES_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 106
+  name: TLS_DHE_DSS_WITH_AES_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 107
+  name: TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 108
+  name: TLS_DH_anon_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 109
+  name: TLS_DH_anon_WITH_AES_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5246]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 110
+  name: TLS_ASCONAEAD128_ASCONHASH256
+  status: not-recommended
+  ref: '[https://doi.org/10.6028/NIST.SP.800-232]'
+  source: iana-tls-ciphers-csv
+  comment: Combining Ascon-AEAD128 with Ascon-Hash256
+- code: 111
+  name: TLS_ASCONAEAD128_SHA256
+  status: not-recommended
+  ref: '[https://doi.org/10.6028/NIST.SP.800-232]; [RFC 9846]'
+  source: iana-tls-ciphers-csv
+  comment: Combining Ascon-AEAD128 with SHA256
+- code: 112
+  name: TLS_AES_128_GCM_ASCONHASH256
+  status: not-recommended
+  ref: '[https://doi.org/10.6028/NIST.SP.800-232]; [RFC 9846]'
+  source: iana-tls-ciphers-csv
+  comment: Combining AES128 in GCM mode with Ascon-Hash256
+- code: 113
+  name: TLS_AES_128_CCM_ASCONHASH256
+  status: not-recommended
+  ref: '[https://doi.org/10.6028/NIST.SP.800-232]; [RFC 9846]'
+  source: iana-tls-ciphers-csv
+  comment: Combining AES128 in CCM mode with Ascon-Hash256
+- code: 114
+  name: TLS_BELT_CHE256_BELT_HASH
+  status: not-recommended
+  ref: '[draft-kalosha-stb-tls13-01]'
+  source: iana-tls-ciphers-csv
+  comment: For TLS 1.3 or later
+- code: 115
+  name: TLS_BASH_PRG_AE2561_BASH256
+  status: not-recommended
+  ref: '[draft-kalosha-stb-tls13-01]'
+  source: iana-tls-ciphers-csv
+  comment: For TLS 1.3 or later
+- code: 132
+  name: TLS_RSA_WITH_CAMELLIA_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 133
+  name: TLS_DH_DSS_WITH_CAMELLIA_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 134
+  name: TLS_DH_RSA_WITH_CAMELLIA_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 135
+  name: TLS_DHE_DSS_WITH_CAMELLIA_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 136
+  name: TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 137
+  name: TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 138
+  name: TLS_PSK_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 4279]; [RFC 6347]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 139
+  name: TLS_PSK_WITH_3DES_EDE_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 4279]'
+  source: iana-tls-ciphers-csv
+- code: 140
+  name: TLS_PSK_WITH_AES_128_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 4279]'
+  source: iana-tls-ciphers-csv
+- code: 141
+  name: TLS_PSK_WITH_AES_256_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 4279]'
+  source: iana-tls-ciphers-csv
+- code: 142
+  name: TLS_DHE_PSK_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 4279]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 143
+  name: TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4279]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 144
+  name: TLS_DHE_PSK_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4279]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 145
+  name: TLS_DHE_PSK_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4279]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 146
+  name: TLS_RSA_PSK_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 4279]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 147
+  name: TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4279]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 148
+  name: TLS_RSA_PSK_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4279]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 149
+  name: TLS_RSA_PSK_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4279]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 150
+  name: TLS_RSA_WITH_SEED_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4162]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 151
+  name: TLS_DH_DSS_WITH_SEED_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4162]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 152
+  name: TLS_DH_RSA_WITH_SEED_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4162]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 153
+  name: TLS_DHE_DSS_WITH_SEED_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4162]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 154
+  name: TLS_DHE_RSA_WITH_SEED_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4162]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 155
+  name: TLS_DH_anon_WITH_SEED_CBC_SHA
+  status: discouraged
+  ref: '[RFC 4162]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 156
+  name: TLS_RSA_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 157
+  name: TLS_RSA_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 158
+  name: TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 159
+  name: TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 160
+  name: TLS_DH_RSA_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 161
+  name: TLS_DH_RSA_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 162
+  name: TLS_DHE_DSS_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 163
+  name: TLS_DHE_DSS_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 164
+  name: TLS_DH_DSS_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 165
+  name: TLS_DH_DSS_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 166
+  name: TLS_DH_anon_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 167
+  name: TLS_DH_anon_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5288]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 168
+  name: TLS_PSK_WITH_AES_128_GCM_SHA256
+  status: not-recommended
+  ref: '[RFC 5487]'
+  source: iana-tls-ciphers-csv
+- code: 169
+  name: TLS_PSK_WITH_AES_256_GCM_SHA384
+  status: not-recommended
+  ref: '[RFC 5487]'
+  source: iana-tls-ciphers-csv
+- code: 170
+  name: TLS_DHE_PSK_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 171
+  name: TLS_DHE_PSK_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 172
+  name: TLS_RSA_PSK_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 173
+  name: TLS_RSA_PSK_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 174
+  name: TLS_PSK_WITH_AES_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 5487]'
+  source: iana-tls-ciphers-csv
+- code: 175
+  name: TLS_PSK_WITH_AES_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 5487]'
+  source: iana-tls-ciphers-csv
+- code: 176
+  name: TLS_PSK_WITH_NULL_SHA256
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 177
+  name: TLS_PSK_WITH_NULL_SHA384
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 178
+  name: TLS_DHE_PSK_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 179
+  name: TLS_DHE_PSK_WITH_AES_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 180
+  name: TLS_DHE_PSK_WITH_NULL_SHA256
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 181
+  name: TLS_DHE_PSK_WITH_NULL_SHA384
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 182
+  name: TLS_RSA_PSK_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 183
+  name: TLS_RSA_PSK_WITH_AES_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 184
+  name: TLS_RSA_PSK_WITH_NULL_SHA256
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 185
+  name: TLS_RSA_PSK_WITH_NULL_SHA384
+  status: discouraged
+  ref: '[RFC 5487]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 186
+  name: TLS_RSA_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 187
+  name: TLS_DH_DSS_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 188
+  name: TLS_DH_RSA_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 189
+  name: TLS_DHE_DSS_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 190
+  name: TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 191
+  name: TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 192
+  name: TLS_RSA_WITH_CAMELLIA_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 193
+  name: TLS_DH_DSS_WITH_CAMELLIA_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 194
+  name: TLS_DH_RSA_WITH_CAMELLIA_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 195
+  name: TLS_DHE_DSS_WITH_CAMELLIA_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 196
+  name: TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 197
+  name: TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5932]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 198
+  name: TLS_SM4_GCM_SM3
+  status: not-recommended
+  ref: '[RFC 8998]'
+  source: iana-tls-ciphers-csv
+- code: 199
+  name: TLS_SM4_CCM_SM3
+  status: not-recommended
+  ref: '[RFC 8998]'
+  source: iana-tls-ciphers-csv
+- code: 255
+  name: TLS_EMPTY_RENEGOTIATION_INFO_SCSV
+  status: not-recommended
+  ref: '[RFC 5746]'
+  source: iana-tls-ciphers-csv
+- code: 4865
+  name: TLS_AES_128_GCM_SHA256
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-ciphers-csv
+- code: 4866
+  name: TLS_AES_256_GCM_SHA384
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-ciphers-csv
+- code: 4867
+  name: TLS_CHACHA20_POLY1305_SHA256
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-ciphers-csv
+- code: 4868
+  name: TLS_AES_128_CCM_SHA256
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-ciphers-csv
+- code: 4869
+  name: TLS_AES_128_CCM_8_SHA256
+  status: not-recommended
+  ref: '[RFC 9846]; [IESG Action 2018-08-16]'
+  source: iana-tls-ciphers-csv
+- code: 4870
+  name: TLS_AEGIS_256_SHA512
+  status: not-recommended
+  ref: '[draft-denis-tls-aegis-07]'
+  source: iana-tls-ciphers-csv
+- code: 4871
+  name: TLS_AEGIS_128L_SHA256
+  status: not-recommended
+  ref: '[draft-denis-tls-aegis-07]'
+  source: iana-tls-ciphers-csv
+- code: 22016
+  name: TLS_FALLBACK_SCSV
+  status: not-recommended
+  ref: '[RFC 7507]'
+  source: iana-tls-ciphers-csv
+- code: 49153
+  name: TLS_ECDH_ECDSA_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49154
+  name: TLS_ECDH_ECDSA_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49155
+  name: TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49156
+  name: TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49157
+  name: TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49158
+  name: TLS_ECDHE_ECDSA_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49159
+  name: TLS_ECDHE_ECDSA_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 6347]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49160
+  name: TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 8422]'
+  source: iana-tls-ciphers-csv
+- code: 49161
+  name: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 8422]'
+  source: iana-tls-ciphers-csv
+- code: 49162
+  name: TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 8422]'
+  source: iana-tls-ciphers-csv
+- code: 49163
+  name: TLS_ECDH_RSA_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49164
+  name: TLS_ECDH_RSA_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49165
+  name: TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49166
+  name: TLS_ECDH_RSA_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49167
+  name: TLS_ECDH_RSA_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49168
+  name: TLS_ECDHE_RSA_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49169
+  name: TLS_ECDHE_RSA_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 6347]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49170
+  name: TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 8422]'
+  source: iana-tls-ciphers-csv
+- code: 49171
+  name: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 8422]'
+  source: iana-tls-ciphers-csv
+- code: 49172
+  name: TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 8422]'
+  source: iana-tls-ciphers-csv
+- code: 49173
+  name: TLS_ECDH_anon_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49174
+  name: TLS_ECDH_anon_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 6347]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49175
+  name: TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49176
+  name: TLS_ECDH_anon_WITH_AES_128_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49177
+  name: TLS_ECDH_anon_WITH_AES_256_CBC_SHA
+  status: discouraged
+  ref: '[RFC 8422]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49178
+  name: TLS_SRP_SHA_WITH_3DES_EDE_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5054]'
+  source: iana-tls-ciphers-csv
+- code: 49179
+  name: TLS_SRP_SHA_RSA_WITH_3DES_EDE_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5054]'
+  source: iana-tls-ciphers-csv
+- code: 49180
+  name: TLS_SRP_SHA_DSS_WITH_3DES_EDE_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5054]'
+  source: iana-tls-ciphers-csv
+- code: 49181
+  name: TLS_SRP_SHA_WITH_AES_128_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5054]'
+  source: iana-tls-ciphers-csv
+- code: 49182
+  name: TLS_SRP_SHA_RSA_WITH_AES_128_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5054]'
+  source: iana-tls-ciphers-csv
+- code: 49183
+  name: TLS_SRP_SHA_DSS_WITH_AES_128_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5054]'
+  source: iana-tls-ciphers-csv
+- code: 49184
+  name: TLS_SRP_SHA_WITH_AES_256_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5054]'
+  source: iana-tls-ciphers-csv
+- code: 49185
+  name: TLS_SRP_SHA_RSA_WITH_AES_256_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5054]'
+  source: iana-tls-ciphers-csv
+- code: 49186
+  name: TLS_SRP_SHA_DSS_WITH_AES_256_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5054]'
+  source: iana-tls-ciphers-csv
+- code: 49187
+  name: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 5289]'
+  source: iana-tls-ciphers-csv
+- code: 49188
+  name: TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 5289]'
+  source: iana-tls-ciphers-csv
+- code: 49189
+  name: TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5289]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49190
+  name: TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 5289]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49191
+  name: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 5289]'
+  source: iana-tls-ciphers-csv
+- code: 49192
+  name: TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 5289]'
+  source: iana-tls-ciphers-csv
+- code: 49193
+  name: TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 5289]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49194
+  name: TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 5289]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49195
+  name: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+  status: recommended
+  ref: '[RFC 5289]'
+  source: iana-tls-ciphers-csv
+- code: 49196
+  name: TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+  status: recommended
+  ref: '[RFC 5289]'
+  source: iana-tls-ciphers-csv
+- code: 49197
+  name: TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5289]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49198
+  name: TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5289]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49199
+  name: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+  status: recommended
+  ref: '[RFC 5289]'
+  source: iana-tls-ciphers-csv
+- code: 49200
+  name: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+  status: recommended
+  ref: '[RFC 5289]'
+  source: iana-tls-ciphers-csv
+- code: 49201
+  name: TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 5289]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49202
+  name: TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 5289]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49203
+  name: TLS_ECDHE_PSK_WITH_RC4_128_SHA
+  status: discouraged
+  ref: '[RFC 5489]; [RFC 6347]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49204
+  name: TLS_ECDHE_PSK_WITH_3DES_EDE_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5489]'
+  source: iana-tls-ciphers-csv
+- code: 49205
+  name: TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5489]'
+  source: iana-tls-ciphers-csv
+- code: 49206
+  name: TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA
+  status: not-recommended
+  ref: '[RFC 5489]'
+  source: iana-tls-ciphers-csv
+- code: 49207
+  name: TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 5489]'
+  source: iana-tls-ciphers-csv
+- code: 49208
+  name: TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 5489]'
+  source: iana-tls-ciphers-csv
+- code: 49209
+  name: TLS_ECDHE_PSK_WITH_NULL_SHA
+  status: discouraged
+  ref: '[RFC 5489]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49210
+  name: TLS_ECDHE_PSK_WITH_NULL_SHA256
+  status: discouraged
+  ref: '[RFC 5489]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49211
+  name: TLS_ECDHE_PSK_WITH_NULL_SHA384
+  status: discouraged
+  ref: '[RFC 5489]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49212
+  name: TLS_RSA_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49213
+  name: TLS_RSA_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49214
+  name: TLS_DH_DSS_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49215
+  name: TLS_DH_DSS_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49216
+  name: TLS_DH_RSA_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49217
+  name: TLS_DH_RSA_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49218
+  name: TLS_DHE_DSS_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49219
+  name: TLS_DHE_DSS_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49220
+  name: TLS_DHE_RSA_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49221
+  name: TLS_DHE_RSA_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49222
+  name: TLS_DH_anon_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49223
+  name: TLS_DH_anon_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49224
+  name: TLS_ECDHE_ECDSA_WITH_ARIA_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49225
+  name: TLS_ECDHE_ECDSA_WITH_ARIA_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49226
+  name: TLS_ECDH_ECDSA_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49227
+  name: TLS_ECDH_ECDSA_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49228
+  name: TLS_ECDHE_RSA_WITH_ARIA_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49229
+  name: TLS_ECDHE_RSA_WITH_ARIA_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49230
+  name: TLS_ECDH_RSA_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49231
+  name: TLS_ECDH_RSA_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49232
+  name: TLS_RSA_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49233
+  name: TLS_RSA_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49234
+  name: TLS_DHE_RSA_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49235
+  name: TLS_DHE_RSA_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49236
+  name: TLS_DH_RSA_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49237
+  name: TLS_DH_RSA_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49238
+  name: TLS_DHE_DSS_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49239
+  name: TLS_DHE_DSS_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49240
+  name: TLS_DH_DSS_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49241
+  name: TLS_DH_DSS_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49242
+  name: TLS_DH_anon_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49243
+  name: TLS_DH_anon_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49244
+  name: TLS_ECDHE_ECDSA_WITH_ARIA_128_GCM_SHA256
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49245
+  name: TLS_ECDHE_ECDSA_WITH_ARIA_256_GCM_SHA384
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49246
+  name: TLS_ECDH_ECDSA_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49247
+  name: TLS_ECDH_ECDSA_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49248
+  name: TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49249
+  name: TLS_ECDHE_RSA_WITH_ARIA_256_GCM_SHA384
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49250
+  name: TLS_ECDH_RSA_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49251
+  name: TLS_ECDH_RSA_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49252
+  name: TLS_PSK_WITH_ARIA_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49253
+  name: TLS_PSK_WITH_ARIA_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49254
+  name: TLS_DHE_PSK_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49255
+  name: TLS_DHE_PSK_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49256
+  name: TLS_RSA_PSK_WITH_ARIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49257
+  name: TLS_RSA_PSK_WITH_ARIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49258
+  name: TLS_PSK_WITH_ARIA_128_GCM_SHA256
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49259
+  name: TLS_PSK_WITH_ARIA_256_GCM_SHA384
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49260
+  name: TLS_DHE_PSK_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49261
+  name: TLS_DHE_PSK_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49262
+  name: TLS_RSA_PSK_WITH_ARIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49263
+  name: TLS_RSA_PSK_WITH_ARIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6209]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49264
+  name: TLS_ECDHE_PSK_WITH_ARIA_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49265
+  name: TLS_ECDHE_PSK_WITH_ARIA_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 6209]'
+  source: iana-tls-ciphers-csv
+- code: 49266
+  name: TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49267
+  name: TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49268
+  name: TLS_ECDH_ECDSA_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49269
+  name: TLS_ECDH_ECDSA_WITH_CAMELLIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49270
+  name: TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49271
+  name: TLS_ECDHE_RSA_WITH_CAMELLIA_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49272
+  name: TLS_ECDH_RSA_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49273
+  name: TLS_ECDH_RSA_WITH_CAMELLIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49274
+  name: TLS_RSA_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49275
+  name: TLS_RSA_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49276
+  name: TLS_DHE_RSA_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49277
+  name: TLS_DHE_RSA_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49278
+  name: TLS_DH_RSA_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49279
+  name: TLS_DH_RSA_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49280
+  name: TLS_DHE_DSS_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49281
+  name: TLS_DHE_DSS_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49282
+  name: TLS_DH_DSS_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49283
+  name: TLS_DH_DSS_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49284
+  name: TLS_DH_anon_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49285
+  name: TLS_DH_anon_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49286
+  name: TLS_ECDHE_ECDSA_WITH_CAMELLIA_128_GCM_SHA256
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49287
+  name: TLS_ECDHE_ECDSA_WITH_CAMELLIA_256_GCM_SHA384
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49288
+  name: TLS_ECDH_ECDSA_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49289
+  name: TLS_ECDH_ECDSA_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49290
+  name: TLS_ECDHE_RSA_WITH_CAMELLIA_128_GCM_SHA256
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49291
+  name: TLS_ECDHE_RSA_WITH_CAMELLIA_256_GCM_SHA384
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49292
+  name: TLS_ECDH_RSA_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49293
+  name: TLS_ECDH_RSA_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49294
+  name: TLS_PSK_WITH_CAMELLIA_128_GCM_SHA256
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49295
+  name: TLS_PSK_WITH_CAMELLIA_256_GCM_SHA384
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49296
+  name: TLS_DHE_PSK_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49297
+  name: TLS_DHE_PSK_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49298
+  name: TLS_RSA_PSK_WITH_CAMELLIA_128_GCM_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49299
+  name: TLS_RSA_PSK_WITH_CAMELLIA_256_GCM_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49300
+  name: TLS_PSK_WITH_CAMELLIA_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49301
+  name: TLS_PSK_WITH_CAMELLIA_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49302
+  name: TLS_DHE_PSK_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49303
+  name: TLS_DHE_PSK_WITH_CAMELLIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49304
+  name: TLS_RSA_PSK_WITH_CAMELLIA_128_CBC_SHA256
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49305
+  name: TLS_RSA_PSK_WITH_CAMELLIA_256_CBC_SHA384
+  status: discouraged
+  ref: '[RFC 6367]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49306
+  name: TLS_ECDHE_PSK_WITH_CAMELLIA_128_CBC_SHA256
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49307
+  name: TLS_ECDHE_PSK_WITH_CAMELLIA_256_CBC_SHA384
+  status: not-recommended
+  ref: '[RFC 6367]'
+  source: iana-tls-ciphers-csv
+- code: 49308
+  name: TLS_RSA_WITH_AES_128_CCM
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49309
+  name: TLS_RSA_WITH_AES_256_CCM
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49310
+  name: TLS_DHE_RSA_WITH_AES_128_CCM
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49311
+  name: TLS_DHE_RSA_WITH_AES_256_CCM
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49312
+  name: TLS_RSA_WITH_AES_128_CCM_8
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49313
+  name: TLS_RSA_WITH_AES_256_CCM_8
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49314
+  name: TLS_DHE_RSA_WITH_AES_128_CCM_8
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49315
+  name: TLS_DHE_RSA_WITH_AES_256_CCM_8
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49316
+  name: TLS_PSK_WITH_AES_128_CCM
+  status: not-recommended
+  ref: '[RFC 6655]'
+  source: iana-tls-ciphers-csv
+- code: 49317
+  name: TLS_PSK_WITH_AES_256_CCM
+  status: not-recommended
+  ref: '[RFC 6655]'
+  source: iana-tls-ciphers-csv
+- code: 49318
+  name: TLS_DHE_PSK_WITH_AES_128_CCM
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49319
+  name: TLS_DHE_PSK_WITH_AES_256_CCM
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49320
+  name: TLS_PSK_WITH_AES_128_CCM_8
+  status: not-recommended
+  ref: '[RFC 6655]'
+  source: iana-tls-ciphers-csv
+- code: 49321
+  name: TLS_PSK_WITH_AES_256_CCM_8
+  status: not-recommended
+  ref: '[RFC 6655]'
+  source: iana-tls-ciphers-csv
+- code: 49322
+  name: TLS_PSK_DHE_WITH_AES_128_CCM_8
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49323
+  name: TLS_PSK_DHE_WITH_AES_256_CCM_8
+  status: discouraged
+  ref: '[RFC 6655]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 49324
+  name: TLS_ECDHE_ECDSA_WITH_AES_128_CCM
+  status: not-recommended
+  ref: '[RFC 7251]'
+  source: iana-tls-ciphers-csv
+- code: 49325
+  name: TLS_ECDHE_ECDSA_WITH_AES_256_CCM
+  status: not-recommended
+  ref: '[RFC 7251]'
+  source: iana-tls-ciphers-csv
+- code: 49326
+  name: TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8
+  status: not-recommended
+  ref: '[RFC 7251]'
+  source: iana-tls-ciphers-csv
+- code: 49327
+  name: TLS_ECDHE_ECDSA_WITH_AES_256_CCM_8
+  status: not-recommended
+  ref: '[RFC 7251]'
+  source: iana-tls-ciphers-csv
+- code: 49328
+  name: TLS_ECCPWD_WITH_AES_128_GCM_SHA256
+  status: not-recommended
+  ref: '[RFC 8492]'
+  source: iana-tls-ciphers-csv
+- code: 49329
+  name: TLS_ECCPWD_WITH_AES_256_GCM_SHA384
+  status: not-recommended
+  ref: '[RFC 8492]'
+  source: iana-tls-ciphers-csv
+- code: 49330
+  name: TLS_ECCPWD_WITH_AES_128_CCM_SHA256
+  status: not-recommended
+  ref: '[RFC 8492]'
+  source: iana-tls-ciphers-csv
+- code: 49331
+  name: TLS_ECCPWD_WITH_AES_256_CCM_SHA384
+  status: not-recommended
+  ref: '[RFC 8492]'
+  source: iana-tls-ciphers-csv
+- code: 49332
+  name: TLS_SHA256_SHA256
+  status: discouraged
+  ref: '[RFC 9150]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49333
+  name: TLS_SHA384_SHA384
+  status: discouraged
+  ref: '[RFC 9150]; [RFC 9847]'
+  source: iana-tls-ciphers-csv
+- code: 49408
+  name: TLS_GOSTR341112_256_WITH_KUZNYECHIK_CTR_OMAC
+  status: not-recommended
+  ref: '[RFC 9189]'
+  source: iana-tls-ciphers-csv
+- code: 49409
+  name: TLS_GOSTR341112_256_WITH_MAGMA_CTR_OMAC
+  status: not-recommended
+  ref: '[RFC 9189]'
+  source: iana-tls-ciphers-csv
+- code: 49410
+  name: TLS_GOSTR341112_256_WITH_28147_CNT_IMIT
+  status: not-recommended
+  ref: '[RFC 9189]'
+  source: iana-tls-ciphers-csv
+- code: 49411
+  name: TLS_GOSTR341112_256_WITH_KUZNYECHIK_MGM_L
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-ciphers-csv
+- code: 49412
+  name: TLS_GOSTR341112_256_WITH_MAGMA_MGM_L
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-ciphers-csv
+- code: 49413
+  name: TLS_GOSTR341112_256_WITH_KUZNYECHIK_MGM_S
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-ciphers-csv
+- code: 49414
+  name: TLS_GOSTR341112_256_WITH_MAGMA_MGM_S
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-ciphers-csv
+- code: 52392
+  name: TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+  status: recommended
+  ref: '[RFC 7905]'
+  source: iana-tls-ciphers-csv
+- code: 52393
+  name: TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+  status: recommended
+  ref: '[RFC 7905]'
+  source: iana-tls-ciphers-csv
+- code: 52394
+  name: TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+  status: discouraged
+  ref: '[RFC 7905]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 52395
+  name: TLS_PSK_WITH_CHACHA20_POLY1305_SHA256
+  status: not-recommended
+  ref: '[RFC 7905]'
+  source: iana-tls-ciphers-csv
+- code: 52396
+  name: TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256
+  status: recommended
+  ref: '[RFC 7905]'
+  source: iana-tls-ciphers-csv
+- code: 52397
+  name: TLS_DHE_PSK_WITH_CHACHA20_POLY1305_SHA256
+  status: discouraged
+  ref: '[RFC 7905]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 52398
+  name: TLS_RSA_PSK_WITH_CHACHA20_POLY1305_SHA256
+  status: discouraged
+  ref: '[RFC 7905]; [RFC 10015]'
+  source: iana-tls-ciphers-csv
+- code: 53249
+  name: TLS_ECDHE_PSK_WITH_AES_128_GCM_SHA256
+  status: recommended
+  ref: '[RFC 8442]'
+  source: iana-tls-ciphers-csv
+- code: 53250
+  name: TLS_ECDHE_PSK_WITH_AES_256_GCM_SHA384
+  status: recommended
+  ref: '[RFC 8442]'
+  source: iana-tls-ciphers-csv
+- code: 53251
+  name: TLS_ECDHE_PSK_WITH_AES_128_CCM_8_SHA256
+  status: not-recommended
+  ref: '[RFC 8442]'
+  source: iana-tls-ciphers-csv
+- code: 53253
+  name: TLS_ECDHE_PSK_WITH_AES_128_CCM_SHA256
+  status: recommended
+  ref: '[RFC 8442]'
+  source: iana-tls-ciphers-csv

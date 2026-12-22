@@ -1,0 +1,100 @@
+# Client profiles for simulation: what each current browser and library offers
+# by default. The prober works out what each one negotiates from the probe
+# results (derived); with --full it sends each distinct offer (observed).
+#
+# groups: supported_groups in the client's order. key_shares: the shares sent
+# in the first ClientHello. versions: highest first. matrix: a column of the
+# Clients view, under the name in `short`.
+meta:
+  updated: 2026-12-22
+
+tls:
+  chrome:
+    matrix: true
+    short: Chrome
+    name: Chrome 131+
+    groups: [X25519MLKEM768, x25519, secp256r1, secp384r1]
+    key_shares: [X25519MLKEM768, x25519]
+    versions: [TLSv1.3, TLSv1.2]
+    source: chrome-mlkem
+  edge:
+    name: Edge 131+
+    groups: [X25519MLKEM768, x25519, secp256r1, secp384r1]
+    key_shares: [X25519MLKEM768, x25519]
+    versions: [TLSv1.3, TLSv1.2]
+    source: [ms-browsers-pqc, chrome-mlkem]
+  firefox:
+    matrix: true
+    short: Firefox
+    name: Firefox 132+
+    groups: [X25519MLKEM768, x25519, secp256r1, secp384r1, secp521r1, ffdhe2048, ffdhe3072]
+    key_shares: [X25519MLKEM768, x25519, secp256r1]
+    versions: [TLSv1.3, TLSv1.2]
+    source: [firefox-mlkem, mozilla-pq-transition]
+  safari:
+    matrix: true
+    short: Safari
+    name: Safari (iOS 26, macOS Tahoe 26)
+    groups: [X25519MLKEM768, x25519, secp256r1, secp384r1, secp521r1]
+    key_shares: [X25519MLKEM768, x25519]
+    versions: [TLSv1.3, TLSv1.2]
+    source: apple-pq-tls
+  openssl:
+    matrix: true
+    short: OpenSSL
+    name: OpenSSL 3.5+ (default)
+    groups: [X25519MLKEM768, x25519, secp256r1, x448, secp384r1, secp521r1, ffdhe2048, ffdhe3072]
+    key_shares: [X25519MLKEM768, x25519]
+    versions: [TLSv1.3, TLSv1.2]
+    source: openssl-35-news
+  go:
+    matrix: true
+    short: Go
+    name: Go 1.26+ crypto/tls
+    groups: [X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, x25519, secp256r1, secp384r1, secp521r1]
+    key_shares: [X25519MLKEM768, x25519]
+    versions: [TLSv1.3, TLSv1.2]
+    source: [go-124, go-126]
+  java:
+    matrix: true
+    short: Java
+    name: Java 27+ (SunJSSE)
+    groups: [X25519MLKEM768, x25519, secp256r1, secp384r1, secp521r1, x448, ffdhe2048, ffdhe3072]
+    key_shares: [X25519MLKEM768, x25519]
+    versions: [TLSv1.3, TLSv1.2]
+    source: jep-527
+  java-21:
+    name: Java 21 (SunJSSE, before JEP 527)
+    groups: [x25519, secp256r1, secp384r1, secp521r1, x448, ffdhe2048, ffdhe3072]
+    key_shares: [x25519]
+    versions: [TLSv1.3, TLSv1.2]
+    source: jep-527
+  dotnet-windows:
+    name: .NET on Windows (Schannel default)
+    groups: [x25519, secp256r1, secp384r1]
+    key_shares: [x25519]
+    versions: [TLSv1.3, TLSv1.2]
+    source: windows-tls-pqc
+  legacy:
+    name: TLS 1.2-only client
+    groups: [x25519, secp256r1, secp384r1]
+    key_shares: []
+    versions: [TLSv1.2]
+    source: rfc8446
+
+ssh:
+  openssh-10:
+    name: OpenSSH 10.x
+    kex: [mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com, curve25519-sha256, curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521]
+    hostkey: [ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, rsa-sha2-512, rsa-sha2-256]
+    source: openssh-release-notes
+  openssh-9:
+    name: OpenSSH 9.0 to 9.8
+    kex: [sntrup761x25519-sha512@openssh.com, curve25519-sha256, curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group-exchange-sha256, diffie-hellman-group16-sha512, diffie-hellman-group18-sha512, diffie-hellman-group14-sha256]
+    hostkey: [ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, rsa-sha2-512, rsa-sha2-256]
+    source: openssh-release-notes
+  classical:
+    name: Classical-only client
+    kex: [curve25519-sha256, curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, diffie-hellman-group14-sha256]
+    hostkey: [ssh-ed25519, ecdsa-sha2-nistp256, rsa-sha2-512, rsa-sha2-256]
+    source: rfc9142

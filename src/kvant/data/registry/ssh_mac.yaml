@@ -1,0 +1,31 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+mac:
+- name: hmac-sha1
+  ref: '[RFC 4253]'
+  source: iana-ssh-mac-csv
+- name: hmac-sha1-96
+  ref: '[RFC 4253]'
+  source: iana-ssh-mac-csv
+- name: hmac-md5
+  ref: '[RFC 4253]'
+  source: iana-ssh-mac-csv
+- name: hmac-md5-96
+  ref: '[RFC 4253]'
+  source: iana-ssh-mac-csv
+- name: none
+  ref: '[RFC 4253]'
+  source: iana-ssh-mac-csv
+- name: AEAD_AES_128_GCM
+  ref: '[RFC 5647]'
+  source: iana-ssh-mac-csv
+- name: AEAD_AES_256_GCM
+  ref: '[RFC 5647]'
+  source: iana-ssh-mac-csv
+- name: hmac-sha2-256
+  ref: '[RFC 6668]'
+  source: iana-ssh-mac-csv
+- name: hmac-sha2-512
+  ref: '[RFC 6668]'
+  source: iana-ssh-mac-csv

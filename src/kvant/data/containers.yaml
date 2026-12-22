@@ -1,0 +1,34 @@
+# Container image handling.
+meta:
+  updated: 2026-12-21
+
+registry:
+  default:
+    name: docker.io
+    api_host: registry-1.docker.io
+    library_namespace: library
+    source: [docker-hub-repos, registry-api]
+  platform:
+    os: linux
+    architecture: amd64
+    source: oci-image-spec
+
+limits:
+  layers:
+    max_layer_bytes: 1073741824
+    max_total_bytes: 4294967296
+    max_member_bytes: 67108864
+    source: kvant-method
+
+# Paths inside an image that are analysed.
+paths:
+  package_dbs:
+    dpkg: var/lib/dpkg/status
+    apk: lib/apk/db/installed
+    source: [dpkg-status, apk-installed]
+  binaries:
+    prefixes: [usr/bin/, usr/sbin/, bin/, sbin/, usr/local/bin/, usr/local/sbin/, usr/lib/, usr/lib64/, lib/, lib64/, usr/local/lib/, app/, opt/, srv/]
+    source: elf-spec
+  skip:
+    prefixes: [usr/share/doc/, usr/share/man/, usr/share/locale/, usr/share/ca-certificates/, etc/ssl/certs/, usr/share/zoneinfo/, proc/, sys/, dev/]
+    source: kvant-method

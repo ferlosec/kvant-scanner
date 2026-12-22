@@ -1,0 +1,267 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+sigschemes:
+- code: 513
+  name: rsa_pkcs1_sha1
+  status: not-recommended
+  ref: '[RFC 9846]; [RFC 9155]'
+  source: iana-tls-sigschemes-csv
+- code: 515
+  name: ecdsa_sha1
+  status: not-recommended
+  ref: '[RFC 9846]; [RFC 9155]'
+  source: iana-tls-sigschemes-csv
+- code: 1025
+  name: rsa_pkcs1_sha256
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 1027
+  name: ecdsa_secp256r1_sha256
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 1056
+  name: rsa_pkcs1_sha256_legacy
+  status: not-recommended
+  ref: '[RFC 9963]'
+  source: iana-tls-sigschemes-csv
+- code: 1281
+  name: rsa_pkcs1_sha384
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 1283
+  name: ecdsa_secp384r1_sha384
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 1312
+  name: rsa_pkcs1_sha384_legacy
+  status: not-recommended
+  ref: '[RFC 9963]'
+  source: iana-tls-sigschemes-csv
+- code: 1537
+  name: rsa_pkcs1_sha512
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 1539
+  name: ecdsa_secp521r1_sha512
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 1568
+  name: rsa_pkcs1_sha512_legacy
+  status: not-recommended
+  ref: '[RFC 9963]'
+  source: iana-tls-sigschemes-csv
+- code: 1796
+  name: eccsi_sha256
+  status: not-recommended
+  ref: '[draft-wang-tls-raw-public-key-with-ibc-02]'
+  source: iana-tls-sigschemes-csv
+- code: 1797
+  name: iso_ibs1
+  status: not-recommended
+  ref: '[draft-wang-tls-raw-public-key-with-ibc-02]'
+  source: iana-tls-sigschemes-csv
+- code: 1798
+  name: iso_ibs2
+  status: not-recommended
+  ref: '[draft-wang-tls-raw-public-key-with-ibc-02]'
+  source: iana-tls-sigschemes-csv
+- code: 1799
+  name: iso_chinese_ibs
+  status: not-recommended
+  ref: '[draft-wang-tls-raw-public-key-with-ibc-02]'
+  source: iana-tls-sigschemes-csv
+- code: 1800
+  name: sm2sig_sm3
+  status: not-recommended
+  ref: '[RFC 8998]'
+  source: iana-tls-sigschemes-csv
+- code: 1801
+  name: gostr34102012_256a
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-sigschemes-csv
+- code: 1802
+  name: gostr34102012_256b
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-sigschemes-csv
+- code: 1803
+  name: gostr34102012_256c
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-sigschemes-csv
+- code: 1804
+  name: gostr34102012_256d
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-sigschemes-csv
+- code: 1805
+  name: gostr34102012_512a
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-sigschemes-csv
+- code: 1806
+  name: gostr34102012_512b
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-sigschemes-csv
+- code: 1807
+  name: gostr34102012_512c
+  status: not-recommended
+  ref: '[RFC 9367]'
+  source: iana-tls-sigschemes-csv
+- code: 1808
+  name: bign-with-hbelt
+  status: not-recommended
+  ref: '[draft-kalosha-stb-tls13]'
+  source: iana-tls-sigschemes-csv
+  comment: For TLS 1.3 or later
+- code: 1809
+  name: bign-with-bash384
+  status: not-recommended
+  ref: '[draft-kalosha-stb-tls13]'
+  source: iana-tls-sigschemes-csv
+  comment: For TLS 1.3 or later
+- code: 1810
+  name: bign-with-bash512
+  status: not-recommended
+  ref: '[draft-kalosha-stb-tls13]'
+  source: iana-tls-sigschemes-csv
+  comment: For TLS 1.3 or later
+- code: 2052
+  name: rsa_pss_rsae_sha256
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 2053
+  name: rsa_pss_rsae_sha384
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 2054
+  name: rsa_pss_rsae_sha512
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 2055
+  name: ed25519
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 2056
+  name: ed448
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 2057
+  name: rsa_pss_pss_sha256
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 2058
+  name: rsa_pss_pss_sha384
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 2059
+  name: rsa_pss_pss_sha512
+  status: recommended
+  ref: '[RFC 9846]'
+  source: iana-tls-sigschemes-csv
+- code: 2074
+  name: ecdsa_brainpoolP256r1tls13_sha256
+  status: not-recommended
+  ref: '[RFC 8734]'
+  source: iana-tls-sigschemes-csv
+- code: 2075
+  name: ecdsa_brainpoolP384r1tls13_sha384
+  status: not-recommended
+  ref: '[RFC 8734]'
+  source: iana-tls-sigschemes-csv
+- code: 2076
+  name: ecdsa_brainpoolP512r1tls13_sha512
+  status: not-recommended
+  ref: '[RFC 8734]'
+  source: iana-tls-sigschemes-csv
+- code: 2308
+  name: mldsa44
+  status: not-recommended
+  ref: '[RFC-ietf-tls-mldsa-06]'
+  source: iana-tls-sigschemes-csv
+- code: 2309
+  name: mldsa65
+  status: not-recommended
+  ref: '[RFC-ietf-tls-mldsa-06]'
+  source: iana-tls-sigschemes-csv
+- code: 2310
+  name: mldsa87
+  status: not-recommended
+  ref: '[RFC-ietf-tls-mldsa-06]'
+  source: iana-tls-sigschemes-csv
+- code: 2321
+  name: slhdsa_sha2_128s
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2322
+  name: slhdsa_sha2_128f
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2323
+  name: slhdsa_sha2_192s
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2324
+  name: slhdsa_sha2_192f
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2325
+  name: slhdsa_sha2_256s
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2326
+  name: slhdsa_sha2_256f
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2327
+  name: slhdsa_shake_128s
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2328
+  name: slhdsa_shake_128f
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2329
+  name: slhdsa_shake_192s
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2330
+  name: slhdsa_shake_192f
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2331
+  name: slhdsa_shake_256s
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv
+- code: 2332
+  name: slhdsa_shake_256f
+  status: not-recommended
+  ref: '[draft-reddy-tls-slhdsa-01]'
+  source: iana-tls-sigschemes-csv

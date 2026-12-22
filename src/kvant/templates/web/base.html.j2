@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Overview{% endblock %} - KVANT Scanner</title>
+<link rel="stylesheet" href="/static/kvant.css"><script src="/static/kvant.js" defer></script>{% block head %}{% endblock %}</head>
+<body>
+{% set qs = ('?scan=' ~ sid) if sid else '' %}
+{% set qa = ('&scan=' ~ sid) if sid else '' %}
+{% set ICONS = {
+ 'overview': 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',
+ 'assets': 'M4 5h16v6H4zM4 13h16v6H4zM8 8h.01M8 16h.01',
+ 'risks': 'M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6zM9 12l2 2 4-4',
+ 'map': 'M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 11l8-4M8 13l8 4',
+ 'code': 'M9 8l-4 4 4 4M15 8l4 4-4 4',
+ 'deadlines': 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2',
+ 'history': 'M4 18l5-6 4 3 7-9M4 21h16',
+ 'scan': 'M12 2v5M12 17v5M2 12h5M17 12h5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+ 'search': 'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM20 20l-4.5-4.5',
+ 'download': 'M12 4v11M7 11l5 5 5-5M5 20h14',
+ 'theme': 'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z'} %}
+{% macro icon(n) %}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ICONS[n] }}"/></svg>{% endmacro %}
+{% macro chiptag(v) %}<span class="chip v-{{ v }}">{{ chip[v] }}</span>{% endmacro %}
+{% macro res(v) %}<span class="res res-{{ (v or 'none') | replace(' ', '-') }}">{{ {'rejected': 'refused', 'inconclusive': 'no answer'}.get(v, v) or 'not tested' }}</span>{% endmacro %}
+{% macro bar(score, band) %}<span class="track"><span class="fill t-{{ band }} w{{ score | pct }}"></span></span>{% endmacro %}
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side">
+<a class="brand" href="/{{ qs }}" aria-label="KVANT, Post-Quantum Cryptography Scanner"><pre class="wordmark" aria-hidden="true">{% for k, rest in wordmark %}<b>{{ k }}</b>{{ rest }}
+{% endfor %}</pre><span>Post-Quantum Cryptography Scanner</span></a>
+<nav class="nav" aria-label="Sections">
+<p class="navhead">This scan</p>
+<a href="/{{ qs }}" class="{{ 'on' if nav == 'overview' }}">{{ icon('overview') }}Overview</a>
+<a href="/risks{{ qs }}" class="{{ 'on' if nav == 'risks' }}">{{ icon('risks') }}Risks{% if nav_counts and nav_counts.risks %}<span class="badge">{{ nav_counts.risks }}</span>{% endif %}</a>
+<a href="/assets{{ qs }}" class="{{ 'on' if nav in ('assets', 'asset') }}">{{ icon('assets') }}Assets{% if nav_counts %}<span class="badge">{{ nav_counts.assets }}</span>{% endif %}</a>
+<a href="/map{{ qs }}" class="{{ 'on' if nav == 'map' }}">{{ icon('map') }}Exposure map</a>
+<a href="/code{{ qs }}" class="{{ 'on' if nav == 'code' }}">{{ icon('code') }}Code{% if nav_counts and nav_counts.code %}<span class="badge">{{ nav_counts.code }}</span>{% endif %}</a>
+<a href="/deadlines{{ qs }}" class="{{ 'on' if nav == 'deadlines' }}">{{ icon('deadlines') }}Deadlines</a>
+<p class="navhead">All scans</p>
+<a href="/history{{ qs }}" class="{{ 'on' if nav == 'history' }}">{{ icon('history') }}History</a>
+{% if can_scan %}<a href="{{ '/scan/run?id=' ~ running_job if running_job else '/scan' }}" class="{{ 'on' if nav in ('scan', 'run') }}">{{ icon('scan') }}{{ 'Scan running' if running_job else 'New scan' }}</a>{% endif %}
+</nav>
+<div class="sidefoot">
+{% if result_file %}<span class="ver">{{ result_file }}</span>
+{% elif scans %}<form method="get" action=""><label for="scan">Scan on screen</label>
+<select name="scan" id="scan" data-autosubmit>
+{% for s in scans %}<option value="{{ s.id }}" {{ 'selected' if s.id == sid }}>{{ s.id }} · {{ s.started | when }}{% if s.score is not none %} · {{ s.score | num }}{% endif %}</option>{% endfor %}
+</select><noscript><button type="submit">Show</button></noscript></form>
+{% endif %}
+<button type="button" class="btn ghost" data-theme-toggle aria-label="Switch between dark and light">{{ icon('theme') }}<span data-theme-label>Theme</span></button>
+<span class="ver">kvant {{ version }}</span>
+</div>
+</aside>
+<div class="stage">
+<header class="bar">
+<div class="barl"><h1>{% block heading %}{{ self.title() }}{% endblock %}</h1>
+{% if r and nav not in ('scan', 'run', 'login') %}<p class="ctx"><span class="mono">{{ target_line }}</span> · scanned {{ r.started | when }}</p>{% endif %}</div>
+<div class="barr">
+<button type="button" class="btn searchbtn" data-palette-open><span>{{ icon('search') }}Search</span><kbd>Ctrl K</kbd></button>
+{% if r and nav not in ('scan', 'run', 'login') %}<details class="menu"><summary class="btn">{{ icon('download') }}Export</summary><div>
+<a href="/export?format=html{{ qa }}">Report <span>HTML</span></a><a href="/export?format=json{{ qa }}">Result <span>JSON</span></a>
+<a href="/export?format=cbom{{ qa }}">CBOM <span>CycloneDX 1.6</span></a><a href="/export?format=sarif{{ qa }}">Findings <span>SARIF 2.1.0</span></a>
+<a href="/export?format=csv{{ qa }}">Findings <span>CSV</span></a><a href="/export?format=badge{{ qa }}">Badge <span>SVG</span></a></div></details>{% endif %}
+{% if can_scan and nav not in ('scan', 'run') %}<a class="btn primary" href="{{ '/scan/run?id=' ~ running_job if running_job else '/scan' }}">{{ icon('scan') }}{{ 'Scan running' if running_job else 'New scan' }}</a>{% endif %}
+</div>
+</header>
+<main id="main">{% block body %}{% endblock %}</main>
+<footer><span>KVANT Scanner {{ version }}</span><span class="key" aria-label="Colour key"><span class="t-safe">PQ, passed, met, grade A or B</span><span class="t-vulnerable">Classical, MEDIUM, grade C or D</span><span class="t-weak">Broken, HIGH, date passed, grade F</span><span class="t-unknown">Not determined, LOW, INFO</span></span></footer>
+</div>
+</div>
+<dialog class="palette" data-palette data-index="/api/index{{ qs }}" aria-label="Search">
+<input type="search" placeholder="Search assets, finding IDs and pages" aria-label="Search" autocomplete="off" spellcheck="false">
+<ul role="listbox"></ul>
+<p class="hint"><span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></p>
+</dialog>
+</body></html>

@@ -1,0 +1,168 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+kex:
+- name: diffie-hellman-group-exchange-sha1
+  ref: '[RFC 4419]; [RFC 8270]'
+  source: iana-ssh-kex-csv
+  status: discouraged
+- name: diffie-hellman-group-exchange-sha256
+  ref: '[RFC 4419]; [RFC 8270]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: diffie-hellman-group1-sha1
+  ref: '[RFC 4253]'
+  source: iana-ssh-kex-csv
+  status: discouraged
+- name: diffie-hellman-group14-sha1
+  ref: '[RFC 4253]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: diffie-hellman-group14-sha256
+  ref: '[RFC 8268]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: diffie-hellman-group15-sha512
+  ref: '[RFC 8268]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: diffie-hellman-group16-sha512
+  ref: '[RFC 8268]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: diffie-hellman-group17-sha512
+  ref: '[RFC 8268]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: diffie-hellman-group18-sha512
+  ref: '[RFC 8268]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: ecdh-sha2-*
+  ref: '[RFC 5656]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: ecmqv-sha2
+  ref: '[RFC 5656]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: gss-group1-sha1-*
+  ref: '[RFC 4462]; [RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: discouraged
+- name: gss-group14-sha1-*
+  ref: '[RFC 4462]; [RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: discouraged
+- name: gss-gex-sha1-*
+  ref: '[RFC 4462]; [RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: discouraged
+- name: gss-
+  ref: '[RFC 4462]'
+  source: iana-ssh-kex-csv
+  status: reserved
+- name: rsa1024-sha1
+  ref: '[RFC 4432]'
+  source: iana-ssh-kex-csv
+  status: discouraged
+- name: rsa2048-sha256
+  ref: '[RFC 4432]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: ext-info-s
+  ref: '[RFC 8308]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: ext-info-c
+  ref: '[RFC 8308]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: gss-group14-sha256-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: gss-group15-sha512-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: gss-group16-sha512-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: gss-group17-sha512-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: gss-group18-sha512-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: gss-nistp256-sha256-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: gss-nistp384-sha384-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: gss-nistp521-sha512-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: gss-curve25519-sha256-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: gss-curve448-sha512-*
+  ref: '[RFC 8732]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: curve25519-sha256
+  ref: '[RFC 8731]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: curve448-sha512
+  ref: '[RFC 8731]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: ecdh-sha2-nistp256
+  ref: '[RFC 5656]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: ecdh-sha2-nistp384
+  ref: '[RFC 5656]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: ecdh-sha2-nistp521
+  ref: '[RFC 5656]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: sntrup761x25519-sha512
+  ref: '[RFC 9941]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: mlkem768nistp256-sha256
+  ref: '[RFC 10042]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: mlkem1024nistp384-sha384
+  ref: '[RFC 10042]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: mlkem768x25519-sha256
+  ref: '[RFC 10042]'
+  source: iana-ssh-kex-csv
+  status: recommended
+- name: mlkem512-sha256
+  ref: '[draft-harrison-mlkem-ssh-01]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: mlkem768-sha256
+  ref: '[draft-harrison-mlkem-ssh-01]'
+  source: iana-ssh-kex-csv
+  status: unspecified
+- name: mlkem1024-sha384
+  ref: '[draft-harrison-mlkem-ssh-01]'
+  source: iana-ssh-kex-csv
+  status: unspecified

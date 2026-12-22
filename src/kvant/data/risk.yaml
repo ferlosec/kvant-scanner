@@ -1,0 +1,56 @@
+# Risk modelling assumptions. All are visible in reports and editable in a
+# local copy or per scope file (`assumptions:`).
+#
+# Time-to-risk follows Mosca: if shelf life (x) plus migration time (y) is
+# greater than the time until a cryptographically relevant quantum computer
+# (z), data protected today is already exposed.
+meta:
+  updated: 2026-12-21
+
+threat_window:
+  quantum_computer:
+    earliest: 2030
+    likely: 2035
+    latest: 2040
+    help: "Years in which a cryptographically relevant quantum computer could exist. KVANT default; the GRI expert survey and ASD's 2030 cut-off informed it."
+    source: [kvant-method, gri-qtt-2024, asd-pqc-planning, mosca-2015]
+
+shelf_life_years:
+  public: {years: 0, source: kvant-method}
+  operational: {years: 2, source: kvant-method}
+  credentials: {years: 1, source: kvant-method}
+  customer-personal: {years: 7, source: kvant-method}
+  financial: {years: 7, source: kvant-method}
+  intellectual-property: {years: 10, source: kvant-method}
+  health: {years: 25, source: kvant-method}
+  government-classified: {years: 25, source: kvant-method}
+  unknown: {years: 5, help: "Used when no data class is set for a system.", source: kvant-method}
+
+migration_years:
+  config: {years: 0.5, source: kvant-method}
+  library: {years: 1.5, source: kvant-method}
+  code: {years: 3, source: kvant-method}
+  unknown: {years: 2, source: kvant-method}
+
+hndl_exposure_weight:
+    internet: {weight: 1.0, source: kvant-method}
+    internal: {weight: 0.5, source: kvant-method}
+    unknown: {weight: 0.75, source: kvant-method}
+# Harvest now, decrypt later. score = exposure weight x data-carrying x shelf-life
+# weight x tier weight. The level is the highest one whose minimum the score reaches.
+hndl_levels:
+    critical: {min: 0.9, source: kvant-method}
+    high: {min: 0.6, source: kvant-method}
+    medium: {min: 0.3, source: kvant-method}
+    low: {min: 0.01, source: kvant-method}
+    none: {min: 0.0, source: kvant-method}
+# How long the data must stay secret (shelf_life_years of the system's data class).
+hndl_shelf_weight:
+    long: {min_years: 10, weight: 1.0, help: "Secret for ten years or more.", source: kvant-method}
+    medium: {min_years: 2, weight: 0.8, help: "Secret for two to ten years. The default when no data class is set.", source: kvant-method}
+    short: {min_years: 0.1, weight: 0.5, source: kvant-method}
+    public: {min_years: 0, weight: 0.0, help: "Nothing secret to record.", source: kvant-method}
+# Whether current clients get the vulnerable key exchange, or legacy clients only.
+hndl_tier_weight:
+    negotiated: {weight: 1.0, source: kvant-method}
+    offered: {weight: 0.3, help: "Current clients negotiate post-quantum; only legacy clients' sessions can be recorded for later.", source: kvant-method}

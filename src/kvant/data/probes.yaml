@@ -1,0 +1,175 @@
+# TLS and SSH probe definitions. The prober runs these in stages; a probe whose
+# answer is already known from an earlier one is skipped and its answer is
+# recorded as derived, with the probe it came from.
+#
+# groups: every TLS 1.3 group the prober can offer with a real key share.
+#   layout lists the parts of the share in wire order (keyshare.py).
+#   pq_probe: true puts the group in the post-quantum sweep.
+# probes: one ClientHello each (plus a second one on the same connection
+#   after a HelloRetryRequest).
+#   engine: complete = finish the handshake (both Finished messages);
+#           hello    = read up to ServerHello, HelloRetryRequest or alert;
+#           hello12  = TLS 1.2: read through ServerHelloDone (clear chain).
+#   profile: targeted (default) or full (--full only).
+meta:
+  updated: 2026-12-22
+
+groups:
+  X25519MLKEM768: {layout: [mlkem768, x25519], pq_probe: true, source: rfc10024}
+  SecP256r1MLKEM768: {layout: [secp256r1, mlkem768], pq_probe: true, source: rfc10024}
+  SecP384r1MLKEM1024: {layout: [secp384r1, mlkem1024], pq_probe: true, source: rfc10024}
+  MLKEM768: {layout: [mlkem768], pq_probe: true, source: iana-tls-groups-csv}
+  MLKEM1024: {layout: [mlkem1024], pq_probe: true, source: iana-tls-groups-csv}
+  MLKEM512: {layout: [mlkem512], pq_probe: full, source: iana-tls-groups-csv}
+  x25519: {layout: [x25519], source: rfc8446}
+  x448: {layout: [x448], source: rfc8446}
+  secp256r1: {layout: [secp256r1], source: rfc8446}
+  secp384r1: {layout: [secp384r1], source: rfc8446}
+  secp521r1: {layout: [secp521r1], source: rfc8446}
+
+# The browser-class offer behind "negotiated", and the classical-only offer
+# behind "fallback". Everything else in a probe is identical to these, so a
+# refusal can be attributed to the groups offered.
+offers:
+  modern:
+    groups: [X25519MLKEM768, x25519, secp256r1, secp384r1]
+    key_shares: [X25519MLKEM768, x25519]
+    source: [chrome-mlkem, cloudflare-pqc-support]
+  classical:
+    groups: [x25519, secp256r1, secp384r1, secp521r1, x448, ffdhe2048, ffdhe3072]
+    key_shares: [x25519]
+    source: rfc8446
+
+# The ClientHello carrying ML-KEM is larger than one packet. The modern probe
+# sends it in two TCP segments, split here, so a path that cannot reassemble a
+# split ClientHello shows up.
+settings:
+  split_at: {value: 512, help: "Bytes in the first TCP segment of the modern ClientHello.", source: cloudflare-pqc-support}
+  # Signature schemes for the ML-DSA probe (IANA TLS SignatureScheme names).
+  mldsa_sigalgs: {value: [mldsa44, mldsa65, mldsa87], source: nist-fips-204}
+  # Further A/AAAA records get these probes only, and the full set when the
+  # answer differs from the first address.
+  backend_probes: {value: [modern], source: kvant-method}
+
+probes:
+  modern:
+    question: What does a browser-class client offering X25519MLKEM768 and X25519 key shares negotiate?
+    engine: complete
+    offer: modern
+    split: true
+    profile: targeted
+    source: [rfc8446, chrome-mlkem]
+  classical-13:
+    question: Does the endpoint accept a TLS 1.3 client that offers only classical groups?
+    engine: hello
+    offer: classical
+    profile: targeted
+    source: rfc8446
+  pq-sweep:
+    question: Which post-quantum groups does the endpoint accept? Groups are offered without key shares; the endpoint names one in a HelloRetryRequest and the handshake is completed with it.
+    engine: complete
+    offer: sweep
+    profile: targeted
+    source: rfc8446
+  preference:
+    question: Does the endpoint pick a post-quantum group when the client lists classical groups first?
+    engine: hello
+    offer: preference
+    profile: targeted
+    source: rfc8446
+  hrr-upgrade:
+    question: Does a client that lists X25519MLKEM768 but sends only an X25519 key share get a HelloRetryRequest for the post-quantum group?
+    engine: hello
+    offer: hrr
+    profile: targeted
+    source: rfc8446
+  tls12:
+    question: Does the endpoint accept TLS 1.2?
+    engine: hello12
+    offer: tls12
+    profile: targeted
+    source: [rfc8446, nist-sp800-52-r2]
+  rsa-kex:
+    question: Does the endpoint accept static RSA key transport?
+    engine: hello12
+    offer: rsa
+    profile: targeted
+    source: nist-sp800-52-r2
+  legacy:
+    question: Does the endpoint accept TLS 1.1 or older?
+    engine: hello12
+    offer: legacy
+    profile: targeted
+    source: rfc8996
+  mldsa:
+    question: Does the endpoint authenticate with ML-DSA when the client offers only ML-DSA signature schemes?
+    engine: complete
+    offer: mldsa
+    profile: targeted
+    source: nist-fips-204
+  auth-preference:
+    question: Only when ML-DSA authentication was accepted. Which signature does the endpoint choose when the client offers ML-DSA and classical schemes together?
+    engine: complete
+    offer: modern
+    profile: targeted
+    source: [nist-fips-204, rfc8446]
+  small-classical:
+    question: Only when the modern probe failed without an answer. Does a small classical ClientHello get through?
+    engine: hello
+    offer: classical
+    profile: targeted
+    source: rfc8446
+  modern-unsplit:
+    question: Only when the split modern probe failed. Does the same ClientHello in one write get through?
+    engine: hello
+    offer: modern
+    profile: targeted
+    source: rfc8446
+  tls10:
+    question: Does the endpoint accept TLS 1.0?
+    engine: hello12
+    offer: tls10
+    profile: full
+    source: rfc8996
+  ssl3:
+    question: Does the endpoint accept SSL 3.0?
+    engine: hello12
+    offer: ssl3
+    profile: full
+    source: rfc7568
+  quic:
+    question: Which key exchange group does the endpoint choose over QUIC (HTTP/3)?
+    engine: quic
+    offer: modern
+    profile: targeted
+    source: [rfc9000, rfc9001]
+
+
+ssh:
+  # The hybrid exchange run to the server's reply on the KEXINIT connection.
+  exchange: {value: mlkem768x25519-sha256, help: "Parts in wire order: ML-KEM-768 then X25519.", source: rfc10042}
+  reply_share_bytes: {value: 1120, help: "ML-KEM-768 ciphertext (1088) plus X25519 (32).", source: rfc10042}
+
+# QUIC version 1 Initial packet protection (RFC 9001 section 5.2).
+quic:
+  version: {value: 0x00000001, source: rfc9000}
+  initial_salt: {value: 38762cf7f55934b34d179ae6a4c80cadccbb7f0a, source: rfc9001}
+  min_datagram: {value: 1200, source: rfc9000}
+  alpn: {value: [h3], source: rfc9000}
+
+# HPKE KEMs in ECHConfig records (DNS HTTPS ech parameter). `algorithm` is the
+# name the classifier reads.
+ech_kems:
+  0x0010: {name: "DHKEM(P-256, HKDF-SHA256)", algorithm: ECDH P-256, source: iana-hpke}
+  0x0011: {name: "DHKEM(P-384, HKDF-SHA384)", algorithm: ECDH P-384, source: iana-hpke}
+  0x0012: {name: "DHKEM(P-521, HKDF-SHA512)", algorithm: ECDH P-521, source: iana-hpke}
+  0x0016: {name: "DHKEM(secp256k1, HKDF-SHA256)", algorithm: secp256k1, source: iana-hpke}
+  0x0020: {name: "DHKEM(X25519, HKDF-SHA256)", algorithm: X25519, source: iana-hpke}
+  0x0021: {name: "DHKEM(X448, HKDF-SHA512)", algorithm: X448, source: iana-hpke}
+  0x0030: {name: X25519Kyber768Draft00, algorithm: Kyber768 X25519, source: iana-hpke}
+  0x0040: {name: ML-KEM-512, algorithm: ML-KEM-512, source: iana-hpke}
+  0x0041: {name: ML-KEM-768, algorithm: ML-KEM-768, source: iana-hpke}
+  0x0042: {name: ML-KEM-1024, algorithm: ML-KEM-1024, source: iana-hpke}
+  0x0050: {name: MLKEM768-P256, algorithm: ML-KEM-768 ECDH P-256, source: iana-hpke}
+  0x0051: {name: MLKEM1024-P384, algorithm: ML-KEM-1024 ECDH P-384, source: iana-hpke}
+  0x647A: {name: X-Wing, algorithm: ML-KEM-768 X25519, source: iana-hpke}

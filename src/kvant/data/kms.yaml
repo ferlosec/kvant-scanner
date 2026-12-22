@@ -1,0 +1,114 @@
+# Key types reported by key management services, mapped to the name the
+# classifier reads and the role it is classified in. Read-only inventories use
+# this file; an unlisted type is reported as unknown with the raw value.
+meta:
+  updated: 2026-12-22
+
+gcp:
+  GOOGLE_SYMMETRIC_ENCRYPTION: {algorithm: AES-256-GCM, role: cipher, source: gcp-kms-algorithms}
+  AES_128_GCM: {algorithm: AES-128-GCM, role: cipher, source: gcp-kms-algorithms}
+  AES_256_GCM: {algorithm: AES-256-GCM, role: cipher, source: gcp-kms-algorithms}
+  AES_128_CBC: {algorithm: AES-128-CBC, role: cipher, source: gcp-kms-algorithms}
+  AES_256_CBC: {algorithm: AES-256-CBC, role: cipher, source: gcp-kms-algorithms}
+  AES_128_CTR: {algorithm: AES-128-CTR, role: cipher, source: gcp-kms-algorithms}
+  AES_256_CTR: {algorithm: AES-256-CTR, role: cipher, source: gcp-kms-algorithms}
+  RSA_SIGN_PSS_2048_SHA256: {algorithm: RSA-2048, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_PSS_3072_SHA256: {algorithm: RSA-3072, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_PSS_4096_SHA256: {algorithm: RSA-4096, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_PSS_4096_SHA512: {algorithm: RSA-4096, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_PKCS1_2048_SHA256: {algorithm: RSA-2048, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_PKCS1_3072_SHA256: {algorithm: RSA-3072, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_PKCS1_4096_SHA256: {algorithm: RSA-4096, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_PKCS1_4096_SHA512: {algorithm: RSA-4096, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_RAW_PKCS1_2048: {algorithm: RSA-2048, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_RAW_PKCS1_3072: {algorithm: RSA-3072, role: signature, source: gcp-kms-algorithms}
+  RSA_SIGN_RAW_PKCS1_4096: {algorithm: RSA-4096, role: signature, source: gcp-kms-algorithms}
+  RSA_DECRYPT_OAEP_2048_SHA256: {algorithm: RSA-2048, role: kex, source: gcp-kms-algorithms}
+  RSA_DECRYPT_OAEP_3072_SHA256: {algorithm: RSA-3072, role: kex, source: gcp-kms-algorithms}
+  RSA_DECRYPT_OAEP_4096_SHA256: {algorithm: RSA-4096, role: kex, source: gcp-kms-algorithms}
+  RSA_DECRYPT_OAEP_4096_SHA512: {algorithm: RSA-4096, role: kex, source: gcp-kms-algorithms}
+  RSA_DECRYPT_OAEP_2048_SHA1: {algorithm: RSA-2048, role: kex, source: gcp-kms-algorithms}
+  RSA_DECRYPT_OAEP_3072_SHA1: {algorithm: RSA-3072, role: kex, source: gcp-kms-algorithms}
+  RSA_DECRYPT_OAEP_4096_SHA1: {algorithm: RSA-4096, role: kex, source: gcp-kms-algorithms}
+  EC_SIGN_P256_SHA256: {algorithm: ECDSA P-256, role: signature, source: gcp-kms-algorithms}
+  EC_SIGN_P384_SHA384: {algorithm: ECDSA P-384, role: signature, source: gcp-kms-algorithms}
+  EC_SIGN_SECP256K1_SHA256: {algorithm: ECDSA secp256k1, role: signature, source: gcp-kms-algorithms}
+  EC_SIGN_ED25519: {algorithm: Ed25519, role: signature, source: gcp-kms-algorithms}
+  HMAC_SHA256: {algorithm: HMAC-SHA256, role: mac, source: gcp-kms-algorithms}
+  HMAC_SHA1: {algorithm: HMAC-SHA1, role: mac, source: gcp-kms-algorithms}
+  HMAC_SHA384: {algorithm: HMAC-SHA384, role: mac, source: gcp-kms-algorithms}
+  HMAC_SHA512: {algorithm: HMAC-SHA512, role: mac, source: gcp-kms-algorithms}
+  HMAC_SHA224: {algorithm: HMAC-SHA224, role: mac, source: gcp-kms-algorithms}
+  PQ_SIGN_ML_DSA_44: {algorithm: ML-DSA-44, role: signature, source: gcp-kms-algorithms}
+  PQ_SIGN_ML_DSA_65: {algorithm: ML-DSA-65, role: signature, source: gcp-kms-algorithms}
+  PQ_SIGN_ML_DSA_87: {algorithm: ML-DSA-87, role: signature, source: gcp-kms-algorithms}
+  PQ_SIGN_ML_DSA_44_EXTERNAL_MU: {algorithm: ML-DSA-44, role: signature, source: gcp-kms-algorithms}
+  PQ_SIGN_ML_DSA_65_EXTERNAL_MU: {algorithm: ML-DSA-65, role: signature, source: gcp-kms-algorithms}
+  PQ_SIGN_ML_DSA_87_EXTERNAL_MU: {algorithm: ML-DSA-87, role: signature, source: gcp-kms-algorithms}
+  PQ_SIGN_SLH_DSA_SHA2_128S: {algorithm: SLH-DSA-SHA2-128s, role: signature, source: gcp-kms-algorithms}
+  PQ_SIGN_HASH_SLH_DSA_SHA2_128S_SHA256: {algorithm: SLH-DSA-SHA2-128s, role: signature, source: gcp-kms-algorithms}
+  ML_KEM_768: {algorithm: ML-KEM-768, role: kex, source: gcp-kms-algorithms}
+  ML_KEM_1024: {algorithm: ML-KEM-1024, role: kex, source: gcp-kms-algorithms}
+  KEM_XWING: {algorithm: ML-KEM-768 X25519, role: kex, source: [gcp-kms-algorithms, iana-hpke]}
+  KEM_ECDH_P256: {algorithm: ECDH P-256, role: kex, source: gcp-kms-algorithms}
+  KEM_ECDH_P384: {algorithm: ECDH P-384, role: kex, source: gcp-kms-algorithms}
+
+# Azure Key Vault: kty plus curve or size.
+azure:
+  RSA: {algorithm: "RSA-{key_size}", role: signature, source: azure-kv-keys}
+  RSA-HSM: {algorithm: "RSA-{key_size}", role: signature, source: azure-kv-keys}
+  EC: {algorithm: "ECDSA {crv}", role: signature, source: azure-kv-keys}
+  EC-HSM: {algorithm: "ECDSA {crv}", role: signature, source: azure-kv-keys}
+  oct: {algorithm: "AES-{key_size}", role: cipher, source: azure-kv-keys}
+  oct-HSM: {algorithm: "AES-{key_size}", role: cipher, source: azure-kv-keys}
+
+# Vault transit key types.
+vault:
+  aes128-gcm96: {algorithm: AES-128-GCM, role: cipher, source: vault-transit}
+  aes256-gcm96: {algorithm: AES-256-GCM, role: cipher, source: vault-transit}
+  chacha20-poly1305: {algorithm: ChaCha20-Poly1305, role: cipher, source: vault-transit}
+  ed25519: {algorithm: Ed25519, role: signature, source: vault-transit}
+  ecdsa-p256: {algorithm: ECDSA P-256, role: signature, source: vault-transit}
+  ecdsa-p384: {algorithm: ECDSA P-384, role: signature, source: vault-transit}
+  ecdsa-p521: {algorithm: ECDSA P-521, role: signature, source: vault-transit}
+  rsa-2048: {algorithm: RSA-2048, role: signature, source: vault-transit}
+  rsa-3072: {algorithm: RSA-3072, role: signature, source: vault-transit}
+  rsa-4096: {algorithm: RSA-4096, role: signature, source: vault-transit}
+  hmac: {algorithm: HMAC-SHA256, role: mac, source: vault-transit}
+  aes128-cmac: {algorithm: AES-128-CMAC, role: mac, source: vault-transit}
+  aes256-cmac: {algorithm: AES-256-CMAC, role: mac, source: vault-transit}
+  ml-dsa: {algorithm: "ML-DSA-{parameter_set}", role: signature, source: vault-transit}
+  slh-dsa: {algorithm: "SLH-DSA-{parameter_set}", role: signature, source: vault-transit}
+  hybrid: {algorithm: "ML-DSA-{parameter_set} {hybrid_key_type_ec}", role: signature, source: vault-transit}
+
+# cert-manager Certificate spec.privateKey.algorithm.
+cert_manager:
+  RSA: {algorithm: "RSA-{size}", default_size: 2048, role: signature, source: cert-manager-api}
+  ECDSA: {algorithm: "ECDSA P-{size}", default_size: 256, role: signature, source: cert-manager-api}
+  Ed25519: {algorithm: Ed25519, role: signature, source: cert-manager-api}
+
+# JWK key types and JOSE algorithm names.
+jwk:
+  RSA: {algorithm: "RSA-{bits}", role: signature, source: rfc7518}
+  EC: {algorithm: "ECDSA {crv}", role: signature, source: rfc7518}
+  OKP: {algorithm: "{crv}", role: signature, source: rfc7517}
+  AKP: {algorithm: "{alg}", role: signature, source: cose-dilithium}
+  oct: {algorithm: "HMAC", role: mac, source: rfc7518}
+jose_algs:
+  RS256: {algorithm: RSA SHA-256, role: signature, source: rfc7518}
+  RS384: {algorithm: RSA SHA-384, role: signature, source: rfc7518}
+  RS512: {algorithm: RSA SHA-512, role: signature, source: rfc7518}
+  PS256: {algorithm: RSA-PSS SHA-256, role: signature, source: rfc7518}
+  PS384: {algorithm: RSA-PSS SHA-384, role: signature, source: rfc7518}
+  PS512: {algorithm: RSA-PSS SHA-512, role: signature, source: rfc7518}
+  ES256: {algorithm: ECDSA P-256 SHA-256, role: signature, source: rfc7518}
+  ES384: {algorithm: ECDSA P-384 SHA-384, role: signature, source: rfc7518}
+  ES512: {algorithm: ECDSA P-521 SHA-512, role: signature, source: rfc7518}
+  EdDSA: {algorithm: Ed25519, role: signature, source: rfc7517}
+  HS256: {algorithm: HMAC-SHA256, role: mac, source: rfc7518}
+  HS384: {algorithm: HMAC-SHA384, role: mac, source: rfc7518}
+  HS512: {algorithm: HMAC-SHA512, role: mac, source: rfc7518}
+  ML-DSA-44: {algorithm: ML-DSA-44, role: signature, source: cose-dilithium}
+  ML-DSA-65: {algorithm: ML-DSA-65, role: signature, source: cose-dilithium}
+  ML-DSA-87: {algorithm: ML-DSA-87, role: signature, source: cose-dilithium}
+  none: {algorithm: none, role: signature, source: rfc7518}

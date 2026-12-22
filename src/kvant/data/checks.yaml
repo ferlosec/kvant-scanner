@@ -1,0 +1,228 @@
+# Configuration checks that are not a single algorithm. Each produces a
+# finding with this verdict, status and scoring dimension when it fires.
+#   status: counted (affects scores) | informational
+#   algorithm: false   the check is a transport setting, not an algorithm or a
+#                      protocol version: a standards requirement covers it only
+#                      when the requirement names the check, it does not decide
+#                      the verdict of the asset, and its severity is `severity`
+meta:
+  updated: 2026-12-21
+
+checks:
+  tls13-missing:
+    title: TLS 1.3 refused
+    verdict: vulnerable
+    status: counted
+    dimension: key_exchange
+    reason: Post-quantum key exchange is defined for TLS 1.3 only; without it the endpoint cannot negotiate one.
+    source: [rfc8446, nist-sp800-52-r2]
+  pq-supported-not-negotiated:
+    title: Post-quantum group supported but not negotiated by a typical client
+    verdict: vulnerable
+    status: counted
+    dimension: key_exchange
+    reason: The server accepts a PQ group but a current client still ends up with classical key exchange.
+    source: [cloudflare-pqc-support, rfc8446]
+  pq-not-preferred:
+    title: Server does not prefer post-quantum groups
+    verdict: hybrid
+    status: informational
+    dimension: key_exchange
+    reason: Clients that list a classical group first will get classical key exchange.
+    source: rfc8446
+  hsts-missing:
+    algorithm: false
+    severity: medium
+    title: HSTS header missing
+    verdict: weak
+    status: counted
+    dimension: protocol_hygiene
+    reason: Without HSTS a network attacker can strip TLS from first visits.
+    source: rfc6797
+  hsts-short:
+    algorithm: false
+    severity: low
+    title: HSTS max-age under one year
+    verdict: weak
+    status: informational
+    dimension: protocol_hygiene
+    reason: Short HSTS lifetimes leave gaps between visits.
+    source: rfc6797
+    threshold_seconds: 31536000
+  ocsp-not-stapled:
+    title: OCSP response not stapled
+    verdict: unknown
+    status: informational
+    dimension: certificate_chain
+    reason: Clients must contact the CA to check revocation, or skip the check.
+    source: rfc6066
+  cert-expired:
+    title: Certificate expired
+    verdict: weak
+    status: counted
+    dimension: certificate_chain
+    reason: An expired certificate gives no authentication.
+    source: cabf-br
+  cert-expiring:
+    title: Certificate expires soon
+    verdict: unknown
+    status: informational
+    dimension: certificate_chain
+    reason: Renewal is due; the replacement is a chance to change key type.
+    source: kvant-method
+  cert-long-lifetime:
+    title: Certificate lifetime above the public TLS limit
+    verdict: unknown
+    status: informational
+    dimension: certificate_chain
+    reason: Long-lived certificates slow algorithm migration.
+    source: cabf-br
+  cert-self-signed:
+    title: Self-signed certificate
+    verdict: unknown
+    status: informational
+    dimension: certificate_chain
+    reason: Clients cannot verify the server through a public CA; often internal.
+    source: cabf-br
+  suite-order-client:
+    title: Server follows client cipher suite order
+    verdict: unknown
+    status: informational
+    dimension: protocol_hygiene
+    reason: The server cannot steer clients away from older suites it still accepts.
+    source: nist-sp800-52-r2
+  ssh-no-strict-kex:
+    title: SSH strict key exchange not offered
+    verdict: weak
+    status: informational
+    dimension: protocol_hygiene
+    reason: Strict KEX closes the Terrapin prefix-truncation attack.
+    source: openssh-release-notes
+  ike-weak-accepted:
+    title: IKEv2 responder accepts legacy proposals
+    verdict: weak
+    status: counted
+    dimension: protocol_hygiene
+    reason: The responder accepted 3DES/DES, SHA-1 or MD5 with a 768/1024-bit MODP group.
+    source: rfc8247
+  ike-no-mlkem:
+    title: IKEv2 responder did not select ML-KEM additional key exchange
+    verdict: vulnerable
+    status: counted
+    dimension: key_exchange
+    reason: The IKE SA is protected by classical key exchange only.
+    source: [rfc9370, iana-ikev2-ke-csv]
+  http3-advertised:
+    title: HTTP/3 (QUIC) advertised, QUIC handshake inconclusive
+    verdict: unknown
+    status: informational
+    dimension: inventory_coverage
+    reason: QUIC carries TLS 1.3 inside UDP. The QUIC Initial probe got no usable answer.
+    source: [rfc9000, rfc7838, rfc9460]
+  scan-incomplete:
+    title: Endpoint could not be fully scanned
+    verdict: unknown
+    status: counted
+    dimension: inventory_coverage
+    reason: Some probes failed; the inventory for this endpoint is incomplete.
+    source: kvant-method
+  pq-enforced:
+    title: Post-quantum key exchange enforced
+    verdict: safe
+    status: informational
+    dimension: key_exchange
+    reason: Classical-only TLS 1.3 offers, TLS 1.2 and older versions were all refused with an explicit alert.
+    source: [rfc8446, kvant-method]
+  classical-fallback:
+    title: Classical fallback accepted
+    verdict: vulnerable
+    status: counted
+    dimension: key_exchange
+    tier: offered
+    reason: A client offering only classical groups still connects and gets classical key exchange.
+    source: [rfc8446, kvant-method]
+  pq-needs-retry:
+    title: Post-quantum key exchange needs a HelloRetryRequest
+    verdict: hybrid
+    status: informational
+    dimension: key_exchange
+    reason: The server asked for a post-quantum key share in a HelloRetryRequest instead of using the share sent.
+    source: rfc8446
+  large-hello:
+    title: PQ ClientHello fails on this path
+    verdict: vulnerable
+    status: counted
+    dimension: key_exchange
+    reason: The ClientHello carrying an ML-KEM share got no answer while a smaller ClientHello did.
+    source: [cloudflare-pqc-support, apple-pq-tls]
+  backends-inconsistent:
+    title: Backends disagree
+    verdict: vulnerable
+    status: counted
+    dimension: consistency
+    reason: Addresses behind the same name gave different key exchange or certificate results.
+    source: kvant-method
+  chain-invalid:
+    title: Chain does not validate
+    verdict: vulnerable
+    status: counted
+    dimension: certificate_chain
+    reason: The chain did not validate against the trust store used; it was kept and audited.
+    source: [rfc5280, mozilla-ca-bundle]
+  chain-private:
+    title: Private PKI
+    verdict: hybrid
+    status: informational
+    dimension: certificate_chain
+    reason: The chain validates only against the CA file given, not the public trust store.
+    source: [rfc5280, mozilla-ca-bundle]
+  mldsa-available:
+    title: ML-DSA authentication available
+    verdict: safe
+    status: informational
+    dimension: authentication
+    reason: The endpoint completed a handshake with an ML-DSA signature when only ML-DSA schemes were offered.
+    source: nist-fips-204
+  ech-advertised:
+    title: Encrypted Client Hello advertised
+    verdict: hybrid
+    status: informational
+    dimension: protocol_hygiene
+    reason: DNS HTTPS records carry an ECH configuration.
+    source: [rfc9849, rfc9460]
+  quic-kx:
+    title: HTTP/3 key exchange
+    verdict: hybrid
+    status: informational
+    dimension: key_exchange
+    reason: The endpoint answered a QUIC Initial packet.
+    source: [rfc9000, rfc9001]
+  ssh-classical-fallback:
+    title: SSH classical fallback accepted
+    verdict: vulnerable
+    status: counted
+    dimension: key_exchange
+    tier: offered
+    reason: The server's KEXINIT also lists classical key exchange, so clients without PQ support connect with it.
+    source: [rfc4253, rfc10042]
+  plaintext-accepted:
+    title: Plaintext service answers
+    verdict: weak
+    status: counted
+    dimension: protocol_hygiene
+    reason: The service answered a standard client greeting without TLS.
+    source: [redis-tls, kafka-security, rabbitmq-tls, mongodb-hello]
+  tls-not-offered:
+    title: TLS not offered
+    verdict: weak
+    status: counted
+    dimension: protocol_hygiene
+    reason: The server refused the protocol's TLS request or does not announce TLS.
+    source: [postgres-protocol, mysql-protocol, ms-tds-prelogin]
+  tls-required:
+    title: Encryption required by the server
+    verdict: hybrid
+    status: informational
+    dimension: protocol_hygiene
+    reason: The server announces before login that it requires encryption.
+    source: ms-tds-prelogin

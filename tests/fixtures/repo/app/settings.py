@@ -1,0 +1,2 @@
+KEY_BITS = 1024
+HASH_NAME = "sha1"

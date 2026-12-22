@@ -1,0 +1,28 @@
+# ISO/IEC 27001:2022, Annex A control 8.24 (Use of cryptography). The 2013
+# edition's certificates stopped being valid on 31 October 2025. The standard
+# names no algorithms and sets no post-quantum date. The text below is KVANT's
+# summary, not the standard's wording.
+meta:
+  updated: 2026-12-22
+
+standards:
+  iso-27001: {name: ISO 27001, version: "ISO/IEC 27001:2022", jurisdiction: Global, source: [iso-27001-2022]}
+
+requirements:
+  - id: iso-crypto-rules
+    standard: iso-27001
+    control: "A.8.24"
+    text: Rules for the effective use of cryptography, including key management, are defined and implemented. Broken algorithms and retired protocols in use fall short of that.
+    action: required
+    date: 2025-10-31
+    verdicts: [weak]
+    source: iso-27001-2022
+  - id: iso-crypto-quantum
+    standard: iso-27001
+    control: "A.8.24"
+    text: The cryptography rules are expected to track current threats. Classical key exchange and signatures belong in that assessment. No date is set by the standard.
+    action: review
+    date:
+    verdicts: [vulnerable]
+    dimensions: [key_exchange, authentication, certificate_chain]
+    source: iso-27001-2022

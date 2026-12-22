@@ -1,0 +1,606 @@
+# Algorithm classification.
+#
+#   quantum:  shor     broken by Shor's algorithm on a cryptographically
+#                      relevant quantum computer (classical public key)
+#             grover   symmetric or hash; Grover gives at most a square-root
+#                      speed-up, sizes below decide
+#             pq       designed to resist known quantum attacks
+#             none     not a cryptographic algorithm in the quantum sense
+#   verdict:  default verdict before rules: weak | vulnerable | unknown | hybrid | safe
+#   rules:    first matching rule wins; conditions on parameters
+#             (bits_lt, curve_in, curve_bits_lt, mode_in, hash_in, size_in, flag)
+#   legacy:   true when the algorithm is not broken but standards discourage it;
+#             costs points under protocol hygiene, verdict unchanged
+#   standardised_pq: true for NIST-standardised post-quantum algorithms
+meta:
+  updated: 2026-12-21
+
+curves:
+  P-192: {bits: 96, source: nist-sp800-57-p1-r5}
+  P-224: {bits: 112, source: nist-sp800-57-p1-r5}
+  P-256: {bits: 128, source: nist-sp800-57-p1-r5}
+  P-384: {bits: 192, source: nist-sp800-57-p1-r5}
+  P-521: {bits: 256, source: nist-sp800-57-p1-r5}
+  X25519: {bits: 128, source: nist-sp800-57-p1-r5}
+  X448: {bits: 224, source: nist-sp800-57-p1-r5}
+  secp256k1: {bits: 128, source: nist-sp800-57-p1-r5}
+  small-prime-curve: {bits: 96, source: iana-tls-groups-csv}
+  binary-curve: {bits: 112, source: iana-tls-groups-csv}
+  brainpool: {bits: 128, source: iana-tls-groups-csv}
+
+algorithms:
+  # ---- Post-quantum ----
+  ML-KEM:
+    name: "ML-KEM-{size}"
+    primitive: kem
+    quantum: pq
+    verdict: safe
+    standardised_pq: true
+    reason: FIPS 203 module-lattice KEM.
+    source: nist-fips-203
+  KYBER-DRAFT:
+    name: "Kyber-{size} (pre-standard draft)"
+    primitive: kem
+    quantum: pq
+    verdict: safe
+    legacy: true
+    reason: Pre-standard Kyber code point, obsoleted by ML-KEM.
+    source: iana-tls-groups-csv
+  SNTRUP761:
+    name: sntrup761
+    primitive: kem
+    quantum: pq
+    verdict: safe
+    reason: Streamlined NTRU Prime; post-quantum, not a NIST standard.
+    source: [iana-ssh-kex-csv, openssh-release-notes]
+  FRODOKEM:
+    name: "FrodoKEM-{size}"
+    primitive: kem
+    quantum: pq
+    verdict: safe
+    reason: Post-quantum KEM, not a NIST standard.
+    source: liboqs
+  HQC:
+    name: "HQC-{size}"
+    primitive: kem
+    quantum: pq
+    verdict: safe
+    reason: Post-quantum KEM selected by NIST in 2025, standard not final.
+    source: liboqs
+  MCELIECE:
+    name: Classic McEliece
+    primitive: kem
+    quantum: pq
+    verdict: safe
+    reason: Post-quantum code-based KEM, not a NIST standard.
+    source: liboqs
+  ML-DSA:
+    name: "ML-DSA-{size}"
+    primitive: signature
+    quantum: pq
+    verdict: safe
+    standardised_pq: true
+    reason: FIPS 204 module-lattice signature.
+    source: nist-fips-204
+  DILITHIUM-DRAFT:
+    name: "Dilithium{level} (pre-standard)"
+    primitive: signature
+    quantum: pq
+    verdict: safe
+    legacy: true
+    reason: Pre-standard Dilithium, superseded by ML-DSA.
+    source: liboqs
+  SLH-DSA:
+    name: SLH-DSA
+    primitive: signature
+    quantum: pq
+    verdict: safe
+    standardised_pq: true
+    reason: FIPS 205 stateless hash-based signature.
+    source: nist-fips-205
+  LMS:
+    name: LMS/HSS
+    primitive: signature
+    quantum: pq
+    verdict: safe
+    standardised_pq: true
+    reason: Stateful hash-based signature (SP 800-208); state must never be reused.
+    source: nist-sp800-208
+  XMSS:
+    name: XMSS
+    primitive: signature
+    quantum: pq
+    verdict: safe
+    standardised_pq: true
+    reason: Stateful hash-based signature (SP 800-208); state must never be reused.
+    source: nist-sp800-208
+  FALCON:
+    name: "Falcon-{size}"
+    primitive: signature
+    quantum: pq
+    verdict: safe
+    reason: Post-quantum signature; FIPS 206 (FN-DSA) not final.
+    source: liboqs
+
+  # ---- Classical public key: broken by Shor ----
+  X25519:
+    name: X25519
+    primitive: kex
+    quantum: shor
+    verdict: vulnerable
+    reason: Elliptic-curve Diffie-Hellman; recoverable by Shor's algorithm.
+    source: [nist-ir-8547, iana-tls-groups-csv]
+  X448:
+    name: X448
+    primitive: kex
+    quantum: shor
+    verdict: vulnerable
+    reason: Elliptic-curve Diffie-Hellman; recoverable by Shor's algorithm.
+    source: [nist-ir-8547, iana-tls-groups-csv]
+  ECDH:
+    name: "ECDH {curve}"
+    primitive: kex
+    quantum: shor
+    verdict: vulnerable
+    takes: [curve, bits]
+    rules:
+      - when: {curve_bits_lt: 112}
+        verdict: weak
+        reason: Curve below 112-bit classical security.
+        source: nist-sp800-131a-r2
+      - when: {curve_in: [binary-curve, small-prime-curve]}
+        verdict: weak
+        reason: Deprecated curve family.
+        source: iana-tls-groups-csv
+    reason: Elliptic-curve Diffie-Hellman; recoverable by Shor's algorithm.
+    source: [nist-ir-8547, nist-sp800-57-p1-r5]
+  EC:
+    name: "EC {curve}"
+    names_by_role: {kex: "ECDH {curve}", signature: "ECDSA {curve}"}
+    primitive: [kex, signature]
+    quantum: shor
+    verdict: vulnerable
+    takes: [curve, bits]
+    rules:
+      - when: {curve_bits_lt: 112}
+        verdict: weak
+        reason: Curve below 112-bit classical security.
+        source: nist-sp800-131a-r2
+      - when: {curve_in: [binary-curve, small-prime-curve]}
+        verdict: weak
+        reason: Deprecated curve family.
+        source: iana-tls-groups-csv
+    reason: Elliptic-curve key; recoverable by Shor's algorithm.
+    source: [nist-ir-8547, nist-sp800-57-p1-r5]
+  ECDSA:
+    name: "ECDSA {curve}"
+    primitive: signature
+    quantum: shor
+    verdict: vulnerable
+    takes: [curve, bits]
+    rules:
+      - when: {curve_bits_lt: 112}
+        verdict: weak
+        reason: Curve below 112-bit classical security.
+        source: nist-sp800-131a-r2
+    reason: Elliptic-curve signature; forgeable once a quantum computer recovers the key.
+    source: [nist-ir-8547]
+  ED25519:
+    name: Ed25519
+    primitive: signature
+    quantum: shor
+    verdict: vulnerable
+    reason: Edwards-curve signature; recoverable by Shor's algorithm.
+    source: [nist-ir-8547, iana-ssh-pubkey-csv]
+  ED448:
+    name: Ed448
+    primitive: signature
+    quantum: shor
+    verdict: vulnerable
+    reason: Edwards-curve signature; recoverable by Shor's algorithm.
+    source: [nist-ir-8547]
+  RSA:
+    name: "RSA-{bits}"
+    primitive: [pke, signature, kex]
+    quantum: shor
+    verdict: vulnerable
+    takes: [bits]
+    rules:
+      - when: {flag: ssh_rsa_sha1}
+        verdict: weak
+        reason: The ssh-rsa signature algorithm signs with SHA-1; OpenSSH disabled it by default in 8.8.
+        source: [openssh-release-notes, rfc9142]
+      - when: {bits_lt: 2048}
+        verdict: weak
+        reason: RSA below 2048 bits is disallowed.
+        source: nist-sp800-131a-r2
+    reason: Integer factorisation; broken by Shor's algorithm at any key size.
+    source: [nist-ir-8547]
+  DSA:
+    name: DSA
+    primitive: signature
+    quantum: shor
+    verdict: weak
+    reason: DSA signature generation is no longer approved and is removed from current SSH and TLS stacks.
+    source: [nist-sp800-131a-r2, openssh-release-notes]
+  DH:
+    name: "DH-{bits}"
+    primitive: kex
+    quantum: shor
+    verdict: vulnerable
+    takes: [bits]
+    rules:
+      - when: {bits_lt: 2048}
+        verdict: weak
+        reason: Finite-field DH below 2048 bits.
+        source: [nist-sp800-131a-r2, rfc9142]
+    reason: Finite-field Diffie-Hellman; recoverable by Shor's algorithm.
+    source: [nist-ir-8547]
+  SM2:
+    name: SM2
+    primitive: [kex, signature]
+    quantum: shor
+    verdict: vulnerable
+    reason: Elliptic-curve scheme; recoverable by Shor's algorithm.
+    source: iana-tls-groups-csv
+  SRP:
+    name: SRP
+    primitive: kex
+    quantum: shor
+    verdict: vulnerable
+    reason: Discrete-log based password key exchange.
+    source: iana-tls-ciphers-csv
+  KRB5:
+    name: Kerberos
+    primitive: kex
+    quantum: grover
+    verdict: unknown
+    reason: Security depends on the Kerberos realm's own algorithms, not visible here.
+    source: iana-tls-ciphers-csv
+  PSK:
+    name: Pre-shared key
+    primitive: kex
+    quantum: grover
+    verdict: safe
+    legacy: true
+    reason: Symmetric pre-shared key; quantum resistance depends on key strength and handling.
+    source: iana-tls-ciphers-csv
+  GOST:
+    name: GOST
+    primitive: [kex, cipher, signature]
+    quantum: shor
+    verdict: vulnerable
+    reason: GOST suites use elliptic-curve key agreement.
+    source: iana-tls-ciphers-csv
+  ANON:
+    name: Anonymous (no authentication)
+    primitive: signature
+    quantum: none
+    verdict: weak
+    reason: "No server authentication: an on-path attacker can impersonate the server."
+    source: [iana-tls-ciphers-csv, nist-sp800-52-r2]
+  EXPORT:
+    name: Export-grade
+    primitive: kex
+    quantum: none
+    verdict: weak
+    reason: Export-grade key sizes are broken today.
+    source: [iana-tls-ciphers-csv, nist-sp800-52-r2]
+
+  # ---- Symmetric ciphers ----
+  AES:
+    name: "AES-{bits}-{mode}"
+    primitive: cipher
+    quantum: grover
+    verdict: safe
+    takes: [bits, mode]
+    rules:
+      - when: {mode_in: [ecb]}
+        verdict: weak
+        reason: ECB mode leaks plaintext structure.
+        source: nist-sp800-131a-r2
+    reason: AES is not expected to need replacing for the quantum transition; AES-256 for CNSA 2.0.
+    source: [nist-ir-8547, fips-197]
+  CHACHA20:
+    name: ChaCha20-Poly1305
+    primitive: cipher
+    quantum: grover
+    verdict: safe
+    reason: 256-bit key stream cipher with AEAD.
+    source: iana-tls-ciphers-csv
+  CAMELLIA:
+    name: "Camellia-{bits}"
+    primitive: cipher
+    quantum: grover
+    verdict: safe
+    legacy: true
+    reason: Sound cipher, not approved by NIST; no TLS 1.3 suites.
+    source: iana-tls-ciphers-csv
+  ARIA:
+    name: "ARIA-{bits}"
+    primitive: cipher
+    quantum: grover
+    verdict: safe
+    legacy: true
+    reason: Sound cipher, not approved by NIST; no TLS 1.3 suites.
+    source: iana-tls-ciphers-csv
+  SEED:
+    name: SEED
+    primitive: cipher
+    quantum: grover
+    verdict: safe
+    legacy: true
+    reason: 128-bit cipher, discouraged in TLS.
+    source: iana-tls-ciphers-csv
+  SM4:
+    name: SM4
+    primitive: cipher
+    quantum: grover
+    verdict: safe
+    legacy: true
+    reason: 128-bit cipher, not approved by NIST.
+    source: iana-tls-ciphers-csv
+  3DES:
+    name: 3DES
+    primitive: cipher
+    quantum: grover
+    verdict: weak
+    reason: 64-bit block (Sweet32); disallowed for encryption after 2023.
+    source: nist-sp800-131a-r2
+  DES:
+    name: DES
+    primitive: cipher
+    quantum: grover
+    verdict: weak
+    reason: "56-bit key: the whole key space can be searched. Disallowed (SP 800-131A)."
+    source: nist-sp800-131a-r2
+  RC4:
+    name: RC4
+    primitive: cipher
+    quantum: grover
+    verdict: weak
+    reason: Prohibited in TLS (RFC 7465).
+    source: rfc7465
+  RC2:
+    name: RC2
+    primitive: cipher
+    quantum: grover
+    verdict: weak
+    reason: Broken legacy cipher.
+    source: iana-tls-ciphers-csv
+  BLOWFISH:
+    name: Blowfish
+    primitive: cipher
+    quantum: grover
+    verdict: weak
+    reason: 64-bit block cipher.
+    source: iana-ssh-enc-csv
+  IDEA:
+    name: IDEA
+    primitive: cipher
+    quantum: grover
+    verdict: weak
+    reason: 64-bit block cipher, removed from TLS 1.2.
+    source: iana-tls-ciphers-csv
+  CAST:
+    name: CAST
+    primitive: cipher
+    quantum: grover
+    verdict: weak
+    reason: 64-bit block cipher.
+    source: iana-ssh-enc-csv
+  NULL-CIPHER:
+    name: NULL (no encryption)
+    primitive: cipher
+    quantum: none
+    verdict: weak
+    reason: Traffic is not encrypted.
+    source: iana-tls-ciphers-csv
+
+  # ---- Hashes, MACs, KDFs ----
+  SHA2:
+    name: "SHA-{bits}"
+    primitive: hash
+    quantum: grover
+    verdict: safe
+    takes: [bits]
+    reason: SHA-2 remains approved; CNSA 2.0 lists SHA-384 and SHA-512.
+    source: [nist-ir-8547, fips-180-4]
+  SHA3:
+    name: "SHA3-{bits}"
+    primitive: hash
+    quantum: grover
+    verdict: safe
+    takes: [bits]
+    reason: SHA-3 remains approved.
+    source: nist-ir-8547
+  SHAKE:
+    name: "SHAKE{bits}"
+    primitive: hash
+    quantum: grover
+    verdict: safe
+    reason: SHA-3 extendable-output function.
+    source: nist-ir-8547
+  SHA1:
+    name: SHA-1
+    primitive: hash
+    quantum: grover
+    verdict: weak
+    reason: "Not collision resistant: collisions have been produced in practice. Disallowed for digital signatures (SP 800-131A), deprecated in TLS signatures (RFC 9155)."
+    source: [nist-sp800-131a-r2, rfc9155]
+  MD5:
+    name: MD5
+    primitive: hash
+    quantum: grover
+    verdict: weak
+    reason: "Not collision resistant: two inputs with the same digest are cheap to produce. Deprecated in TLS signatures (RFC 9155)."
+    source: [rfc9155, rfc1321]
+  MD4:
+    name: MD4
+    primitive: hash
+    quantum: grover
+    verdict: weak
+    reason: "Not collision resistant: collisions are cheap to produce."
+    source: rfc1321
+  RIPEMD160:
+    name: RIPEMD-160
+    primitive: hash
+    quantum: grover
+    verdict: safe
+    legacy: true
+    reason: Not approved by NIST.
+    source: iana-tls-sigschemes-csv
+  BLAKE2:
+    name: BLAKE2
+    primitive: hash
+    quantum: grover
+    verdict: safe
+    reason: Modern hash, not NIST-approved.
+    source: python-hashlib
+  BLAKE3:
+    name: BLAKE3
+    primitive: hash
+    quantum: grover
+    verdict: safe
+    reason: Modern hash, not NIST-approved.
+    source: rust-ring
+  SM3:
+    name: SM3
+    primitive: hash
+    quantum: grover
+    verdict: safe
+    legacy: true
+    reason: Not approved by NIST.
+    source: iana-tls-ciphers-csv
+  HMAC:
+    name: "HMAC-{hash}"
+    primitive: mac
+    quantum: grover
+    verdict: safe
+    takes: [hash]
+    rules:
+      - when: {hash_in: [md5]}
+        verdict: weak
+        reason: HMAC-MD5 is deprecated.
+        source: [rfc8247, rfc9142]
+      - when: {hash_in: [sha1]}
+        verdict: safe
+        legacy: true
+        reason: HMAC-SHA-1 is still unbroken as a MAC but discouraged.
+        source: [nist-sp800-131a-r2, rfc9142]
+    reason: HMAC with a SHA-2 hash.
+    source: nist-sp800-131a-r2
+  CMAC:
+    name: "AES-{bits}-CMAC"
+    primitive: mac
+    quantum: grover
+    verdict: safe
+    reason: CMAC over AES; a MAC keeps its strength against a quantum computer with a 128-bit or larger key.
+    source: nist-sp800-38b
+  UMAC:
+    name: "UMAC-{bits}"
+    primitive: mac
+    quantum: grover
+    verdict: safe
+    rules:
+      - when: {bits_lt: 128}
+        verdict: safe
+        legacy: true
+        reason: 64-bit tag.
+        source: openssh-sshd-config
+    reason: Universal-hash MAC.
+    source: openssh-sshd-config
+  POLY1305:
+    name: Poly1305
+    primitive: mac
+    quantum: grover
+    verdict: safe
+    reason: One-time authenticator, used with ChaCha20.
+    source: iana-tls-ciphers-csv
+  PBKDF2:
+    name: PBKDF2
+    primitive: kdf
+    quantum: grover
+    verdict: safe
+    reason: Password-based KDF; strength depends on iterations.
+    source: python-hashlib
+  BCRYPT:
+    name: bcrypt
+    primitive: kdf
+    quantum: grover
+    verdict: safe
+    reason: Password hash.
+    source: pycryptodome
+  SCRYPT:
+    name: scrypt
+    primitive: kdf
+    quantum: grover
+    verdict: safe
+    reason: Memory-hard password hash.
+    source: python-hashlib
+  ARGON2:
+    name: Argon2
+    primitive: kdf
+    quantum: grover
+    verdict: safe
+    reason: Memory-hard password hash.
+    source: pycryptodome
+
+  # ---- Protocol versions ----
+  SSLV2:
+    name: SSL 2.0
+    primitive: protocol
+    quantum: none
+    verdict: weak
+    reason: Prohibited (RFC 6176).
+    source: rfc6176
+  SSLV3:
+    name: SSL 3.0
+    primitive: protocol
+    quantum: none
+    verdict: weak
+    reason: Deprecated (RFC 7568).
+    source: rfc7568
+  TLS10:
+    name: TLS 1.0
+    primitive: protocol
+    quantum: none
+    verdict: weak
+    reason: Deprecated (RFC 8996).
+    source: rfc8996
+  TLS11:
+    name: TLS 1.1
+    primitive: protocol
+    quantum: none
+    verdict: weak
+    reason: Deprecated (RFC 8996).
+    source: rfc8996
+  TLS12:
+    name: TLS 1.2
+    primitive: protocol
+    quantum: none
+    verdict: safe
+    legacy: true
+    reason: Acceptable; post-quantum key exchange is defined for TLS 1.3 only.
+    source: [nist-sp800-52-r2, rfc8446]
+  TLS13:
+    name: TLS 1.3
+    primitive: protocol
+    quantum: none
+    verdict: safe
+    reason: Current version; required for post-quantum key exchange.
+    source: rfc8446
+  SSH1:
+    name: SSH protocol 1
+    primitive: protocol
+    quantum: none
+    verdict: weak
+    reason: Obsolete protocol.
+    source: rfc4253
+  IKEV1:
+    name: IKEv1
+    primitive: protocol
+    quantum: none
+    verdict: weak
+    reason: Deprecated in favour of IKEv2.
+    source: rfc8247

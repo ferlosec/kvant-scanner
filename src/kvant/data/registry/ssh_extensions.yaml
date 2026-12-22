@@ -1,0 +1,30 @@
+# SSH algorithm names used by implementations but not (or not only) in the
+# IANA registry. Registry entries come from ssh_*.yaml; these fill the gaps.
+meta:
+  updated: 2026-12-21
+
+names:
+  - {name: curve25519-sha256@libssh.org, kind: kex, source: [openssh-sshd-config, rfc9142]}
+  - {name: sntrup761x25519-sha512@openssh.com, kind: kex, source: openssh-release-notes}
+  - {name: mlkem768x25519-sha256, kind: kex, source: openssh-release-notes}
+  - {name: diffie-hellman-group-exchange-sha256, kind: kex, source: openssh-sshd-config}
+  - {name: kex-strict-s-v00@openssh.com, kind: marker, source: openssh-release-notes}
+  - {name: kex-strict-c-v00@openssh.com, kind: marker, source: openssh-release-notes}
+  - {name: ext-info-s, kind: marker, source: openssh-sshd-config}
+  - {name: ext-info-c, kind: marker, source: openssh-sshd-config}
+  - {name: chacha20-poly1305@openssh.com, kind: enc, source: openssh-sshd-config}
+  - {name: aes128-gcm@openssh.com, kind: enc, source: openssh-sshd-config}
+  - {name: aes256-gcm@openssh.com, kind: enc, source: openssh-sshd-config}
+  - {name: hmac-sha2-256-etm@openssh.com, kind: mac, source: openssh-sshd-config}
+  - {name: hmac-sha2-512-etm@openssh.com, kind: mac, source: openssh-sshd-config}
+  - {name: hmac-sha1-etm@openssh.com, kind: mac, source: openssh-sshd-config}
+  - {name: umac-64-etm@openssh.com, kind: mac, source: openssh-sshd-config}
+  - {name: umac-128-etm@openssh.com, kind: mac, source: openssh-sshd-config}
+  - {name: umac-64@openssh.com, kind: mac, source: openssh-sshd-config}
+  - {name: umac-128@openssh.com, kind: mac, source: openssh-sshd-config}
+  - {name: ssh-ed25519-cert-v01@openssh.com, kind: hostkey, source: openssh-sshd-config}
+  - {name: ecdsa-sha2-nistp256-cert-v01@openssh.com, kind: hostkey, source: openssh-sshd-config}
+  - {name: rsa-sha2-256-cert-v01@openssh.com, kind: hostkey, source: openssh-sshd-config}
+  - {name: rsa-sha2-512-cert-v01@openssh.com, kind: hostkey, source: openssh-sshd-config}
+  - {name: sk-ssh-ed25519@openssh.com, kind: hostkey, source: openssh-sshd-config}
+  - {name: sk-ecdsa-sha2-nistp256@openssh.com, kind: hostkey, source: openssh-sshd-config}

@@ -1,0 +1,109 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+enc:
+- name: 3des-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: blowfish-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: twofish256-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: twofish-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: twofish192-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: twofish128-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: aes256-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: aes192-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: aes128-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: serpent256-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: serpent192-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: serpent128-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: arcfour
+  ref: '[RFC 8758]'
+  source: iana-ssh-enc-csv
+- name: idea-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: cast128-cbc
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: none
+  ref: '[RFC 4253]'
+  source: iana-ssh-enc-csv
+- name: des-cbc
+  ref: '[FIPS-46-3]'
+  source: iana-ssh-enc-csv
+- name: arcfour128
+  ref: '[RFC 8758]'
+  source: iana-ssh-enc-csv
+- name: arcfour256
+  ref: '[RFC 8758]'
+  source: iana-ssh-enc-csv
+- name: aes128-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: aes192-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: aes256-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: 3des-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: blowfish-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: twofish128-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: twofish192-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: twofish256-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: serpent128-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: serpent192-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: serpent256-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: idea-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: cast128-ctr
+  ref: '[RFC 4344]'
+  source: iana-ssh-enc-csv
+- name: AEAD_AES_128_GCM
+  ref: '[RFC 5647]'
+  source: iana-ssh-enc-csv
+- name: AEAD_AES_256_GCM
+  ref: '[RFC 5647]'
+  source: iana-ssh-enc-csv
+- name: chacha20-poly1305
+  ref: '[draft-josefsson-ssh-chacha20-poly1305-openssh-01]'
+  source: iana-ssh-enc-csv

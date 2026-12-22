@@ -1,0 +1,15 @@
+# Source languages KVANT reads, by file extension.
+meta:
+  updated: 2026-12-21
+
+languages:
+  python: {extensions: [.py, .pyw], comment: ["#"], engine: ast, source: python-hashlib}
+  javascript: {extensions: [.js, .mjs, .cjs, .jsx, .ts, .tsx, .mts, .cts], comment: ["//"], engine: pattern, source: nodejs-crypto}
+  java: {extensions: [.java], comment: ["//"], engine: pattern, source: java-jca}
+  kotlin: {extensions: [.kt, .kts], comment: ["//"], engine: pattern, rules_from: java, source: java-jca}
+  go: {extensions: [.go], comment: ["//"], engine: pattern, source: go-crypto}
+  csharp: {extensions: [.cs], comment: ["//"], engine: pattern, source: dotnet-crypto}
+  c: {extensions: [.c, .h, .cc, .cpp, .cxx, .hpp, .hh, .hxx], comment: ["//"], engine: pattern, source: openssl-evp}
+  rust: {extensions: [.rs], comment: ["//"], engine: pattern, source: rust-ring}
+  php: {extensions: [.php, .phtml], comment: ["//", "#"], engine: pattern, source: php-openssl}
+  ruby: {extensions: [.rb, .rake], comment: ["#"], engine: pattern, source: ruby-openssl}

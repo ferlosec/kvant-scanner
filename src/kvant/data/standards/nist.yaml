@@ -1,0 +1,68 @@
+# NIST: IR 8547 transition timeline (final, October 2026), SP 800-131A Rev. 2
+# transitions and SP 800-52 Rev. 2 TLS versions.
+#
+# Requirement conditions (all given must hold):
+#   dimensions       finding scoring dimension
+#   verdicts         finding verdict
+#   components_any   regex matched against the finding's algorithm names
+#   components_none  regex; a match exempts the finding
+#   asset_types, exposure
+meta:
+  updated: 2026-12-21
+
+standards:
+  nist-ir-8547: {name: NIST IR 8547, version: "final (2026-10-27)", jurisdiction: US, source: nist-ir-8547}
+  nist-sp800-131a: {name: NIST SP 800-131A, version: Rev. 2, jurisdiction: US, source: nist-sp800-131a-r2}
+  nist-sp800-52: {name: NIST SP 800-52, version: Rev. 2, jurisdiction: US, source: nist-sp800-52-r2}
+
+requirements:
+  - id: nist-8547-deprecated
+    standard: nist-ir-8547
+    text: Classical public-key key establishment and signatures are deprecated after 2030.
+    action: deprecated
+    date: 2030-12-31
+    dimensions: [key_exchange, authentication, certificate_chain]
+    verdicts: [vulnerable]
+    source: nist-ir-8547
+  - id: nist-8547-disallowed
+    standard: nist-ir-8547
+    text: Classical public-key key establishment and signatures are disallowed after 2035. Combined schemes with an approved post-quantum algorithm are outside the disallowance.
+    action: disallowed
+    date: 2035-12-31
+    dimensions: [key_exchange, authentication, certificate_chain]
+    verdicts: [vulnerable]
+    source: nist-ir-8547
+  - id: nist-131a-rsa-dh-small
+    standard: nist-sp800-131a
+    text: Key establishment and signatures below 112-bit security strength are disallowed.
+    action: disallowed
+    date: 2013-12-31
+    dimensions: [key_exchange, authentication, certificate_chain]
+    verdicts: [weak]
+    components_any: 'RSA-(512|768|1024|1536)|DH-(512|768|1024|1536)|P-192|DSA'
+    source: nist-sp800-131a-r2
+  - id: nist-131a-sha1-sig
+    standard: nist-sp800-131a
+    text: SHA-1 for digital signature generation is disallowed.
+    action: disallowed
+    date: 2013-12-31
+    dimensions: [authentication, certificate_chain]
+    components_any: 'SHA-1|SHA1|ssh-rsa'
+    verdicts: [weak]
+    source: [nist-sp800-131a-r2, rfc9155]
+  - id: nist-131a-3des
+    standard: nist-sp800-131a
+    text: Three-key Triple DES encryption is disallowed after 2023.
+    action: disallowed
+    date: 2023-12-31
+    dimensions: [symmetric_hash]
+    components_any: '3DES'
+    source: nist-sp800-131a-r2
+  - id: nist-52-tls-versions
+    standard: nist-sp800-52
+    text: Servers support TLS 1.2 and, from January 2024, TLS 1.3; TLS 1.1 and older are not used.
+    action: required
+    date: 2024-01-01
+    dimensions: [protocol_hygiene, key_exchange]
+    components_any: 'SSL 2.0|SSL 3.0|TLS 1.0|TLS 1.1|tls13-missing'
+    source: nist-sp800-52-r2

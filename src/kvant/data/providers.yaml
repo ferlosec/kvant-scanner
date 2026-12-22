@@ -1,0 +1,24 @@
+# Third-party providers recognised from CNAME and MX targets. A match lists the
+# provider as a dependency of the asset; its crypto is observed only when the
+# scope allows third_party_handshake.
+meta:
+  updated: 2026-12-21
+
+providers:
+  cloudflare: {name: Cloudflare, type: cdn, cname: [".cdn.cloudflare.net"], headers: {cf-ray: ""}, source: [cloudflare-cdn-cname, cloudflare-headers]}
+  cloudfront: {name: Amazon CloudFront, type: cdn, cname: [".cloudfront.net"], headers: {x-amz-cf-id: ""}, source: [aws-cloudfront-domains, can-i-take-over-xyz, cloudfront-headers]}
+  akamai: {name: Akamai, type: cdn, cname: [".edgekey.net", ".edgesuite.net", ".akamaiedge.net", ".akamaized.net"], source: can-i-take-over-xyz}
+  fastly: {name: Fastly, type: cdn, cname: [".fastly.net", ".fastlylb.net"], headers: {x-served-by: "cache-"}, source: [can-i-take-over-xyz, fastly-x-served-by]}
+  azure-frontdoor: {name: Azure Front Door, type: cdn, cname: [".azurefd.net", ".azureedge.net"], source: can-i-take-over-xyz}
+  azure-apps: {name: Azure App Service, type: saas, cname: [".azurewebsites.net", ".cloudapp.net", ".cloudapp.azure.com", ".trafficmanager.net", ".blob.core.windows.net"], source: can-i-take-over-xyz}
+  aws-elb: {name: AWS Elastic Load Balancing, type: cloud, cname: [".elb.amazonaws.com"], source: can-i-take-over-xyz}
+  aws-s3: {name: Amazon S3, type: cloud, cname: [".s3.amazonaws.com", ".s3-website"], source: can-i-take-over-xyz}
+  github-pages: {name: GitHub Pages, type: saas, cname: [".github.io"], source: can-i-take-over-xyz}
+  heroku: {name: Heroku, type: saas, cname: [".herokuapp.com", ".herokudns.com"], source: can-i-take-over-xyz}
+  netlify: {name: Netlify, type: saas, cname: [".netlify.app", ".netlify.com"], source: can-i-take-over-xyz}
+  vercel: {name: Vercel, type: saas, cname: [".vercel-dns.com", ".vercel.app"], source: can-i-take-over-xyz}
+  shopify: {name: Shopify, type: saas, cname: [".myshopify.com"], source: can-i-take-over-xyz}
+  zendesk: {name: Zendesk, type: saas, cname: [".zendesk.com"], source: can-i-take-over-xyz}
+  google-hosted: {name: Google hosted services, type: saas, cname: ["ghs.googlehosted.com"], source: can-i-take-over-xyz}
+  google-workspace-mail: {name: Google Workspace mail, type: mail, mx: [".google.com", ".googlemail.com"], source: google-workspace-mx}
+  microsoft-365-mail: {name: Microsoft 365 mail, type: mail, mx: [".mail.protection.outlook.com"], source: m365-dns}

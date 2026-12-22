@@ -1,0 +1,133 @@
+# How algorithm names are split into algorithms.
+#
+# Any name KVANT reads (TLS cipher suite, OpenSSL cipher string token, TLS group,
+# SSH algorithm, IKEv2 transform, Java/JCA name, KMS key spec, code identifier)
+# is matched against these rules in order. A matched span is consumed, so an
+# earlier, more specific rule wins over a later, general one.
+#
+#   match:  Python regular expression, matched case-insensitively
+#   alg:    algorithm id from algorithms.yaml; {group} is replaced by the
+#           named group's value
+#   params: named groups copied into the algorithm parameters
+#   set:    fixed parameters
+#   kind:   "param" marks a token that only adds a parameter (a curve, a key
+#           size) to the nearest algorithm that takes it; if none does, the
+#           token's `alg` stands alone
+meta:
+  updated: 2026-12-21
+
+rules:
+  # Post-quantum and hybrid key establishment
+  - {match: 'ml[-_]?kem[-_]?(?P<size>512|768|1024)(?!\d)', alg: ML-KEM, params: [size], source: [nist-fips-203, iana-tls-groups-csv]}
+  - {match: 'kyber[-_]?(?P<size>512|768|1024)(?:[-_]?draft\d*)?', alg: KYBER-DRAFT, params: [size], source: iana-tls-groups-csv}
+  - {match: 'sntrup761', alg: SNTRUP761, source: [iana-ssh-kex-csv, openssh-release-notes]}
+  - {match: 'frodokem[-_]?(?P<size>640|976|1344)', alg: FRODOKEM, params: [size], source: liboqs}
+  - {match: '(?<![a-z])hqc[-_]?(?P<size>128|192|256)', alg: HQC, params: [size], source: liboqs}
+  - {match: 'mceliece\d+', alg: MCELIECE, source: liboqs}
+  # Post-quantum signatures
+  - {match: 'ml[-_]?dsa[-_]?(?P<size>44|65|87)(?!\d)', alg: ML-DSA, params: [size], source: [nist-fips-204, iana-tls-sigschemes-csv]}
+  - {match: 'dilithium[-_]?(?P<level>2|3|5)', alg: DILITHIUM-DRAFT, params: [level], source: liboqs}
+  - {match: 'slh[-_]?dsa(?:[-_](?P<variant>sha2|shake)[-_]?(?P<size>128|192|256)(?P<speed>[sf])?)?', alg: SLH-DSA, params: [variant, size, speed], source: nist-fips-205}
+  - {match: 'sphincs\+?', alg: SLH-DSA, source: nist-fips-205}
+  - {match: '(?<![a-z])(?:hss[-_])?lms(?![a-z])', alg: LMS, source: nist-sp800-208}
+  - {match: '(?<![a-z])xmss(?:mt)?(?![a-z])', alg: XMSS, source: nist-sp800-208}
+  - {match: 'falcon[-_]?(?P<size>512|1024)', alg: FALCON, params: [size], source: liboqs}
+
+  # Curves used as key exchange groups or signature parameters
+  - {match: '(?:x|curve)25519(?!\d)', alg: X25519, kind: param, set: {curve: X25519}, source: [iana-tls-groups-csv, rfc9142]}
+  - {match: '(?:x|curve)448(?!\d)', alg: X448, kind: param, set: {curve: X448}, source: iana-tls-groups-csv}
+  - {match: 'ed25519(?!\d)', alg: ED25519, source: iana-ssh-pubkey-csv}
+  - {match: 'ed448(?!\d)', alg: ED448, source: iana-tls-sigschemes-csv}
+  - {match: '(?:secp256r1|prime256v1|nistp256|(?<![a-z])p[-_]?256(?!\d)|ecc_nist_p256|256-bit random ecp)', alg: EC, kind: param, set: {curve: P-256}, source: [iana-tls-groups-csv, aws-kms-keyspec, iana-ikev2-ke-csv]}
+  - {match: '(?:secp384r1|nistp384|(?<![a-z])p[-_]?384(?!\d)|ecc_nist_p384|384-bit random ecp)', alg: EC, kind: param, set: {curve: P-384}, source: [iana-tls-groups-csv, aws-kms-keyspec, iana-ikev2-ke-csv]}
+  - {match: '(?:secp521r1|nistp521|(?<![a-z])p[-_]?521(?!\d)|ecc_nist_p521|521-bit random ecp)', alg: EC, kind: param, set: {curve: P-521}, source: [iana-tls-groups-csv, aws-kms-keyspec, iana-ikev2-ke-csv]}
+  - {match: '(?:secp224r1|nistp224|(?<![a-z])p[-_]?224(?!\d)|224-bit random ecp)', alg: EC, kind: param, set: {curve: P-224}, source: iana-tls-groups-csv}
+  - {match: '(?:secp192r1|prime192v1|nistp192|(?<![a-z])p[-_]?192(?!\d)|192-bit random ecp)', alg: EC, kind: param, set: {curve: P-192}, source: iana-tls-groups-csv}
+  - {match: 'secp256k1|ecc_secg_p256k1', alg: EC, kind: param, set: {curve: secp256k1}, source: [iana-tls-groups-csv, aws-kms-keyspec]}
+  - {match: 'secp(?P<bits>160|192|224)[kr]\d', alg: EC, kind: param, params: [bits], set: {curve: small-prime-curve}, source: iana-tls-groups-csv}
+  - {match: 'sect(?P<bits>\d{3})[kr]\d', alg: EC, kind: param, params: [bits], set: {curve: binary-curve}, source: iana-tls-groups-csv}
+  - {match: 'brainpool[-_]?p(?P<bits>\d{3})(?:r1|t1)?(?:tls13)?', alg: EC, kind: param, params: [bits], set: {curve: brainpool}, source: iana-tls-groups-csv}
+  - {match: '(?:curve)?sm2', alg: SM2, source: iana-tls-groups-csv}
+
+  # Finite-field Diffie-Hellman
+  - {match: 'ffdhe(?P<bits>\d{4})', alg: DH, params: [bits], source: iana-tls-groups-csv}
+  - {match: 'diffie-hellman-group1-', alg: DH, set: {bits: 1024}, source: [iana-ssh-kex-csv, rfc9142]}
+  - {match: 'diffie-hellman-group14-', alg: DH, set: {bits: 2048}, source: [iana-ssh-kex-csv, rfc9142]}
+  - {match: 'diffie-hellman-group15-', alg: DH, set: {bits: 3072}, source: [iana-ssh-kex-csv, rfc9142]}
+  - {match: 'diffie-hellman-group16-', alg: DH, set: {bits: 4096}, source: [iana-ssh-kex-csv, rfc9142]}
+  - {match: 'diffie-hellman-group17-', alg: DH, set: {bits: 6144}, source: [iana-ssh-kex-csv, rfc9142]}
+  - {match: 'diffie-hellman-group18-', alg: DH, set: {bits: 8192}, source: [iana-ssh-kex-csv, rfc9142]}
+  - {match: 'diffie-hellman-group-exchange-', alg: DH, set: {negotiated_size: true}, source: [iana-ssh-kex-csv, rfc9142]}
+  - {match: '(?P<bits>\d{3,4})-bit modp(?: group)?', alg: DH, params: [bits], source: iana-ikev2-ke-csv}
+  - {match: 'modp(?P<bits>\d{3,4})', alg: DH, params: [bits], source: strongswan-proposals}
+  - {match: '(?<![a-z])(?:dhe|edh|dh)(?![a-z])', alg: DH, source: [iana-tls-ciphers-csv, openssl-ciphers]}
+  - {match: '(?<![a-z])(?:ecdhe|eecdh|ecdh)(?![a-z])', alg: ECDH, source: [iana-tls-ciphers-csv, openssl-ciphers]}
+
+  # JOSE / JWT algorithm names (RFC 7518)
+  - {match: '(?<![a-z])rs(?P<bits>256|384|512)(?![0-9])', alg: RSA, source: rfc7518}
+  - {match: '(?<![a-z])ps(?P<bits>256|384|512)(?![0-9])', alg: RSA, source: rfc7518}
+  - {match: '(?<![a-z])es256(?![0-9k])', alg: ECDSA, set: {curve: P-256}, source: rfc7518}
+  - {match: '(?<![a-z])es384(?![0-9])', alg: ECDSA, set: {curve: P-384}, source: rfc7518}
+  - {match: '(?<![a-z])es512(?![0-9])', alg: ECDSA, set: {curve: P-521}, source: rfc7518}
+  - {match: '(?<![a-z])hs(?P<hash>256|384|512)(?![0-9])', alg: HMAC, source: rfc7518}
+  - {match: '(?<![a-z])eddsa(?![a-z])', alg: ED25519, source: rfc7518}
+
+  # Classical public key and signature
+  - {match: 'ecdsa', alg: ECDSA, source: [iana-tls-sigschemes-csv, iana-ssh-pubkey-csv]}
+  - {match: '(?<![a-z])ec(?![a-z])', alg: EC, source: [java-security-names, nodejs-crypto]}
+  - {match: '(?<![a-z])(?:ssh[-_])?dss(?![a-z])|(?<![a-z])dsa(?![a-z])', alg: DSA, source: [iana-ssh-pubkey-csv, iana-tls-ciphers-csv]}
+  - {match: '(?<![a-z0-9-])ssh-rsa(?:-cert-v01@openssh\.com)?(?![a-z0-9-])', alg: RSA, set: {ssh_rsa_sha1: true}, source: [openssh-release-notes, iana-ssh-pubkey-csv]}
+  - {match: '(?:(?<![a-z])|(?<=with))rsa(?:[-_]?pss|pss|encryption)?(?:[-_]?(?P<bits>1024|1536|2048|3072|4096|8192|512|768))?(?![a-z0-9])', alg: RSA, params: [bits], source: [iana-tls-ciphers-csv, aws-kms-keyspec, iana-ssh-pubkey-csv]}
+  - {match: '(?:(?<![a-z])|(?<=with))rsa(?=[-_]?(?:sha|with|pkcs|oaep|aes|encrypt|sign|key))', alg: RSA, source: [iana-tls-sigschemes-csv, java-security-names]}
+  - {match: '(?<![a-z])(?:krb5|kerberos)(?![a-z])', alg: KRB5, source: iana-tls-ciphers-csv}
+  - {match: '(?<![a-z])srp(?![a-z])', alg: SRP, source: iana-tls-ciphers-csv}
+  - {match: '(?<![a-z])psk(?![a-z])', alg: PSK, source: iana-tls-ciphers-csv}
+  - {match: '(?<![a-z])anon(?![a-z])|anull|(?<![a-z])adh(?![a-z])|aecdh', alg: ANON, source: [iana-tls-ciphers-csv, openssl-ciphers]}
+  - {match: 'export(?:\d+)?|(?<![a-z])exp(?=[-_])', alg: EXPORT, source: [iana-tls-ciphers-csv, openssl-ciphers]}
+  - {match: 'gost', alg: GOST, source: iana-tls-ciphers-csv}
+
+  # Symmetric ciphers
+  - {match: 'chacha20(?:[-_]?poly1305)?', alg: CHACHA20, source: [iana-tls-ciphers-csv, openssh-sshd-config]}
+  - {match: 'aes[-_]?(?P<bits>128|192|256)[-_]cmac', alg: CMAC, params: [bits], source: [nist-sp800-38b, vault-transit]}
+  - {match: 'aes[-_]?(?P<bits>128|192|256)(?:[-_/](?P<mode>gcm[-_]siv|gcm|ccm[-_]?8|ccm|cbc|ctr|ecb|cfb\d*|ofb|xts|siv|kw|kwp))?', alg: AES, params: [bits, mode], source: [iana-tls-ciphers-csv, openssl-ciphers, iana-ssh-enc-csv]}
+  - {match: 'aes(?:[-_/](?P<mode>gcm[-_]siv|gcm|ccm|cbc|ctr|ecb|cfb\d*|ofb|xts|siv))?(?![a-z])', alg: AES, params: [mode], source: [openssl-ciphers, java-security-names]}
+  - {match: '(?:des[-_]?ede3|3des|tripledes|des[-_]cbc3|desede|triple[-_]des)', alg: 3DES, source: [iana-tls-ciphers-csv, openssl-ciphers, java-security-names]}
+  - {match: '(?<![a-z0-9])des(?:[-_](?P<mode>cbc|ecb|40))?(?![a-z])', alg: DES, params: [mode], source: [iana-tls-ciphers-csv, openssl-ciphers]}
+  - {match: '(?<![a-z])(?:rc4|arcfour)(?:[-_]?\d+)?', alg: RC4, source: [rfc7465, iana-ssh-enc-csv]}
+  - {match: '(?<![a-z])rc2(?:[-_]\w+)?', alg: RC2, source: iana-tls-ciphers-csv}
+  - {match: 'blowfish|(?<![a-z])bf[-_]cbc', alg: BLOWFISH, source: iana-ssh-enc-csv}
+  - {match: '(?<![a-z])idea(?![a-z])', alg: IDEA, source: iana-tls-ciphers-csv}
+  - {match: 'cast(?:5|128)', alg: CAST, source: iana-ssh-enc-csv}
+  - {match: 'camellia[-_]?(?P<bits>128|192|256)?(?:[-_](?P<mode>gcm|cbc|ctr))?', alg: CAMELLIA, params: [bits, mode], source: iana-tls-ciphers-csv}
+  - {match: 'aria[-_]?(?P<bits>128|192|256)?(?:[-_](?P<mode>gcm|cbc))?', alg: ARIA, params: [bits, mode], source: iana-tls-ciphers-csv}
+  - {match: '(?<![a-z])seed(?![a-z])', alg: SEED, source: iana-tls-ciphers-csv}
+  - {match: '(?<![a-z])sm4(?![a-z])', alg: SM4, source: iana-tls-ciphers-csv}
+  - {match: '(?<![a-z])(?:enull|null)(?![a-z])', alg: NULL-CIPHER, source: [iana-tls-ciphers-csv, openssl-ciphers]}
+
+  # Hashes and MACs
+  - {match: 'hmac[-_]?(?P<hash>md5|sha1|sha2[-_]256|sha2[-_]512|sha256|sha384|sha512|sha224)', alg: HMAC, params: [hash], source: [iana-ssh-mac-csv, iana-ikev2-integ-csv]}
+  - {match: 'umac[-_]?(?P<bits>64|128)', alg: UMAC, params: [bits], source: openssh-sshd-config}
+  - {match: 'poly1305', alg: POLY1305, source: iana-tls-ciphers-csv}
+  - {match: 'sha3[-_]?(?P<bits>224|256|384|512)', alg: SHA3, params: [bits], source: fips-180-4}
+  - {match: 'shake[-_]?(?P<bits>128|256)', alg: SHAKE, params: [bits], source: nist-fips-205}
+  - {match: 'sha2[-_]?(?P<bits>224|256|384|512)', alg: SHA2, params: [bits], source: [iana-ssh-pubkey-csv, fips-180-4]}
+  - {match: 'sha[-_]?(?P<bits>224|256|384|512)(?:[-_]?(?:224|256))?', alg: SHA2, params: [bits], source: [iana-tls-ciphers-csv, fips-180-4]}
+  - {match: 'sha[-_]?1|(?<![a-z0-9])sha(?![a-z0-9])', alg: SHA1, source: [iana-tls-ciphers-csv, rfc9155]}
+  - {match: '(?<![a-z])md5(?![a-z])', alg: MD5, source: [rfc1321, rfc9155]}
+  - {match: '(?<![a-z])md4(?![a-z])', alg: MD4, source: rfc1321}
+  - {match: 'ripemd[-_]?160', alg: RIPEMD160, source: iana-tls-sigschemes-csv}
+  - {match: 'blake2[bs]?(?:[-_]?\d+)?', alg: BLAKE2, source: python-hashlib}
+  - {match: 'blake3', alg: BLAKE3, source: rust-ring}
+  - {match: 'sm3', alg: SM3, source: iana-tls-ciphers-csv}
+  - {match: 'pbkdf2', alg: PBKDF2, source: python-hashlib}
+  - {match: '(?<![a-z])bcrypt(?![a-z])', alg: BCRYPT, source: pycryptodome}
+  - {match: '(?<![a-z])scrypt(?![a-z])', alg: SCRYPT, source: python-hashlib}
+  - {match: 'argon2(?:id|i|d)?', alg: ARGON2, source: pycryptodome}
+
+  # Protocol versions
+  - {match: '(?<![a-z])sslv?2(?:\.0)?(?![0-9])', alg: SSLV2, source: rfc6176}
+  - {match: '(?<![a-z])sslv?3(?:\.0)?(?![0-9])', alg: SSLV3, source: rfc7568}
+  - {match: '(?<![a-z])tlsv?1(?:\.0|_0)?(?![._0-9])', alg: TLS10, source: rfc8996}
+  - {match: '(?<![a-z])tlsv?1[._]1(?![0-9])', alg: TLS11, source: rfc8996}
+  - {match: '(?<![a-z])tlsv?1[._]2(?![0-9])', alg: TLS12, source: nist-sp800-52-r2}
+  - {match: '(?<![a-z])tlsv?1[._]3(?![0-9])', alg: TLS13, source: rfc8446}

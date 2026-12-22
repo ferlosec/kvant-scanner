@@ -1,0 +1,69 @@
+# Australian Government Information Security Manual (ASD), cryptography
+# guidelines, December 2026. Traditional asymmetric cryptography ceases to be
+# approved beyond 2030.
+meta:
+  updated: 2026-12-21
+
+standards:
+  asd-ism: {name: ASD ISM, version: December 2026, jurisdiction: AU, source: [asd-ism-crypto, asd-pqc-planning]}
+
+requirements:
+  - id: ism-traditional-2030
+    standard: asd-ism
+    control: ISM-0472, ISM-0474, ISM-0475, ISM-0476
+    text: DH, ECDH, ECDSA and RSA are not approved beyond 2030. A combined scheme counts only while its post-quantum part is approved.
+    action: not-approved
+    date: 2030-12-31
+    dimensions: [key_exchange, authentication, certificate_chain]
+    components_any: 'X25519|X448|ECDH|ECDSA|EC |RSA|DH-|Ed25519|Ed448|DSA|SM2|SRP'
+    components_none: 'ML-KEM|ML-DSA'
+    source: asd-ism-crypto
+  - id: ism-mlkem768-2030
+    standard: asd-ism
+    control: ISM-1995
+    text: ML-KEM-768 is not approved beyond 2030; ML-KEM-1024 is preferred.
+    action: not-approved
+    date: 2030-12-31
+    dimensions: [key_exchange]
+    applies_when: 'ML-KEM'
+    verdicts: [hybrid, safe]
+    components_any: 'ML-KEM-768'
+    source: asd-ism-crypto
+  - id: ism-mldsa65-2030
+    standard: asd-ism
+    control: ISM-1992
+    text: ML-DSA-65 is not approved beyond 2030; ML-DSA-87 is preferred.
+    action: not-approved
+    date: 2030-12-31
+    dimensions: [authentication, certificate_chain]
+    applies_when: 'ML-DSA'
+    verdicts: [hybrid, safe]
+    components_any: 'ML-DSA-65'
+    source: asd-ism-crypto
+  - id: ism-not-approved-params
+    standard: asd-ism
+    control: ISM-1995, ISM-1992
+    text: ML-KEM-512 and ML-DSA-44 are not approved.
+    action: not-approved
+    date: 2024-12-31
+    dimensions: [key_exchange, authentication, certificate_chain]
+    applies_when: 'ML-KEM|ML-DSA'
+    verdicts: [hybrid, safe]
+    components_any: 'ML-KEM-512|ML-DSA-44'
+    source: asd-ism-crypto
+  - id: ism-symmetric-2030
+    standard: asd-ism
+    control: ISM-1769, ISM-1766
+    text: AES-128, AES-192, SHA-224 and SHA-256 are not approved beyond 2030; AES is the only approved symmetric algorithm.
+    action: not-approved
+    date: 2030-12-31
+    dimensions: [symmetric_hash]
+    components_any: 'AES-128|AES-192|SHA-224|SHA-256|ChaCha20|Camellia|ARIA|SEED|SM4'
+    source: asd-ism-crypto
+  - id: ism-broken
+    standard: asd-ism
+    text: Algorithms outside the approved set (MD5, SHA-1, DES, 3DES, RC4) are not approved.
+    action: not-approved
+    date: 2024-12-31
+    verdicts: [weak]
+    source: asd-ism-crypto

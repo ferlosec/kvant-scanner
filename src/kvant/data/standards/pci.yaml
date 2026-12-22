@@ -1,0 +1,37 @@
+# PCI DSS v4.0.1 (June 2024). Requirements that became mandatory on
+# 31 March 2025 are dated then. The text below is KVANT's summary of each
+# requirement, not the standard's wording.
+meta:
+  updated: 2026-12-22
+
+standards:
+  pci-dss: {name: PCI DSS, version: "v4.0.1 (June 2024)", jurisdiction: Global, source: [pci-dss-v401]}
+
+requirements:
+  - id: pci-strong-crypto
+    standard: pci-dss
+    control: "4.2.1"
+    text: Cardholder data sent over open, public networks is protected with strong cryptography and secure protocols. Broken algorithms and retired protocol versions do not meet this.
+    action: required
+    date: 2024-03-31
+    verdicts: [weak]
+    dimensions: [key_exchange, authentication, certificate_chain, symmetric_hash, protocol_hygiene]
+    source: pci-dss-v401
+  - id: pci-cert-valid
+    standard: pci-dss
+    control: "4.2.1"
+    text: Certificates that protect cardholder data in transit are confirmed valid and are not expired or revoked.
+    action: required
+    date: 2025-03-31
+    dimensions: [certificate_chain]
+    components_any: 'cert-expired|chain-invalid'
+    source: pci-dss-v401
+  - id: pci-crypto-review
+    standard: pci-dss
+    control: "12.3.3"
+    text: Cipher suites and protocols in use are inventoried and reviewed at least every 12 months, with a documented response to expected changes in cryptographic vulnerabilities. Classical key exchange and signatures fall under that review.
+    action: review
+    date: 2025-03-31
+    verdicts: [vulnerable]
+    dimensions: [key_exchange, authentication, certificate_chain]
+    source: pci-dss-v401

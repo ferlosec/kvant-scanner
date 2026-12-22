@@ -1,0 +1,15 @@
+{% extends "base.html.j2" %}{% block title %}Code{% endblock %}{% block heading %}Code and files{% endblock %}{% block body %}
+<section class="card"><div class="cardhead"><h2>Findings in code and files</h2><span class="aside">{{ shown }} of {{ total }}</span></div>
+<form method="get" class="toolbar">
+{% if sid %}<input type="hidden" name="scan" value="{{ sid }}">{% endif %}
+<span class="grow"><input type="search" name="q" value="{{ f.q }}" placeholder="Filter by file, algorithm or text" aria-label="Filter findings" data-filter="#code"></span>
+<label>Verdict <select name="verdict" data-autosubmit><option value="">any</option>{% for v in verdict_order %}<option value="{{ v }}" {{ 'selected' if f.verdict == v }}>{{ chip[v] }}</option>{% endfor %}</select></label>
+<label>Show <select name="show" data-autosubmit><option value="counted" {{ 'selected' if f.show != 'all' }}>counted</option><option value="all" {{ 'selected' if f.show == 'all' }}>counted and informational</option></select></label>
+<noscript><button type="submit">Apply</button></noscript></form>
+{% if rows %}<div class="wrap"><table class="tbl stackable" id="code"><thead><tr><th>Verdict</th><th>File and line</th><th>Finding</th><th>Use</th><th>Where</th><th>ID</th></tr></thead><tbody>
+{% for x in rows %}<tr><td>{% if x.counted %}{{ chiptag(x.f.verdict) }}{% else %}<span class="chip v-info">INFO</span>{% endif %}</td><td class="mono nw"><b>{{ x.where }}</b><span class="sub">{{ x.asset }}</span></td><td><b>{{ x.f.classification.algorithm }}</b><pre class="ev">{{ x.excerpt }}</pre>{% for t in x.trace %}<span class="trace mono">{{ t }}</span>{% endfor %}<span class="muted">{{ x.f.classification.reason }}</span></td><td class="nw">{{ x.f.context.use }}</td><td>{{ x.f.context.environment }}<span class="sub">{{ x.language }}</span></td><td class="nw"><a class="rid mono" href="/explain?id={{ x.f.rule_id }}{{ qa }}">{{ x.f.rule_id }}</a></td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">{% if total %}No finding matches.{% else %}This scan has no code or file findings. Check a folder or repository: <span class="mono">kvant ./repo</span>{% endif %}</p>{% endif %}
+<p class="muted small">Test, example and vendored code, and hashes used for caching or checksums, are informational and do not count toward a score.</p>
+</section>
+{% endblock %}

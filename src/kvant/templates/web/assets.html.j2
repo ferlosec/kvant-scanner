@@ -1,0 +1,29 @@
+{% extends "base.html.j2" %}{% block title %}Assets{% endblock %}{% block body %}
+<section class="card">
+<div class="toolbar">
+<p class="chips"><a class="chip t-unknown {{ 'sel' if not f.verdict else 'off' }}" href="{{ vlink('') }}">All <b>{{ total }}</b></a>{% for v in verdict_order %}{% if vcounts[v] %}<a class="chip v-{{ v }} {{ 'sel' if f.verdict == v else ('off' if f.verdict) }}" href="{{ vlink(v) }}">{{ chip[v] }} <b>{{ vcounts[v] }}</b></a>{% endif %}{% endfor %}</p>
+<form method="get" class="toolbar grow">
+{% if sid %}<input type="hidden" name="scan" value="{{ sid }}">{% endif %}{% if f.verdict %}<input type="hidden" name="verdict" value="{{ f.verdict }}">{% endif %}
+<span class="grow"><input type="search" name="q" value="{{ f.q }}" placeholder="Filter by name, algorithm or status" aria-label="Filter assets" data-filter="#assets"></span>
+<label>Kind <select name="type" data-autosubmit><option value="">any</option>{% for t in types %}<option {{ 'selected' if f.type == t }}>{{ t }}</option>{% endfor %}</select></label>
+<noscript><button type="submit">Apply</button></noscript></form>
+</div>
+<div class="wrap"><table class="tbl stackable" id="assets"><thead><tr>
+{% for key, label, cls in (('verdict', 'Verdict', ''), ('score', 'Score', 'n'), ('name', 'Asset', ''), ('kx', 'Key exchange', ''), ('cert', 'Certificate', ''), ('backends', 'Backends', ''), ('hndl', 'Exposure', '')) %}<th class="{{ cls }}"><a href="{{ sort_link(key) }}" class="{{ 'sorted' if sort == key }} {{ 'desc' if sort == key and sort_dir == 'desc' }}">{{ label }}</a></th>{% endfor %}
+</tr></thead><tbody>
+{% for x in rows %}<tr data-href="/asset?id={{ x.a.id | urlencode }}{{ qa }}">
+<td>{{ chiptag(x.a.verdict) }}</td>
+<td class="n nw"><span class="score t-{{ x.band }}">{{ x.score | num }}</span><span class="mini t-{{ x.band }}"><span class="fill w{{ x.score | pct }}"></span></span></td>
+<td><a class="name" href="/asset?id={{ x.a.id | urlencode }}{{ qa }}">{{ x.a.name }}</a><span class="sub">{% if x.network %}{{ x.service or x.a.type | replace('-endpoint', '') }}{% if x.address and x.address not in x.a.name %} · {{ x.address }}{% endif %}{% else %}{{ x.a.type }}{% endif %}</span></td>
+<td>{% if x.status %}<span class="pill t-{{ x.status_tone }}" title="{{ x.status_text }}">{{ x.status_label }}</span>{% endif %}<span class="sub mono">{{ x.kx or '-' }}{% if x.fallback %} / {{ x.fallback }}{% endif %}</span></td>
+<td class="mono">{{ x.key or '-' }}{% if x.sig %}<span class="sub brk">{{ x.sig }}</span>{% endif %}</td>
+<td class="nw">{% if x.backends %}<span class="dots">{% for i in range(x.backends[1]) %}<i class="t-{{ 'hybrid' if i < x.backends[0] else 'vulnerable' }}"></i>{% endfor %}</span><span class="mono">{{ x.backends[0] }} of {{ x.backends[1] }} PQ</span>{% else %}<span class="faint">-</span>{% endif %}</td>
+<td><span class="lvl lvl-{{ x.hndl }}">{{ x.hndl | capitalize }}</span></td></tr>
+{% endfor %}</tbody></table></div>
+{% if not rows %}<p class="empty">No asset matches.</p>{% endif %}
+<p class="muted small">Key exchange shows what a current client negotiates, then what a classical-only client falls back to.</p>
+</section>
+{% if skipped %}<section class="card flow" id="not-checked"><div class="cardhead"><h2>Not checked</h2><span class="aside">{{ skipped | length }}</span></div>
+<table class="tbl"><thead><tr><th>Asset</th><th>Reason</th></tr></thead><tbody>
+{% for a, why in skipped %}<tr><td class="mono">{{ a.name }}</td><td>{{ why }}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+{% endblock %}

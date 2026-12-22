@@ -1,0 +1,141 @@
+# Server software and libraries KVANT recognises from banners, headers and
+# configuration files. Reported as observed facts; nothing is suggested.
+#
+# where = http_server | ssh_banner | smtp_banner | config | dependency
+# match is a regex on the field; the group `ver` captures the version.
+meta:
+  updated: '2026-12-22'
+software:
+  nginx:
+    name: nginx
+    fingerprints:
+    - where: http_server
+      match: ^nginx/(?P<ver>[\d.]+)
+    - where: http_server
+      match: ^openresty/(?P<ver>[\d.]+)
+    - where: config
+      match: ^nginx$
+    source:
+    - nginx-ssl-module
+    - cloudflare-pqc-support
+    - openssl-35-news
+  apache:
+    name: Apache HTTP Server
+    fingerprints:
+    - where: http_server
+      match: ^Apache/(?P<ver>[\d.]+)
+    - where: config
+      match: ^apache$
+    source:
+    - apache-mod-ssl
+    - cloudflare-pqc-support
+  haproxy:
+    name: HAProxy
+    fingerprints:
+    - where: config
+      match: ^haproxy$
+    source:
+    - haproxy-config
+    - haproxy-pqc
+  caddy:
+    name: Caddy
+    fingerprints:
+    - where: http_server
+      match: ^Caddy$
+    - where: config
+      match: ^caddy$
+    source:
+    - caddy-tls
+    - cloudflare-pqc-support
+  traefik:
+    name: Traefik
+    fingerprints:
+    - where: config
+      match: ^traefik$
+    source:
+    - traefik-tls
+    - traefik-tls-algorithms
+    - cloudflare-pqc-support
+  openssh:
+    name: OpenSSH
+    fingerprints:
+    - where: ssh_banner
+      match: ^OpenSSH_(?P<ver>\d+\.\d+)
+    - where: config
+      match: ^openssh$
+    source:
+    - openssh-release-notes
+    - openssh-sshd-config
+  postfix:
+    name: Postfix
+    fingerprints:
+    - where: smtp_banner
+      match: Postfix
+    - where: config
+      match: ^postfix$
+    source:
+    - postfix-postconf
+    - postfix-311-mlkem
+  dovecot:
+    name: Dovecot
+    fingerprints:
+    - where: config
+      match: ^dovecot$
+    source:
+    - dovecot-ssl
+    - openssl-35-news
+  openssl:
+    name: OpenSSL
+    fingerprints:
+    - where: http_server
+      match: OpenSSL/(?P<ver>\d+\.\d+\.\d+)
+    - where: config
+      match: ^openssl$
+    source:
+    - openssl-35-news
+    - openssl-ciphers
+    - cloudflare-pqc-support
+  java:
+    name: Java (JSSE)
+    fingerprints:
+    - where: config
+      match: ^java$
+    source:
+    - jep-527
+    - java-security-props
+  go:
+    name: Go crypto/tls
+    fingerprints:
+    - where: dependency
+      match: ^go$
+    source:
+    - go-124
+    - cloudflare-pqc-support
+  node:
+    name: Node.js
+    fingerprints:
+    - where: dependency
+      match: ^node$
+    source:
+    - nodejs-crypto
+    - cloudflare-pqc-support
+  strongswan:
+    name: strongSwan
+    fingerprints:
+    - where: config
+      match: ^strongswan$
+    source:
+    - strongswan-proposals
+    - strongswan-600
+  ingress-nginx:
+    name: Kubernetes ingress-nginx
+    fingerprints:
+    - where: config
+      match: ^ingress-nginx$
+    source: k8s-ingress-nginx
+  aws-elb:
+    name: AWS Elastic Load Balancing
+    fingerprints:
+    - where: config
+      match: ^aws-elb$
+    source: aws-elb-policies

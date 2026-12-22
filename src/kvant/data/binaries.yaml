@@ -1,0 +1,31 @@
+# Binary analysis: linked libraries, embedded version strings and
+# cryptographic constants. Best effort: stripped, packed or statically linked
+# binaries can hide all of these.
+meta:
+  updated: 2026-12-21
+
+linked_libraries:
+  - {match: '^libssl\.so\.(?P<ver>[\d.]+)', library: openssl, source: elf-spec}
+  - {match: '^libcrypto\.so\.(?P<ver>[\d.]+)', library: openssl, source: elf-spec}
+  - {match: '^libssl-(?P<ver>\d+)(?:-x64)?\.dll$', library: openssl, source: pe-format}
+  - {match: '^libcrypto-(?P<ver>\d+)(?:-x64)?\.dll$', library: openssl, source: pe-format}
+  - {match: '^libgnutls\.so\.(?P<ver>\d+)', library: gnutls, source: elf-spec}
+  - {match: '^libmbedtls\.so', library: mbedtls, source: elf-spec}
+  - {match: '^libwolfssl\.so', library: wolfssl, source: elf-spec}
+  - {match: '^liboqs\.so', library: liboqs, source: [elf-spec, liboqs]}
+  - {match: '^libnss3\.so', library: nss, source: elf-spec}
+  - {match: '^(?i:bcrypt|ncrypt|secur32|schannel)\.dll$', library: windows-cng, source: pe-format}
+
+version_strings:
+  - {match: 'OpenSSL (?P<ver>\d+\.\d+\.\d+[a-z]?)(?:-\w+)? +\d+ \w{3} \d{4}', library: openssl, ecosystem: os, package: openssl, source: openssl-35-news}
+  - {match: 'OpenSSH_(?P<ver>\d+\.\d+(?:p\d+)?)', library: openssh, ecosystem: os, package: openssh, source: openssh-release-notes}
+  - {match: 'GnuTLS (?P<ver>\d+\.\d+\.\d+)', library: gnutls, ecosystem: os, package: gnutls, source: cloudflare-pqc-support}
+  - {match: 'go(?P<ver>1\.\d+(?:\.\d+)?)\x00', library: go, ecosystem: go, package: go, source: go-buildinfo}
+
+# Constants identify algorithms compiled into a binary. Hex, big-endian as stored.
+constants:
+  - {name: AES S-box, alg: AES, hex: "637c777bf26b6fc53001672bfed7ab76", source: fips-197}
+  - {name: SHA-256 round constants, alg: SHA-256, hex: "428a2f9871374491b5c0fbcfe9b5dba5", alt_hex: "982f8a4291443771cffbc0b5a5dbb5e9", source: fips-180-4}
+  - {name: SHA-1 initial state, alg: SHA-1, hex: "0123456789abcdeffedcba9876543210f0e1d2c3", alt_hex: "67452301efcdab8998badcfe10325476c3d2e1f0", source: fips-180-4}
+  - {name: MD5 sine table, alg: MD5, hex: "d76aa478e8c7b756242070dbc1bdceee", alt_hex: "78a46ad756b7c7e8db702024eeceddc1", source: rfc1321}
+  - {name: DES S-box 1, alg: DES, hex: "0e040d01020f0b08030a060c05090007", source: fips-46-3}

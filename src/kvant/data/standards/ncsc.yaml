@@ -1,0 +1,25 @@
+# UK NCSC timelines for migration to post-quantum cryptography.
+meta:
+  updated: 2026-12-21
+
+standards:
+  ncsc-pqc: {name: UK NCSC PQC migration timelines, version: March 2025, jurisdiction: UK, source: ncsc-pqc-timelines}
+
+requirements:
+  - id: ncsc-priority-2031
+    standard: ncsc-pqc
+    text: Highest-priority migration complete by 2031 (internet-facing services that carry data).
+    action: migrate
+    date: 2031-12-31
+    dimensions: [key_exchange]
+    verdicts: [weak, vulnerable]
+    exposure: [internet]
+    source: ncsc-pqc-timelines
+  - id: ncsc-all-2035
+    standard: ncsc-pqc
+    text: Migration of all systems, services and products complete by 2035.
+    action: migrate
+    date: 2035-12-31
+    dimensions: [key_exchange, authentication, certificate_chain]
+    verdicts: [weak, vulnerable]
+    source: ncsc-pqc-timelines

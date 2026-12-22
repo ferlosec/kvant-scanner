@@ -1,0 +1,79 @@
+meta:
+  updated: '2026-12-21'
+  generated_by: kvant update 0.1.0
+integ:
+- code: 0
+  name: NONE
+  status: unspecified
+  ref: '[RFC 7296]'
+  source: iana-ikev2-integ-csv
+- code: 1
+  name: AUTH_HMAC_MD5_96
+  status: deprecated
+  ref: '[RFC 2403]; [RFC 7296]'
+  source: iana-ikev2-integ-csv
+- code: 2
+  name: AUTH_HMAC_SHA1_96
+  status: unspecified
+  ref: '[RFC 2404]; [RFC 7296]'
+  source: iana-ikev2-integ-csv
+- code: 3
+  name: AUTH_DES_MAC
+  status: deprecated
+  ref: '[UNSPECIFIED]'
+  source: iana-ikev2-integ-csv
+- code: 4
+  name: AUTH_KPDK_MD5
+  status: deprecated
+  ref: '[UNSPECIFIED]'
+  source: iana-ikev2-integ-csv
+- code: 5
+  name: AUTH_AES_XCBC_96
+  status: unspecified
+  ref: '[RFC 3566]; [RFC 7296]'
+  source: iana-ikev2-integ-csv
+- code: 6
+  name: AUTH_HMAC_MD5_128
+  status: deprecated
+  ref: '[RFC 4595]'
+  source: iana-ikev2-integ-csv
+- code: 7
+  name: AUTH_HMAC_SHA1_160
+  status: deprecated
+  ref: '[RFC 4595]'
+  source: iana-ikev2-integ-csv
+- code: 8
+  name: AUTH_AES_CMAC_96
+  status: unspecified
+  ref: '[RFC 4494]'
+  source: iana-ikev2-integ-csv
+- code: 9
+  name: AUTH_AES_128_GMAC
+  status: unspecified
+  ref: '[RFC 4543]'
+  source: iana-ikev2-integ-csv
+- code: 10
+  name: AUTH_AES_192_GMAC
+  status: unspecified
+  ref: '[RFC 4543]'
+  source: iana-ikev2-integ-csv
+- code: 11
+  name: AUTH_AES_256_GMAC
+  status: unspecified
+  ref: '[RFC 4543]'
+  source: iana-ikev2-integ-csv
+- code: 12
+  name: AUTH_HMAC_SHA2_256_128
+  status: unspecified
+  ref: '[RFC 4868]'
+  source: iana-ikev2-integ-csv
+- code: 13
+  name: AUTH_HMAC_SHA2_384_192
+  status: unspecified
+  ref: '[RFC 4868]'
+  source: iana-ikev2-integ-csv
+- code: 14
+  name: AUTH_HMAC_SHA2_512_256
+  status: unspecified
+  ref: '[RFC 4868]'
+  source: iana-ikev2-integ-csv

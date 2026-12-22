@@ -1,0 +1,28 @@
+# SOC 2: AICPA Trust Services Criteria (2017, with revised points of focus,
+# 2022). The criteria name no algorithms and set no dates. The text below is
+# KVANT's summary, not the criteria's wording.
+meta:
+  updated: 2026-12-22
+
+standards:
+  soc-2: {name: SOC 2, version: "Trust Services Criteria 2017, points of focus revised 2022", jurisdiction: Global, source: [aicpa-tsc-2022]}
+
+requirements:
+  - id: soc2-transmission
+    standard: soc-2
+    control: "CC6.7"
+    text: Information is protected while it is transmitted. Broken algorithms and retired protocols on a data-carrying channel fall short of that. No date is set by the criteria.
+    action: required
+    date:
+    verdicts: [weak]
+    dimensions: [key_exchange, symmetric_hash, protocol_hygiene, certificate_chain]
+    source: aicpa-tsc-2022
+  - id: soc2-encryption
+    standard: soc-2
+    control: "CC6.1"
+    text: Encryption and key management protect information assets. Classical key exchange is a known future gap in that protection. No date is set by the criteria.
+    action: review
+    date:
+    verdicts: [vulnerable]
+    dimensions: [key_exchange]
+    source: aicpa-tsc-2022

@@ -1,0 +1,64 @@
+# Theme tokens for the web console and the HTML report, and the four status
+# colours the terminal uses. Light is the dark set inverted. Nothing else in
+# the tool names a colour.
+meta:
+  updated: 2026-12-22
+  source: kvant-method
+default: dark
+tokens:
+  dark:
+    bg: "#0A0A0A"
+    surface: "#111111"
+    raised: "#161616"
+    border: "#262626"
+    border-strong: "#333333"
+    text: "#EDEDED"
+    muted: "#8A8A8A"
+    faint: "#5C5C5C"
+    action: "#EDEDED"
+    action-text: "#0A0A0A"
+    focus: "#EDEDED"
+    green: "#3FB950"
+    yellow: "#D29922"
+    red: "#F85149"
+    grey: "#6E7681"
+  light:
+    bg: "#FFFFFF"
+    surface: "#FAFAFA"
+    raised: "#F2F2F2"
+    border: "#E2E2E2"
+    border-strong: "#CFCFCF"
+    text: "#0A0A0A"
+    muted: "#666666"
+    faint: "#9A9A9A"
+    action: "#0A0A0A"
+    action-text: "#FFFFFF"
+    focus: "#0A0A0A"
+    green: "#1A7F37"
+    yellow: "#9A6700"
+    red: "#CF222E"
+    grey: "#6E7681"
+status:
+  fill-alpha: 12
+  border-alpha: 40
+type:
+  ui: Inter
+  mono: JetBrains Mono
+  body: 13
+  table: 12
+  label: 11
+  label-tracking: 0.06
+  heading: 15
+  line-height: 1.5
+# Rows each overview table shows, so one scan fits a 1440 by 900 screen. The rest is one click away.
+overview:
+  services: 4
+  clients: 3
+  deadlines: 3
+  addresses: 3
+space:
+  grid: 8
+  card-padding: 16
+  radius: 8
+  row: 40
+  sidebar: 220

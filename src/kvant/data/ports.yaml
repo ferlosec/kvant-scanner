@@ -1,0 +1,91 @@
+# Service ports probed for each in-scope host. `default: true` ports are
+# probed on every host; the rest only with --all-ports or a scope `ports:` list.
+#   proto: tls (TLS from the first byte), starttls (preamble named by `starttls`),
+#          ssh, ike (UDP)
+#   http:  true when an HTTPS request is made for headers (HSTS, Server, Alt-Svc)
+#   data_carrying: whether the channel normally carries data worth harvesting
+meta:
+  updated: 2026-12-21
+
+services:
+  - {port: 443, name: https, proto: tls, http: true, default: true, data_carrying: true, source: iana-ports}
+  - {port: 8443, name: https-alt, proto: tls, http: true, default: true, data_carrying: true, source: iana-ports}
+  - {port: 22, name: ssh, proto: ssh, default: true, data_carrying: true, source: [iana-ports, rfc4253]}
+  - {port: 25, name: smtp, area: mail, proto: starttls, starttls: smtp, default: true, data_carrying: true, source: [iana-ports, rfc3207]}
+  - {port: 465, name: submissions, area: mail, proto: tls, default: true, data_carrying: true, source: iana-ports}
+  - {port: 587, name: submission, area: mail, proto: starttls, starttls: smtp, default: true, data_carrying: true, source: [iana-ports, rfc3207]}
+  - {port: 993, name: imaps, area: mail, proto: tls, default: true, data_carrying: true, source: iana-ports}
+  - {port: 143, name: imap, area: mail, proto: starttls, starttls: imap, default: false, data_carrying: true, source: [iana-ports, rfc2595]}
+  - {port: 995, name: pop3s, area: mail, proto: tls, default: true, data_carrying: true, source: iana-ports}
+  - {port: 110, name: pop3, area: mail, proto: starttls, starttls: pop3, default: false, data_carrying: true, source: [iana-ports, rfc2595]}
+  - {port: 636, name: ldaps, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 389, name: ldap, proto: starttls, starttls: ldap, default: false, data_carrying: true, source: [iana-ports, rfc4511]}
+  - {port: 990, name: ftps, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 21, name: ftp, proto: starttls, starttls: ftp, default: false, data_carrying: true, source: [iana-ports, rfc4217]}
+  - {port: 5222, name: xmpp-client, proto: starttls, starttls: xmpp, default: false, data_carrying: true, source: [iana-ports, rfc6120]}
+  - {port: 5269, name: xmpp-server, proto: starttls, starttls: xmpp-server, default: false, data_carrying: true, source: [iana-ports, rfc6120]}
+  - {port: 5432, name: postgresql, area: databases, proto: starttls, starttls: postgres, default: false, data_carrying: true, source: [iana-ports, postgres-protocol]}
+  - {port: 3306, name: mysql, area: databases, proto: starttls, starttls: mysql, default: false, data_carrying: true, source: [iana-ports, mysql-protocol]}
+  - {port: 853, name: domain-s, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 5061, name: sips, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 6443, name: kubernetes-api, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 2376, name: docker-tls, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 5986, name: wsmans, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 8883, name: secure-mqtt, area: brokers, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 5671, name: amqps, area: brokers, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 6697, name: ircs-u, proto: tls, default: false, data_carrying: true, source: iana-ports}
+  - {port: 9093, name: kafka-ssl, proto: tls, default: false, data_carrying: true, area: brokers, source: kafka-security}
+  - {port: 9092, name: kafka, proto: plain, plain: kafka, default: false, data_carrying: true, area: brokers, source: kafka-security}
+  - {port: 5672, name: amqp, proto: plain, plain: amqp, default: false, data_carrying: true, area: brokers, source: rabbitmq-tls}
+  - {port: 6380, name: redis-tls, proto: tls, default: false, data_carrying: true, area: brokers, source: redis-tls}
+  - {port: 6379, name: redis, proto: plain, plain: redis, default: false, data_carrying: true, area: brokers, source: redis-tls}
+  - {port: 27017, name: mongodb, proto: plain, plain: mongodb, tls_too: true, default: false, data_carrying: true, area: databases, source: mongodb-hello}
+  - {port: 1433, name: mssql, proto: plain, plain: mssql, default: false, data_carrying: true, area: databases, source: ms-tds-prelogin}
+  - {port: 500, name: isakmp, proto: ike, default: false, data_carrying: true, source: [iana-ports, rfc7296]}
+
+# Groups KVANT asks about one by one (supported or not). Names are IANA TLS
+# group names from registry/tls_groups.yaml.
+probe_groups:
+  - {name: X25519MLKEM768, source: iana-tls-groups-csv}
+  - {name: SecP256r1MLKEM768, source: iana-tls-groups-csv}
+  - {name: SecP384r1MLKEM1024, source: iana-tls-groups-csv}
+  - {name: MLKEM768, source: iana-tls-groups-csv}
+  - {name: MLKEM1024, source: iana-tls-groups-csv}
+  - {name: X25519Kyber768Draft00, source: iana-tls-groups-csv}
+  - {name: x25519, source: iana-tls-groups-csv}
+  - {name: secp256r1, source: iana-tls-groups-csv}
+  - {name: secp384r1, source: iana-tls-groups-csv}
+  - {name: secp521r1, source: iana-tls-groups-csv}
+  - {name: x448, source: iana-tls-groups-csv}
+  - {name: ffdhe2048, source: iana-tls-groups-csv}
+
+# What a current browser-class client offers, used for the "negotiated" probe.
+typical_client:
+  groups: {list: [X25519MLKEM768, x25519, secp256r1, secp384r1], key_shares: [X25519MLKEM768, x25519], source: cloudflare-pqc-support}
+
+# What a current OpenSSH client offers, used to compute the negotiated SSH
+# algorithms (RFC 4253 section 7.1: first client choice the server supports).
+typical_ssh_client:
+  openssh:
+    kex: [mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com, curve25519-sha256, curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group-exchange-sha256, diffie-hellman-group16-sha512, diffie-hellman-group18-sha512, diffie-hellman-group14-sha256]
+    hostkey: [ssh-ed25519-cert-v01@openssh.com, ecdsa-sha2-nistp256-cert-v01@openssh.com, rsa-sha2-512-cert-v01@openssh.com, rsa-sha2-256-cert-v01@openssh.com, ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, sk-ssh-ed25519@openssh.com, sk-ecdsa-sha2-nistp256@openssh.com, rsa-sha2-512, rsa-sha2-256]
+    enc: [chacha20-poly1305@openssh.com, aes128-gcm@openssh.com, aes256-gcm@openssh.com, aes128-ctr, aes192-ctr, aes256-ctr]
+    mac: [umac-64-etm@openssh.com, umac-128-etm@openssh.com, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1-etm@openssh.com, umac-64@openssh.com, umac-128@openssh.com, hmac-sha2-256, hmac-sha2-512, hmac-sha1]
+    source: [openssh-sshd-config, openssh-release-notes]
+
+# URL schemes that name the protocol whatever the port: smtp://mail.example.com:2525
+# is probed as SMTP with STARTTLS. `service` is a name from the list above; the
+# port in the URL wins, the service's own port is the default.
+schemes:
+  smtp: {service: smtp, source: rfc3207}
+  submission: {service: submission, source: rfc3207}
+  imap: {service: imap, source: rfc2595}
+  pop3: {service: pop3, source: rfc2595}
+  ldap: {service: ldap, source: rfc4511}
+  ftp: {service: ftp, source: rfc4217}
+  xmpp: {service: xmpp-client, source: rfc6120}
+  postgres: {service: postgresql, source: postgres-protocol}
+  postgresql: {service: postgresql, source: postgres-protocol}
+  mysql: {service: mysql, source: mysql-protocol}
+  ssh: {service: ssh, source: iana-ports}
+  tls: {service: https, http: false, source: iana-ports}

@@ -1,0 +1,11 @@
+# PHP.
+meta:
+  updated: 2026-12-21
+
+rules:
+  - {id: php-md5, match: '(?<![\w>$])(?P<alg>md5|sha1)(?:_file)?\s*\(', alg: "{alg}", role: hash, dimension: symmetric_hash, source: php-openssl}
+  - {id: php-hash, match: '\bhash(?:_hmac|_file|_init)?\(\s*[''"](?P<alg>[\w/-]+)[''"]', alg: "{alg}", role: hash, dimension: symmetric_hash, source: php-openssl}
+  - {id: php-openssl-cipher, match: 'openssl_(?:en|de)crypt\([^,]+,\s*[''"](?P<alg>[\w-]+)[''"]', alg: "{alg}", role: cipher, dimension: symmetric_hash, source: php-openssl}
+  - {id: php-pkey-bits, match: '[''"]private_key_bits[''"]\s*=>\s*(?P<bits>[\w.]+)', alg: "RSA-{bits}", resolve: [bits], role: signature, dimension: authentication, source: php-openssl}
+  - {id: php-curve, match: '[''"]curve_name[''"]\s*=>\s*[''"](?P<curve>[\w-]+)[''"]', alg: "ECDSA {curve}", role: signature, dimension: authentication, source: php-openssl}
+  - {id: php-crypt-md5, match: 'crypt\([^,]+,\s*[''"]\$1\$', alg: MD5, role: hash, dimension: symmetric_hash, source: php-openssl}
