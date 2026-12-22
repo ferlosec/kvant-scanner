@@ -17,6 +17,15 @@ def test_init_scope(tmp_path):
     assert Scope.load(p).domains == ["example.com"]
 
 
+def test_code_command(tmp_path, fixtures, capsys):
+    out = tmp_path / "out"
+    assert main(["code", "-q", str(fixtures / "repo"), "-f", "json", "-o", str(out)]) == 0
+    assert json.loads((out / "kvant-result.json").read_text())["findings"]
+    assert main(["code", "-q", str(tmp_path / "absent")]) == 1
+    assert "not a folder or a git repository" in capsys.readouterr().err
+    assert main(["code", "-q"]) == 1
+
+
 def test_scan_path_outputs(tmp_path, fixtures):
     out = tmp_path / "out"
     rc = main(["-q", str(fixtures / "repo"), "-f", "json,cbom,sarif", "-o", str(out)])

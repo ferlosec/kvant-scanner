@@ -76,6 +76,12 @@ post-quantum key exchange.
 kvant map example.com --require pq-negotiated -f json,html,cbom
 ```
 
+Check a folder or a git repository.
+
+```
+kvant code ./repo
+```
+
 Scan a repository in CI and compare with the main branch.
 
 ```

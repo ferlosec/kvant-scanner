@@ -11,7 +11,7 @@ from pathlib import Path
 
 from kvant import __version__, clock
 
-COMMANDS = ("scan", "map", "update", "web", "diff", "ci", "report", "history", "watch", "lab", "init-scope", "data",
+COMMANDS = ("scan", "map", "code", "update", "web", "diff", "ci", "report", "history", "watch", "lab", "init-scope", "data",
             "decrypt", "explain", "mcp")
 FORMATS = ("json", "jsonl", "cbom", "cbom-xml", "sarif", "csv", "html", "badge")
 REPORT_FORMATS = {"summary": ("json", "cbom", "html"),
@@ -115,7 +115,7 @@ class _SubParser(argparse.ArgumentParser):
 
 def parser(only: str | None = None) -> argparse.ArgumentParser:
     """The command line. With `only`, just that command is built: a scan does not pay for
-    describing the other fourteen."""
+    describing the other fifteen."""
     p = argparse.ArgumentParser(prog="kvant", description="KVANT Scanner - Post-Quantum Cryptography Scanner",
                                 formatter_class=_Help)
     p.add_argument("--version", action="version", version=f"kvant {__version__}")
@@ -124,6 +124,8 @@ def parser(only: str | None = None) -> argparse.ArgumentParser:
         _scan_args(sub.add_parser("scan", help="scan targets (default command)"))
     if only in (None, "map"):
         _scan_args(sub.add_parser("map", help="map a domain: subdomains from certificate transparency and DNS, then check each"))
+    if only in (None, "code"):
+        _scan_args(sub.add_parser("code", help="check a folder or a git repository"))
     if only in (None, "update"):
         u = sub.add_parser("update", help="refresh data files (IANA registries and KVANT data)")
         u.add_argument("--registries-only", action="store_true")
@@ -388,6 +390,20 @@ def _passphrase() -> str:
 
 def cmd_map(args) -> int:
     args.discover = True
+    return cmd_scan(args)
+
+
+def cmd_code(args) -> int:
+    from kvant.targets import classify_target
+
+    if not args.targets and not args.targets_file:
+        print("kvant code: give a folder or a git repository", file=sys.stderr)
+        return 1
+    for t in args.targets:
+        kind, value = classify_target(t)
+        if kind not in ("path", "repo", "list") or (kind == "path" and not Path(value).expanduser().exists()):
+            print(f"kvant code: not a folder or a git repository: {t}", file=sys.stderr)
+            return 1
     return cmd_scan(args)
 
 

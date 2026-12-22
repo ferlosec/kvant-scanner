@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `kvant code PATH` checks a folder or a git repository. It was listed in the menu but was not a command, so the word `code` was scanned as a host name.
+- cryptography 48 or later is required. Earlier versions have no usable ML-KEM, which the completed X25519MLKEM768 handshake needs.
+
 ## v0.1.0
 
 First release.

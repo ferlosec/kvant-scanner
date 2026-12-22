@@ -114,7 +114,7 @@ def show_menu(c: Console) -> None:
 HELP = (
     ("kvant example.com", "check every TLS and SSH service on a host or URL"),
     ("kvant map example.com", "subdomains from certificate transparency and DNS, then each one checked"),
-    ("kvant ./repo", "check a folder or a git repository"),
+    ("kvant code ./repo", "check a folder or a git repository"),
     ("kvant --scope scope.yml", "everything a scope file allows"),
     ("kvant history", "recorded scans; show, export or compare them"),
     ("kvant web", "web console on 127.0.0.1"),
