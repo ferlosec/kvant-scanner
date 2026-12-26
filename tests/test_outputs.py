@@ -94,6 +94,31 @@ def test_sarif(result):
     assert r0["locations"][0]["physicalLocation"]["region"]["startLine"] >= 1
 
 
+def _sarif_location(tmp_path, asset_type, root, location, monkeypatch):
+    from kvant.model import Asset, Classification, Evidence, Finding, ScanResult
+
+    monkeypatch.chdir(tmp_path)
+    asset = Asset(id=f"path:{root}", type=asset_type, name=root.name, source="test", tags={"root": str(root)})
+    finding = Finding(asset_id=asset.id, title="t", dimension="key_exchange",
+                      evidence=[Evidence(kind="file", location=location)],
+                      classification=Classification(algorithm="RSA-1024", verdict="weak", reason="r", rule="t"))
+    s = sarif.build(ScanResult(tool_version="t", started="2026-12-22T00:00:00+00:00", assets=[asset], findings=[finding]))
+    return s["runs"][0]["results"][0]["locations"][0]["physicalLocation"]
+
+
+def test_sarif_keeps_spaces_and_line_in_a_path(monkeypatch, tmp_path):
+    loc = _sarif_location(tmp_path, "repository", tmp_path / "sp", "my file.py:3", monkeypatch)
+    assert loc["artifactLocation"]["uri"] == "sp/my file.py"
+    assert loc["region"]["startLine"] == 3
+
+
+def test_sarif_single_file_scan_does_not_repeat_the_file_name(monkeypatch, tmp_path):
+    target = tmp_path / "code" / "a.py"
+    loc = _sarif_location(tmp_path, "file", target, "a.py:3", monkeypatch)
+    assert loc["artifactLocation"]["uri"] == "code/a.py"
+    assert loc["region"]["startLine"] == 3
+
+
 def test_reports(result):
     h = report.html(result, org_name="<b>Org</b>")
     assert "<script" not in h and "&lt;b&gt;Org" in h
