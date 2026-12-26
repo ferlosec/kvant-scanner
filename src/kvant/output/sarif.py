@@ -15,16 +15,20 @@ LEVEL = {"weak": "error", "vulnerable": "warning", "unknown": "note"}
 FILE_KINDS = ("file", "config", "dependency", "binary", "certificate")
 
 
-def _prefix(root: str) -> str:
+def _artifact_uri(asset: Any, path: str) -> str:
+    root = asset.tags.get("root", "")
     if not root:
-        return ""
+        return path
     try:
         rel = os.path.relpath(root, Path.cwd())
     except ValueError:
-        return ""
+        return path
     if rel == "." or rel.startswith(".."):
-        return ""
-    return Path(rel).as_posix().rstrip("/") + "/"
+        return path
+    rel = Path(rel).as_posix().rstrip("/")
+    if asset.type == "file":
+        return rel
+    return rel + "/" + path
 
 
 def build(result: ScanResult, include_informational: bool = False) -> dict[str, Any]:
@@ -40,7 +44,7 @@ def build(result: ScanResult, include_informational: bool = False) -> dict[str, 
         ev = next((e for e in f.evidence if e.kind in FILE_KINDS), None)
         if ev is None:
             continue
-        m = re.match(r"^(.*?)(?::(\d+))?$", ev.location.split(" ")[0])
+        m = re.match(r"^(.*?)(?::(\d+))?$", ev.location)
         path, line = m.group(1), int(m.group(2) or 1)
         rid = f.rule_id or f.classification.rule
         if rid not in rules:
@@ -59,7 +63,7 @@ def build(result: ScanResult, include_informational: bool = False) -> dict[str, 
             "ruleId": rid, "level": LEVEL[f.verdict] if f.status == COUNTED else "note",
             "message": {"text": msg[:1000]},
             "locations": [{"physicalLocation": {
-                "artifactLocation": {"uri": _prefix(a.tags.get("root", "")) + path},
+                "artifactLocation": {"uri": _artifact_uri(a, path)},
                 "region": {"startLine": max(line, 1)}}}],
             "partialFingerprints": {"kvantFindingId/v1": f.id},
             "properties": {"verdict": f.verdict, "dimension": f.dimension, "status": f.status,
